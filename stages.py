@@ -368,16 +368,31 @@ def step(model, tok, opt, scaler, r, method, left, i, profile=False):
     torch.cuda.reset_peak_memory_stats()
     torch.cuda.synchronize()
     start = time.perf_counter()
-    with model.disable_adapter() if method == "sft" else contextlib.nullcontext():
-        ids, prefix, mask, texts, truncated = sample(
-            model, tok, r, n, limit, method == "weak"
-        )
+    with (
+        torch.profiler.record_function("rollout")
+        if profile
+        else contextlib.nullcontext()
+    ):
+        with model.disable_adapter() if method == "sft" else contextlib.nullcontext():
+            ids, prefix, mask, texts, truncated = sample(
+                model, tok, r, n, limit, method == "weak"
+            )
     torch.cuda.synchronize()
     generated = time.perf_counter()
-    scores, extra = rewards(r, texts, method)
+    with (
+        torch.profiler.record_function("verification")
+        if profile
+        else contextlib.nullcontext()
+    ):
+        scores, extra = rewards(r, texts, method)
     torch.cuda.synchronize()
     before = time.perf_counter()
-    details = update(model, opt, scaler, ids, prefix, mask, scores, method)
+    with (
+        torch.profiler.record_function("policy_update")
+        if profile
+        else contextlib.nullcontext()
+    ):
+        details = update(model, opt, scaler, ids, prefix, mask, scores, method)
     torch.cuda.synchronize()
     end = time.perf_counter()
     tokens = int(mask.sum())
@@ -426,6 +441,67 @@ def evaluate(model, tok, held, out, seed):
             raise ValueError("invalid evaluation")
         results[str(r["task_id"])] = obj["passed"]
     return results
+
+
+def timing(row):
+    if not row["updated"]:
+        raise ValueError("No successful optimization")
+    total = sum(row[k] for k in ("rollout_s", "score_s", "update_s"))
+    return dict(
+        rollout_s=row["rollout_s"],
+        update_s=row["update_s"],
+        verification_s=row["score_s"],
+        rollout_fraction=row["rollout_s"] / total,
+        update_fraction=row["update_s"] / total,
+        verification_fraction=row["score_s"] / total,
+        peak_allocated_bytes=row["peak_vram_bytes"],
+        generation_tokens_per_second=row["tokens"] / row["rollout_s"],
+        step_tokens_per_second=row["tokens"] / total,
+    )
+
+
+def profile_step(root, digest):
+    seed = SEEDS[0]
+    plan = dict(seed=seed, calibration=digest, revision=REV)
+    if (root / "plan.json").exists() and load(root / "plan.json") != plan:
+        raise ValueError("Profile configuration mismatch")
+    write(root / "plan.json", plan)
+    if (root / "timing.json").exists():
+        return
+    train, _ = split(seed)
+    torch.manual_seed(seed)
+    tok, model = setup(False)
+    params = [p for p in model.parameters() if p.requires_grad]
+    for p in params:
+        p.data = p.data.float()
+    opt = torch.optim.AdamW(params, lr=5e-5, weight_decay=0)
+    scaler = torch.amp.GradScaler("cuda", init_scale=256)
+    for i, r in enumerate(train[:32]):
+        skipped = root / f"skip-{i}.json"
+        if skipped.exists():
+            continue
+        torch.manual_seed(seed + i)
+        with torch.profiler.profile(
+            activities=[
+                torch.profiler.ProfilerActivity.CPU,
+                torch.profiler.ProfilerActivity.CUDA,
+            ],
+            profile_memory=True,
+        ) as prof:
+            row = step(model, tok, opt, scaler, r, "grpo", 4 * CAP, i, True)
+        if row["overflow"]:
+            raise RuntimeError("Loss scaler overflow. No usable step.")
+        if not row["updated"]:
+            write(skipped, row)
+            continue
+        prof.export_chrome_trace(str(root / "step.json"))
+        (root / "operators.txt").write_text(
+            prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=50)
+        )
+        write(root / "raw.json", row)
+        write(root / "timing.json", timing(row))
+        return
+    raise RuntimeError("No mixed-reward group. No policy update to profile.")
 
 
 def experiment(root, method, seed, digest, scale=False, profile=False):
@@ -525,7 +601,9 @@ if __name__ == "__main__":
         raise RuntimeError("GPU required after calibration")
     root = Path(dest)
     root.mkdir(exist_ok=True)
-    if stage == "scale":
+    if stage == "profile":
+        profile_step(root, digest)
+    elif stage == "scale":
         scaling(root, digest, Path(sys.argv[4]))
     elif stage == "hack":
         hacking(root, digest)

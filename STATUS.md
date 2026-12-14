@@ -50,3 +50,6 @@ notebooks/04_Reward_Audit.ipynb compares visible and hidden rewards while keepin
 
 ## Pending-run iteration H — scaling
 notebooks/05_Scale.ipynb selects a trained arm from the matched comparison. A full-length allocation and backward probe precedes optimization. Memory failures write aborted.json. Selection, ties, mismatched evidence and headroom checks passed on CPU in logs/scale-test.log. NF4 execution, VRAM and scaled results not run.
+
+## Pending-run iteration I — profiling
+notebooks/06_Profile.ipynb records the first successful mixed-group update and logs skipped groups for restart. Wall timing separates rollout, scoring and update. logs/profile-test.log verifies arithmetic and a CPU profiler event. Real GPU throughput, time shares and peak memory not run.

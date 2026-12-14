@@ -104,3 +104,30 @@ class Scale(unittest.TestCase):
         self.assertEqual(winner(data, "a"), "grpo")
         with self.assertRaises(ValueError):
             winner(data, "b")
+
+
+class Profile(unittest.TestCase):
+    def test_timing(self):
+        row = dict(
+            updated=True,
+            rollout_s=2,
+            score_s=1,
+            update_s=1,
+            tokens=12,
+            peak_vram_bytes=1,
+        )
+        got = timing(row)
+        self.assertEqual(got["generation_tokens_per_second"], 6)
+        self.assertEqual(got["step_tokens_per_second"], 3)
+        self.assertEqual(got["rollout_fraction"], 0.5)
+        self.assertEqual(got["update_fraction"], 0.25)
+        with self.assertRaises(ValueError):
+            timing(dict(row, updated=False))
+
+    def test_trace(self):
+        with torch.profiler.profile(
+            activities=[torch.profiler.ProfilerActivity.CPU]
+        ) as prof:
+            with torch.profiler.record_function("policy_update"):
+                torch.ones(3).sum()
+        self.assertIn("policy_update", [x.key for x in prof.key_averages()])

@@ -25,6 +25,10 @@ install = setup[
     )
 ]
 stages = {
+    "profile": (
+        "06_Profile",
+        "Captures one successful GRPO update. Constant-reward groups are logged and skipped. The first mixed group is a single cold measurement, including optimizer initialization. Synchronized wall times separate rollout, sandbox verification and update. CPU and CUDA operator activity is requested in step.json. A restricted GPU runtime may omit CUDA kernel events.",
+    ),
     "scale": (
         "05_Scale",
         "Attach comparison.json from 03. Select between trained arms by held-out pass@1, then pass@16, then SFT. Repeat the winner for the first seed on 1.5B NF4 QLoRA. A longest-prompt generation and backward probe runs before optimization. Check aborted.json for insufficient memory. Results from one seed are exploratory.",
