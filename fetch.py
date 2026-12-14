@@ -23,12 +23,24 @@ files = {
         "e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763",
     ),
 }
+from live_dates import SHARDS, REVISION, REPO
+
+for shard, checksum in SHARDS.items():
+    name = "l.jsonl" if shard == "test6.jsonl" else shard
+    files[name] = (
+        f"https://huggingface.co/datasets/{REPO}/resolve/{REVISION}/{shard}",
+        checksum,
+    )
 for name, (url, h) in files.items():
     p = Path("../data") / name
     p.parent.mkdir(exist_ok=True)
     if not p.exists():
-        with urllib.request.urlopen(url, timeout=160) as rd, p.open("wb") as wr:
+        tmp = p.with_suffix(".part")
+        with urllib.request.urlopen(url, timeout=600) as rd, tmp.open("wb") as wr:
             shutil.copyfileobj(rd, wr)
-    if hashlib.sha256(p.read_bytes()).hexdigest() != h:
+        tmp.replace(p)
+    with p.open("rb") as f:
+        actual = hashlib.file_digest(f, "sha256").hexdigest()
+    if actual != h:
         raise RuntimeError("Checksum failed " + name)
     print(name, h)

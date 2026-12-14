@@ -62,3 +62,6 @@ docs/grpo_explained.md covers the likelihood shift, group baseline, normalizatio
 
 ## Pending-run iteration L — integration
 bash verify_pending.sh passed 31 CPU tests across two isolated interpreters in logs/pending-tests.log. Synthetic calibration and training histories regenerated both plots in a temporary directory. Corrupted summaries and missing checkpoint state were rejected. Pilot scores and date selections reproduced exactly. All four standalone stage notebooks passed embedded-source and syntax checks. Actual Kaggle calibration status is unknown. No GPU work was started here. Full FP16 calibration, stage execution, hardware recovery and performance measurements remain not run.
+
+## Iteration M — corrected LiveCodeBench population
+This supersedes the date filter in iteration J. The earlier selector inherited an eight-task January pilot before filtering again. The new loader hashes and scans all six release_v6 files. logs/v6-hashes.log and logs/live-dates.json show 1,055 source rows and 182 retained from 2025-01-01 inclusive. The fifth file contributes seven, the sixth contributes 175. The retained set contains 45 easy, 55 medium and 82 hard questions. The audit against 207 screened training rows found no matching function name or word trigram Jaccard ≥0.50 (logs/lcb-overlap.json). The earlier pilot stays frozen. Score generation is in progress.

@@ -3,13 +3,19 @@ from live_dates import *
 
 
 class Dates(unittest.TestCase):
-    def test_dates(self):
-        bound = date(2025, 1, 12)
-        self.assertFalse(after("2025-01-12T23:59:59", bound))
-        self.assertTrue(after("2025-01-13", bound))
+    def test_boundary(self):
+        self.assertFalse(included("2024-12-31T23:59:59"))
+        self.assertTrue(included("2025-01-01T00:00:00"))
         with self.assertRaises(ValueError):
-            after("unknown", bound)
+            included("unknown")
+
+    def test_full(self):
+        r = json.loads((DATA / "v6/manifest.json").read_text())
+        self.assertEqual(r, json.loads(Path("logs/live-dates.json").read_text()))
+        self.assertEqual(r["loaded"], 1055)
+        self.assertEqual(r["difficulty"], dict(easy=45, medium=55, hard=82))
+        self.assertEqual(len({x["id"] for x in r["selected"]}), 182)
+        self.assertTrue(all(included(x["contest_date"]) for x in r["selected"]))
         self.assertEqual(
-            {k for k, q, r in selected_tasks()},
-            {"abc389_a", "abc389_b", "abc390_a", "abc390_b"},
+            [v["retained"] for v in r["shards"].values()], [0, 0, 0, 0, 7, 175]
         )

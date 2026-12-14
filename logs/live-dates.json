@@ -1,65 +1,1320 @@
 {
-  "training_cutoff": null,
-  "reason": "Exact training-data cutoff unverified. Strictly later than both pinned repository revisions, using calendar dates.",
-  "exclusive_bound": "2025-01-12",
-  "sources": [
-    {
-      "id": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-      "sha": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
-      "lastModified": "2024-11-18T12:52:41.000Z",
-      "source": "https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-0.5B-Instruct/revision/ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
-    },
-    {
-      "id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-      "sha": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
-      "lastModified": "2025-01-12T02:05:01.000Z",
-      "source": "https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/2e1fd397ee46e1388853d2af2c993145b0f1098a"
-    }
-  ],
+  "dataset": "livecodebench/code_generation_lite",
+  "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+  "version_tag": "release_v6",
+  "inclusive_cutoff": "2025-01-01",
   "release_source": "https://qwenlm.github.io/blog/qwen2.5-coder-family/",
-  "dataset_sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+  "loaded": 1055,
+  "retained": 182,
+  "difficulty": {
+    "easy": 45,
+    "medium": 55,
+    "hard": 82
+  },
+  "platform": {
+    "leetcode": 70,
+    "atcoder": 112
+  },
+  "shards": {
+    "test.jsonl": {
+      "total": 400,
+      "retained": 0
+    },
+    "test2.jsonl": {
+      "total": 111,
+      "retained": 0
+    },
+    "test3.jsonl": {
+      "total": 101,
+      "retained": 0
+    },
+    "test4.jsonl": {
+      "total": 101,
+      "retained": 0
+    },
+    "test5.jsonl": {
+      "total": 167,
+      "retained": 7
+    },
+    "test6.jsonl": {
+      "total": 175,
+      "retained": 175
+    }
+  },
   "selected": [
     {
-      "id": "abc389_b",
-      "contest_date": "2025-01-18T00:00:00",
-      "platform": "atcoder"
+      "id": "3702",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-04T18:30:00",
+      "shard": "test5.jsonl"
     },
     {
-      "id": "abc389_a",
-      "contest_date": "2025-01-18T00:00:00",
-      "platform": "atcoder"
+      "id": "3634",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-04T18:30:00",
+      "shard": "test5.jsonl"
     },
     {
-      "id": "abc390_a",
-      "contest_date": "2025-01-25T00:00:00",
-      "platform": "atcoder"
+      "id": "3715",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-04T18:30:00",
+      "shard": "test5.jsonl"
     },
     {
-      "id": "abc390_b",
-      "contest_date": "2025-01-25T00:00:00",
-      "platform": "atcoder"
-    }
-  ],
-  "excluded": [
+      "id": "3562",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-04T18:30:00",
+      "shard": "test5.jsonl"
+    },
+    {
+      "id": "3684",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-04T06:30:00",
+      "shard": "test5.jsonl"
+    },
+    {
+      "id": "3716",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-04T06:30:00",
+      "shard": "test5.jsonl"
+    },
+    {
+      "id": "3688",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-04T06:30:00",
+      "shard": "test5.jsonl"
+    },
     {
       "id": "abc387_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
       "contest_date": "2025-01-04T00:00:00",
-      "platform": "atcoder"
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc387_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-04T00:00:00",
+      "shard": "test6.jsonl"
     },
     {
       "id": "abc387_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
       "contest_date": "2025-01-04T00:00:00",
-      "platform": "atcoder"
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc387_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-04T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc388_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T00:00:00",
+      "shard": "test6.jsonl"
     },
     {
       "id": "abc388_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
       "contest_date": "2025-01-11T00:00:00",
-      "platform": "atcoder"
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc388_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc388_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T00:00:00",
+      "shard": "test6.jsonl"
     },
     {
       "id": "abc388_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
       "contest_date": "2025-01-11T00:00:00",
-      "platform": "atcoder"
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc388_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc388_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc389_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc390_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc391_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc392_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc393_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc393_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc393_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc393_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc393_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc394_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc395_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc395_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc395_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc395_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc395_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc396_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-08T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc397_b",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_b",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc398_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-22T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_f",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc399_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-03-29T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_c",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_d",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_a",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_b",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "abc400_g",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-05T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc190_c",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-12T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc190_a",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-12T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc190_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-12T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc191_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-26T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc191_c",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-01-26T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc191_a",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-01-26T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc192_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc192_b",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc192_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc192_a",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-02-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc193_b",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc193_a",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc193_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-02-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc194_c",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc194_b",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc194_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc194_a",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc194_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-09T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc195_e",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc195_b",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc195_c",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc195_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-03-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc195_a",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2025-03-23T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc196_b",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-06T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc196_c",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-06T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc196_a",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-06T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "arc196_d",
+      "platform": "atcoder",
+      "difficulty": "hard",
+      "contest_date": "2025-04-06T00:00:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3708",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-11T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3677",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3720",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-11T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3674",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-11T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3731",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-18T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3714",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-18T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3737",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-18T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3725",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3704",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-25T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3721",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3751",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-01-25T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3753",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-02-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3754",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3697",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3748",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3760",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3696",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3762",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3709",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-02-15T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3779",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-15T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3771",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-15T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3733",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-15T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3768",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-02-22T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3764",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-22T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3781",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-22T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3705",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3786",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3722",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3770",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3759",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3791",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3789",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-08T18:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3788",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-15T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3750",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3795",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-15T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3801",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3817",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-22T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3809",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3794",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-22T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3744",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-22T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3832",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-29T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3793",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-29T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3717",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-29T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3773",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-04-05T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3777",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-04-05T19:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3747",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-01-18T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3687",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3739",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-01-18T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3736",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-02-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3743",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3701",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3723",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-02-15T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3763",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-02-15T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3692",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-02-15T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3778",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3785",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3776",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3783",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-01T06:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3799",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-15T07:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3784",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-15T07:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3811",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2025-03-29T07:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3805",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2025-03-29T07:30:00",
+      "shard": "test6.jsonl"
+    },
+    {
+      "id": "3765",
+      "platform": "leetcode",
+      "difficulty": "hard",
+      "contest_date": "2025-03-29T07:30:00",
+      "shard": "test6.jsonl"
     }
   ]
 }
