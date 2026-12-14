@@ -1,0 +1,3282 @@
+{
+  "threshold": 0.5,
+  "priority_counts": {
+    "interface": 9,
+    "id": 108,
+    "function": 25,
+    "similarity": 24,
+    "exact": 1
+  },
+  "all_hits": {
+    "id": 108,
+    "exact": 55,
+    "function": 123,
+    "similarity": 114
+  },
+  "borderline": [
+    {
+      "train": 662,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/71",
+          "Mbpp/141"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/71",
+      "train_text": "Write a function to sort a list in a dictionary.",
+      "eval_text": "\nWrite a function to sort a list of elements.\nassert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]\n"
+    },
+    {
+      "train": 671,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/311"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/311",
+      "train_text": "Write a python function to set the right most unset bit.",
+      "eval_text": "\nWrite a python function to set the left most unset bit.\nassert set_left_most_unset_bit(10) == 14\n"
+    },
+    {
+      "train": 688,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/124"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/124",
+      "train_text": "Write a function to get the length of a complex number.",
+      "eval_text": "\nWrite a function to get the angle of a complex number.\nassert math.isclose(angle_complex(0,1j), 1.5707963267948966, rel_tol=0.001)\n"
+    },
+    {
+      "train": 868,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/90",
+          "Mbpp/562"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/90",
+      "train_text": "Write a python function to find the length of the last word in a given string.",
+      "eval_text": "\nWrite a python function to find the length of the longest word.\nassert len_log([\"python\",\"PHP\",\"bigdata\"]) == 7\n"
+    },
+    {
+      "train": 887,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/600"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/600",
+      "train_text": "Write a python function to check whether the given number is odd or not using bitwise operator.",
+      "eval_text": "\nWrite a python function to check whether the given number is even or not.\nassert is_Even(1) == False\n"
+    }
+  ],
+  "dropped": [
+    {
+      "train": 601,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.22727272727272727,
+      "nearest": "Mbpp/2",
+      "train_text": "Write a function to find the longest chain which can be formed from the given set of pairs.",
+      "eval_text": "\nWrite a function to find the shared elements from the given two lists.\nassert set(similar_elements((3, 4, 5, 6),(5, 7, 4, 10))) == set((4, 5))\n"
+    },
+    {
+      "train": 602,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/602"
+        ],
+        "exact": [
+          "Mbpp/602"
+        ],
+        "function": [
+          "Mbpp/602"
+        ],
+        "similarity": [
+          "Mbpp/395",
+          "Mbpp/602"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/602",
+      "train_text": "Write a python function to find the first repeated character in a given string.",
+      "eval_text": "\nWrite a python function to find the first repeated character in a given string.\nassert first_repeated_char(\"abcabc\") == \"a\"\n"
+    },
+    {
+      "train": 603,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/603"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/603"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.3,
+      "nearest": "Mbpp/603",
+      "train_text": "Write a function to get a lucid number smaller than or equal to n.",
+      "eval_text": "\nWrite a function to get all lucid numbers smaller than or equal to a given integer.\nassert get_ludic(10) == [1, 2, 3, 5, 7]\n"
+    },
+    {
+      "train": 604,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/604"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/604"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.46153846153846156,
+      "nearest": "Mbpp/604",
+      "train_text": "Write a function to reverse words in a given string.",
+      "eval_text": "\nWrite a function to reverse words seperated by spaces in a given string.\nassert reverse_words(\"python program\")==(\"program python\")\n"
+    },
+    {
+      "train": 605,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/605"
+        ],
+        "exact": [
+          "Mbpp/605"
+        ],
+        "function": [
+          "Mbpp/605"
+        ],
+        "similarity": [
+          "Mbpp/605"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/605",
+      "train_text": "Write a function to check if the given integer is a prime number.",
+      "eval_text": "\nWrite a function to check if the given integer is a prime number.\nassert prime_num(13)==True\n"
+    },
+    {
+      "train": 606,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/606"
+        ],
+        "exact": [
+          "Mbpp/606"
+        ],
+        "function": [
+          "Mbpp/606"
+        ],
+        "similarity": [
+          "Mbpp/606"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/606",
+      "train_text": "Write a function to convert degrees to radians.",
+      "eval_text": "\nWrite a function to convert degrees to radians.\nassert radian_degree(90)==1.5707963267948966\n"
+    },
+    {
+      "train": 607,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/607"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/607"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.10344827586206896,
+      "nearest": "Mbpp/474",
+      "train_text": "Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs by using regex.",
+      "eval_text": "\nWrite a function to replace characters in a string.\nassert replace_char(\"polygon\",'y','l')==(\"pollgon\")\n"
+    },
+    {
+      "train": 608,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/608"
+        ],
+        "exact": [
+          "Mbpp/608"
+        ],
+        "function": [
+          "Mbpp/608"
+        ],
+        "similarity": [
+          "Mbpp/608"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/608",
+      "train_text": "Write a python function to find nth bell number.",
+      "eval_text": "\nWrite a python function to find nth bell number.\nassert bell_Number(2) == 2\n"
+    },
+    {
+      "train": 610,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/610"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/610"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.375,
+      "nearest": "Mbpp/412",
+      "train_text": "Write a python function to remove the k'th element from a given list.",
+      "eval_text": "\nWrite a python function to remove odd numbers from a given list.\nassert remove_odd([1,2,3]) == [2]\n"
+    },
+    {
+      "train": 611,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/611"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/611"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.35,
+      "nearest": "Mbpp/63",
+      "train_text": "Write a function to find the maximum of nth column from the given tuple list.",
+      "eval_text": "\nWrite a function to find the maximum difference between available pairs in the given tuple list.\nassert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7\n"
+    },
+    {
+      "train": 612,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/612"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/612"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.35,
+      "nearest": "Mbpp/591",
+      "train_text": "Write a python function to merge the first and last elements separately in a list of lists.",
+      "eval_text": "\nWrite a python function to interchange the first and last elements in a list.\nassert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56, 12]\n"
+    },
+    {
+      "train": 614,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/614"
+        ],
+        "exact": [
+          "Mbpp/614"
+        ],
+        "function": [
+          "Mbpp/614"
+        ],
+        "similarity": [
+          "Mbpp/614"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/614",
+      "train_text": "Write a function to find the cumulative sum of all the values that are present in the given tuple list.",
+      "eval_text": "\nWrite a function to find the cumulative sum of all the values that are present in the given tuple list.\nassert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30\n"
+    },
+    {
+      "train": 615,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/615"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/615"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.19047619047619047,
+      "nearest": "Mbpp/410",
+      "train_text": "Write a function to find average value of the numbers in a given tuple of tuples.",
+      "eval_text": "\nWrite a function to find the minimum value in a given heterogeneous list.\nassert min_val(['Python', 3, 2, 4, 5, 'version'])==2\n"
+    },
+    {
+      "train": 616,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/616"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/616"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.42105263157894735,
+      "nearest": "Mbpp/445",
+      "train_text": "Write a function to perfom the modulo of tuple elements in the given two tuples.",
+      "eval_text": "\nWrite a function to perform index wise multiplication of tuple elements in the given two tuples.\nassert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)),((6, 7), (3, 9), (1, 1), (7, 3)) ) == ((6, 21), (12, 45), (2, 9), (7, 30))\n"
+    },
+    {
+      "train": 618,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/618"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/618"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.4166666666666667,
+      "nearest": "Mbpp/618",
+      "train_text": "Write a function to divide two lists using map and lambda function.",
+      "eval_text": "\nWrite a function to divide two lists element wise.\nassert div_list([4,5,6],[1, 2, 3])==[4.0,2.5,2.0]\n"
+    },
+    {
+      "train": 619,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/619"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/619"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.3888888888888889,
+      "nearest": "Mbpp/619",
+      "train_text": "Write a function to move all the numbers in it to the given string.",
+      "eval_text": "\nWrite a function to move all the numbers to the end of the given string.\nassert move_num('I1love143you55three3000thousand') == 'Iloveyouthreethousand1143553000'\n"
+    },
+    {
+      "train": 620,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/620"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/620"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2857142857142857,
+      "nearest": "Mbpp/80",
+      "train_text": "Write a function to find the largest subset where each pair is divisible.",
+      "eval_text": "\nWrite a function to find the nth tetrahedral number.\nassert tetrahedral_number(5) == 35\n"
+    },
+    {
+      "train": 622,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/622"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/622"
+        ],
+        "similarity": [
+          "Mbpp/622"
+        ]
+      },
+      "jaccard": 0.6,
+      "nearest": "Mbpp/622",
+      "train_text": "Write a function to find the median of two sorted arrays of same size.",
+      "eval_text": "\nWrite a function to find the median of two sorted lists of same size.\nassert get_median([1, 12, 15, 26, 38], [2, 13, 17, 30, 45], 5) == 16.0\n"
+    },
+    {
+      "train": 623,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/623"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/623"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.3684210526315789,
+      "nearest": "Mbpp/8",
+      "train_text": "Write a function to find the n-th power of individual elements in a list using lambda function.",
+      "eval_text": "\nWrite a function to find squares of individual elements in a list.\nassert square_nums([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]\n"
+    },
+    {
+      "train": 624,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/624"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/624"
+        ],
+        "similarity": [
+          "Mbpp/477"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/477",
+      "train_text": "Write a python function to convert the given string to upper case.",
+      "eval_text": "\nWrite a python function to convert the given string to lower case.\nassert is_lower(\"InValid\") == \"invalid\"\n"
+    },
+    {
+      "train": 625,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/591"
+        ],
+        "similarity": [
+          "Mbpp/591"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/591",
+      "train_text": "Write a python function to interchange first and last elements in a given list.",
+      "eval_text": "\nWrite a python function to interchange the first and last elements in a list.\nassert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56, 12]\n"
+    },
+    {
+      "train": 626,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/626"
+        ],
+        "exact": [],
+        "function": [
+          "HumanEval/45",
+          "HumanEval/71",
+          "Mbpp/626"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.4583333333333333,
+      "nearest": "Mbpp/626",
+      "train_text": "Write a python function to find the largest triangle that can be inscribed in the semicircle.",
+      "eval_text": "\nWrite a python function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.\nassert triangle_area(-1) == None\n"
+    },
+    {
+      "train": 628,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/628"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/628",
+          "Mbpp/631"
+        ],
+        "similarity": [
+          "Mbpp/628"
+        ]
+      },
+      "jaccard": 0.5882352941176471,
+      "nearest": "Mbpp/628",
+      "train_text": "Write a function to replace all spaces in the given string with character * list item * list item * list item * list item '%20'.",
+      "eval_text": "\nWrite a function to replace all spaces in the given string with '%20'.\nassert replace_spaces(\"My Name is Dawood\") == 'My%20Name%20is%20Dawood'\n"
+    },
+    {
+      "train": 629,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/629"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/554",
+          "Mbpp/629"
+        ],
+        "similarity": [
+          "Mbpp/629"
+        ]
+      },
+      "jaccard": 0.6153846153846154,
+      "nearest": "Mbpp/629",
+      "train_text": "Write a python function to find even numbers from a mixed list.",
+      "eval_text": "\nWrite a python function to find even numbers from a list of numbers.\nassert Split([1,2,3,4,5]) == [2,4]\n"
+    },
+    {
+      "train": 630,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/630"
+        ],
+        "exact": [
+          "Mbpp/630"
+        ],
+        "function": [
+          "Mbpp/630"
+        ],
+        "similarity": [
+          "Mbpp/630"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/630",
+      "train_text": "Write a function to extract all the adjacent coordinates of the given coordinate tuple.",
+      "eval_text": "\nWrite a function to extract all the adjacent coordinates of the given coordinate tuple.\nassert get_coordinates((3, 4)) == [[2, 3], [2, 4], [2, 5], [3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]]\n"
+    },
+    {
+      "train": 631,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/631"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/628",
+          "Mbpp/631"
+        ],
+        "similarity": [
+          "Mbpp/631"
+        ]
+      },
+      "jaccard": 0.8235294117647058,
+      "nearest": "Mbpp/631",
+      "train_text": "Write a function to replace whitespaces with an underscore and vice versa in a given string by using regex.",
+      "eval_text": "\nWrite a function to replace whitespaces with an underscore and vice versa in a given string.\nassert replace_spaces('Jumanji The Jungle') == 'Jumanji_The_Jungle'\n"
+    },
+    {
+      "train": 632,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/632"
+        ],
+        "exact": [
+          "Mbpp/632"
+        ],
+        "function": [
+          "Mbpp/632"
+        ],
+        "similarity": [
+          "Mbpp/632"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/632",
+      "train_text": "Write a python function to move all zeroes to the end of the given list.",
+      "eval_text": "\nWrite a python function to move all zeroes to the end of the given list.\nassert move_zero([1,0,2,0,3,4]) == [1,2,3,4,0,0]\n"
+    },
+    {
+      "train": 633,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/633"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/633"
+        ]
+      },
+      "jaccard": 0.8888888888888888,
+      "nearest": "Mbpp/633",
+      "train_text": "Write a python function to find the sum of xor of all pairs of numbers in the given array.",
+      "eval_text": "\nWrite a python function to find the sum of xor of all pairs of numbers in the given list.\nassert pair_xor_Sum([5,9,7,6],4) == 47\n"
+    },
+    {
+      "train": 634,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/271"
+        ],
+        "similarity": [
+          "Mbpp/770"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/770",
+      "train_text": "Write a python function to find the sum of fourth power of first n even natural numbers.",
+      "eval_text": "\nWrite a python function to find the sum of fourth power of first n odd natural numbers.\nassert odd_num_sum(2) == 82\n"
+    },
+    {
+      "train": 635,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/635"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/635"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.09090909090909091,
+      "nearest": "Mbpp/426",
+      "train_text": "Write a function to push all values into a heap and then pop off the smallest values one at a time.",
+      "eval_text": "\nWrite a function to filter odd numbers.\nassert filter_oddnumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1,3,5,7,9]\n"
+    },
+    {
+      "train": 637,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/637"
+        ],
+        "exact": [
+          "Mbpp/637"
+        ],
+        "function": [
+          "Mbpp/637"
+        ],
+        "similarity": [
+          "Mbpp/637"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/637",
+      "train_text": "Write a function to check whether the given amount has no profit and no loss",
+      "eval_text": "\nWrite a function to check whether the given amount has no profit and no loss\nassert noprofit_noloss(1500,1200)==False\n"
+    },
+    {
+      "train": 638,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/638"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/638"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2727272727272727,
+      "nearest": "Mbpp/448",
+      "train_text": "Write a function to calculate wind chill index.",
+      "eval_text": "\nWrite a function to calculate the sum of perrin numbers.\nassert cal_sum(9) == 49\n"
+    },
+    {
+      "train": 639,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/639"
+        ],
+        "exact": [
+          "Mbpp/639"
+        ],
+        "function": [
+          "Mbpp/639"
+        ],
+        "similarity": [
+          "Mbpp/639"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/639",
+      "train_text": "Write a function to sum the length of the names of a given list of names after removing the names that start with a lowercase letter.",
+      "eval_text": "\nWrite a function to sum the length of the names of a given list of names after removing the names that start with a lowercase letter.\nassert sample_nam(['sally', 'Dylan', 'rebecca', 'Diana', 'Joanne', 'keith'])==16\n"
+    },
+    {
+      "train": 641,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/641"
+        ],
+        "exact": [
+          "Mbpp/641"
+        ],
+        "function": [
+          "Mbpp/641"
+        ],
+        "similarity": [
+          "Mbpp/59",
+          "Mbpp/80",
+          "Mbpp/135",
+          "Mbpp/279",
+          "Mbpp/641"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/641",
+      "train_text": "Write a function to find the nth nonagonal number.",
+      "eval_text": "\nWrite a function to find the nth nonagonal number.\nassert is_nonagonal(10) == 325\n"
+    },
+    {
+      "train": 643,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/643"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/643"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.4375,
+      "nearest": "Mbpp/454",
+      "train_text": "Write a function that matches a word containing 'z', not at the start or end of the word.",
+      "eval_text": "\nWrite a function that matches a word containing 'z'.\nassert text_match_wordz(\"pythonz.\")==True\n"
+    },
+    {
+      "train": 644,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/644"
+        ],
+        "exact": [
+          "Mbpp/644"
+        ],
+        "function": [
+          "Mbpp/644"
+        ],
+        "similarity": [
+          "Mbpp/644"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/644",
+      "train_text": "Write a python function to reverse an array upto a given position.",
+      "eval_text": "\nWrite a python function to reverse an array upto a given position.\nassert reverse_Array_Upto_K([1, 2, 3, 4, 5, 6],4) == [4, 3, 2, 1, 5, 6]\n"
+    },
+    {
+      "train": 645,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.2608695652173913,
+      "nearest": "Mbpp/784",
+      "train_text": "Write a function to find the product of it\u2019s kth index in the given tuples.",
+      "eval_text": "\nWrite a function to find the product of first even and odd number of a given list.\nassert mul_even_odd([1,3,5,7,4,1,6,8])==4\n"
+    },
+    {
+      "train": 657,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/479"
+        ],
+        "similarity": [
+          "Mbpp/479",
+          "Mbpp/577"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/577",
+      "train_text": "Write a python function to find the first digit in factorial of a given number.",
+      "eval_text": "\nWrite a python function to find the last digit in factorial of a given number.\nassert last_Digit_Factorial(4) == 4\n"
+    },
+    {
+      "train": 658,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/130"
+        ],
+        "similarity": [
+          "Mbpp/130"
+        ]
+      },
+      "jaccard": 0.6,
+      "nearest": "Mbpp/130",
+      "train_text": "Write a function to find the item with maximum occurrences in a given list.",
+      "eval_text": "\nWrite a function to find the item with maximum frequency in a given list.\nassert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2])==2\n"
+    },
+    {
+      "train": 662,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/71",
+          "Mbpp/141"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/71",
+      "train_text": "Write a function to sort a list in a dictionary.",
+      "eval_text": "\nWrite a function to sort a list of elements.\nassert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]\n"
+    },
+    {
+      "train": 671,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/311"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/311",
+      "train_text": "Write a python function to set the right most unset bit.",
+      "eval_text": "\nWrite a python function to set the left most unset bit.\nassert set_left_most_unset_bit(10) == 14\n"
+    },
+    {
+      "train": 673,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/252"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.3888888888888889,
+      "nearest": "Mbpp/439",
+      "train_text": "Write a python function to convert a list of multiple integers into a single integer.",
+      "eval_text": "\nWrite a function to join a list of multiple integers into a single integer.\nassert multiple_to_single([11, 33, 50])==113350\n"
+    },
+    {
+      "train": 683,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/72"
+        ]
+      },
+      "jaccard": 0.6086956521739131,
+      "nearest": "Mbpp/72",
+      "train_text": "Write a python function to check whether the given number can be represented by sum of two squares or not.",
+      "eval_text": "\nWrite a python function to check whether the given number can be represented as the difference of two squares or not.\nassert dif_Square(5) == True\n"
+    },
+    {
+      "train": 688,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/124"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/124",
+      "train_text": "Write a function to get the length of a complex number.",
+      "eval_text": "\nWrite a function to get the angle of a complex number.\nassert math.isclose(angle_complex(0,1j), 1.5707963267948966, rel_tol=0.001)\n"
+    },
+    {
+      "train": 692,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/577"
+        ]
+      },
+      "jaccard": 0.5882352941176471,
+      "nearest": "Mbpp/577",
+      "train_text": "Write a python function to find the last two digits in factorial of a given number.",
+      "eval_text": "\nWrite a python function to find the last digit in factorial of a given number.\nassert last_Digit_Factorial(4) == 4\n"
+    },
+    {
+      "train": 695,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/433"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.39285714285714285,
+      "nearest": "Mbpp/809",
+      "train_text": "Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.",
+      "eval_text": "\nWrite a function to check if each element of second tuple is smaller than its corresponding element in the first tuple.\nassert check_smaller((1, 2, 3), (2, 3, 4)) == False\n"
+    },
+    {
+      "train": 702,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.21739130434782608,
+      "nearest": "Mbpp/410",
+      "train_text": "Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.",
+      "eval_text": "\nWrite a function to find the minimum value in a given heterogeneous list.\nassert min_val(['Python', 3, 2, 4, 5, 'version'])==2\n"
+    },
+    {
+      "train": 705,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/104",
+          "Mbpp/569"
+        ],
+        "similarity": [
+          "Mbpp/71",
+          "Mbpp/141"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/71",
+      "train_text": "Write a function to sort a list of lists by length and value.",
+      "eval_text": "\nWrite a function to sort a list of elements.\nassert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]\n"
+    },
+    {
+      "train": 707,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/224"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2631578947368421,
+      "nearest": "Mbpp/66",
+      "train_text": "Write a python function to count the total set bits from 1 to n.",
+      "eval_text": "\nWrite a python function to count the number of positive numbers in a list.\nassert pos_count([1,-2,3,-4]) == 2\n"
+    },
+    {
+      "train": 717,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.4,
+      "nearest": "Mbpp/448",
+      "train_text": "Write a function to calculate the standard deviation.",
+      "eval_text": "\nWrite a function to calculate the sum of perrin numbers.\nassert cal_sum(9) == 49\n"
+    },
+    {
+      "train": 719,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/787",
+          "Mbpp/794"
+        ]
+      },
+      "jaccard": 0.6111111111111112,
+      "nearest": "Mbpp/787",
+      "train_text": "Write a function that matches a string that has an a followed by zero or more b's.",
+      "eval_text": "\nWrite a function that matches a string that has an a followed by three 'b'.\nassert not text_match_three(\"ac\")\n"
+    },
+    {
+      "train": 720,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/720"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/720"
+        ],
+        "similarity": [
+          "Mbpp/720"
+        ]
+      },
+      "jaccard": 0.5714285714285714,
+      "nearest": "Mbpp/720",
+      "train_text": "Write a function to add a dictionary to the tuple.",
+      "eval_text": "\nWrite a function to add a dictionary to the tuple. The output should be a tuple.\nassert add_dict_to_tuple((4, 5, 6), {\"MSAM\" : 1, \"is\" : 2, \"best\" : 3} ) == (4, 5, 6, {'MSAM': 1, 'is': 2, 'best': 3})\n"
+    },
+    {
+      "train": 721,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/721"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/721"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.16091954022988506,
+      "nearest": "Mbpp/721",
+      "train_text": "Write a function to find a path with the maximum average over all existing paths for the given square matrix of size n*n.",
+      "eval_text": "\nGiven a square matrix of size N*N given as a list of lists, where each cell is associated with a specific cost. A path is defined as a specific sequence of cells that starts from the top-left cell move only right or down and ends on bottom right cell. We want to find a path with the maximum average over all existing paths. Average is computed as total cost divided by the number of cells visited in the path.\nassert maxAverageOfPath([[1, 2, 3], [6, 5, 4], [7, 3, 9]]) == 5.2\n"
+    },
+    {
+      "train": 722,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/722"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/722"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.17647058823529413,
+      "nearest": "Mbpp/426",
+      "train_text": "Write a function to filter the height and width of students which are stored in a dictionary.",
+      "eval_text": "\nWrite a function to filter odd numbers.\nassert filter_oddnumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1,3,5,7,9]\n"
+    },
+    {
+      "train": 723,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/723"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/723"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2,
+      "nearest": "Mbpp/425",
+      "train_text": "Write a function to count the same pair in two given lists using map function.",
+      "eval_text": "\nWrite a function to count the number of sublists containing a particular element.\nassert count_element_in_list([[1, 3], [5, 7], [1, 11], [1, 15, 7]],1)==3\n"
+    },
+    {
+      "train": 724,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/724"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/724"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.48,
+      "nearest": "Mbpp/724",
+      "train_text": "Write a function to calculate the sum of all digits of the base to the specified power.",
+      "eval_text": "\nWrite a function that takes base and power as arguments and calculate the sum of all digits of the base to the specified power.\nassert power_base_sum(2,100)==115\n"
+    },
+    {
+      "train": 725,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/725"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/725"
+        ],
+        "similarity": [
+          "Mbpp/725"
+        ]
+      },
+      "jaccard": 0.7857142857142857,
+      "nearest": "Mbpp/725",
+      "train_text": "Write a function to extract values between quotation marks of the given string by using regex.",
+      "eval_text": "\nWrite a function to extract values between quotation marks \" \" of the given string.\nassert extract_quotation('Cortex \"A53\" Based \"multi\" tasking \"Processor\"') == ['A53', 'multi', 'Processor']\n"
+    },
+    {
+      "train": 726,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/726"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/726"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2631578947368421,
+      "nearest": "Mbpp/470",
+      "train_text": "Write a function to multiply the adjacent elements of the given tuple.",
+      "eval_text": "\nWrite a function to find the pairwise addition of the neighboring elements of the given tuple.\nassert add_pairwise((1, 5, 7, 8, 10)) == (6, 12, 15, 18)\n"
+    },
+    {
+      "train": 728,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/728"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/728"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2,
+      "nearest": "Mbpp/426",
+      "train_text": "Write a function to sum elements in two lists.",
+      "eval_text": "\nWrite a function to filter odd numbers.\nassert filter_oddnumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[1,3,5,7,9]\n"
+    },
+    {
+      "train": 730,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/730"
+        ],
+        "exact": [
+          "Mbpp/730"
+        ],
+        "function": [
+          "Mbpp/730"
+        ],
+        "similarity": [
+          "Mbpp/730"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/730",
+      "train_text": "Write a function to remove consecutive duplicates of a given list.",
+      "eval_text": "\nWrite a function to remove consecutive duplicates of a given list.\nassert consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4 ])==[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 4]\n"
+    },
+    {
+      "train": 731,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/731"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/731"
+        ],
+        "similarity": [
+          "Mbpp/233",
+          "Mbpp/266",
+          "Mbpp/731"
+        ]
+      },
+      "jaccard": 0.8181818181818182,
+      "nearest": "Mbpp/233",
+      "train_text": "Write a function to find the lateral surface area of a cone.",
+      "eval_text": "\nWrite a function to find the lateral surface area of a cylinder.\nassert math.isclose(lateralsuface_cylinder(10,5), 314.15000000000003, rel_tol=0.001)\n"
+    },
+    {
+      "train": 732,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/732"
+        ],
+        "exact": [
+          "Mbpp/732"
+        ],
+        "function": [
+          "Mbpp/732"
+        ],
+        "similarity": [
+          "Mbpp/732"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/732",
+      "train_text": "Write a function to replace all occurrences of spaces, commas, or dots with a colon.",
+      "eval_text": "\nWrite a function to replace all occurrences of spaces, commas, or dots with a colon.\nassert replace_specialchar('Python language, Programming language.')==('Python:language::Programming:language:')\n"
+    },
+    {
+      "train": 733,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/733"
+        ],
+        "exact": [
+          "Mbpp/733"
+        ],
+        "function": [
+          "Mbpp/733"
+        ],
+        "similarity": [
+          "Mbpp/733"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/733",
+      "train_text": "Write a function to find the index of the first occurrence of a given number in a sorted array.",
+      "eval_text": "\nWrite a function to find the index of the first occurrence of a given number in a sorted array.\nassert find_first_occurrence([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5) == 1\n"
+    },
+    {
+      "train": 734,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/734"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/734"
+        ],
+        "similarity": [
+          "Mbpp/734"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/734",
+      "train_text": "Write a python function to find sum of products of all possible subarrays.",
+      "eval_text": "\nWrite a python function to find sum of products of all possible sublists of a given list. \nassert sum_Of_Subarray_Prod([1,2,3]) == 20\n"
+    },
+    {
+      "train": 735,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/735"
+        ],
+        "exact": [
+          "Mbpp/735"
+        ],
+        "function": [
+          "Mbpp/735"
+        ],
+        "similarity": [
+          "Mbpp/735"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/735",
+      "train_text": "Write a python function to toggle bits of the number except the first and the last bit.",
+      "eval_text": "\nWrite a python function to toggle bits of the number except the first and the last bit. \nassert toggle_middle_bits(9) == 15\n"
+    },
+    {
+      "train": 736,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/736"
+        ],
+        "exact": [
+          "Mbpp/736"
+        ],
+        "function": [
+          "Mbpp/736"
+        ],
+        "similarity": [
+          "Mbpp/736",
+          "Mbpp/786"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/736",
+      "train_text": "Write a function to locate the left insertion point for a specified value in sorted order.",
+      "eval_text": "\nWrite a function to locate the left insertion point for a specified value in sorted order. \nassert left_insertion([1,2,4,5],6)==4\n"
+    },
+    {
+      "train": 737,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/737"
+        ],
+        "exact": [
+          "Mbpp/737"
+        ],
+        "function": [
+          "Mbpp/737"
+        ],
+        "similarity": [
+          "Mbpp/737"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/737",
+      "train_text": "Write a function to check whether the given string is starting with a vowel or not using regex.",
+      "eval_text": "\nWrite a function to check whether the given string is starting with a vowel or not using regex.\nassert check_str(\"annie\")\n"
+    },
+    {
+      "train": 739,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/739"
+        ],
+        "exact": [
+          "Mbpp/739"
+        ],
+        "function": [
+          "Mbpp/739"
+        ],
+        "similarity": [
+          "Mbpp/739"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/739",
+      "train_text": "Write a python function to find the index of smallest triangular number with n digits.",
+      "eval_text": "\nWrite a python function to find the index of smallest triangular number with n digits. \nassert find_Index(2) == 4\n"
+    },
+    {
+      "train": 740,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/740"
+        ],
+        "exact": [
+          "Mbpp/740"
+        ],
+        "function": [
+          "Mbpp/740"
+        ],
+        "similarity": [
+          "Mbpp/740"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/740",
+      "train_text": "Write a function to convert the given tuple to a key-value dictionary using adjacent elements.",
+      "eval_text": "\nWrite a function to convert the given tuple to a key-value dictionary using adjacent elements. \nassert tuple_to_dict((1, 5, 7, 10, 13, 5)) == {1: 5, 7: 10, 13: 5}\n"
+    },
+    {
+      "train": 741,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/741"
+        ],
+        "exact": [
+          "Mbpp/741"
+        ],
+        "function": [
+          "Mbpp/741"
+        ],
+        "similarity": [
+          "Mbpp/741"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/741",
+      "train_text": "Write a python function to check whether all the characters are same or not.",
+      "eval_text": "\nWrite a python function to check whether all the characters are same or not.\nassert all_Characters_Same(\"python\") == False\n"
+    },
+    {
+      "train": 742,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/742"
+        ],
+        "exact": [
+          "Mbpp/742"
+        ],
+        "function": [
+          "Mbpp/742"
+        ],
+        "similarity": [
+          "Mbpp/742"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/742",
+      "train_text": "Write a function to caluclate the area of a tetrahedron.",
+      "eval_text": "\nWrite a function to caluclate the area of a tetrahedron.\nassert area_tetrahedron(3)==15.588457268119894\n"
+    },
+    {
+      "train": 743,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/743"
+        ],
+        "exact": [
+          "Mbpp/743"
+        ],
+        "function": [
+          "Mbpp/743"
+        ],
+        "similarity": [
+          "Mbpp/743"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/743",
+      "train_text": "Write a function to rotate a given list by specified number of items to the right direction.",
+      "eval_text": "\nWrite a function to rotate a given list by specified number of items to the right direction. \nassert rotate_right([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],3)==[8, 9, 10, 1, 2, 3, 4, 5, 6, 7]\n"
+    },
+    {
+      "train": 744,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/744"
+        ],
+        "exact": [
+          "Mbpp/744"
+        ],
+        "function": [
+          "Mbpp/744"
+        ],
+        "similarity": [
+          "Mbpp/744"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/744",
+      "train_text": "Write a function to check if the given tuple has any none value or not.",
+      "eval_text": "\nWrite a function to check if the given tuple has any none value or not.\nassert check_none((10, 4, 5, 6, None)) == True\n"
+    },
+    {
+      "train": 745,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/745"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/745"
+        ],
+        "similarity": [
+          "Mbpp/745"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/745",
+      "train_text": "Write a function to find numbers within a given range where every number is divisible by every digit it contains.",
+      "eval_text": "\nWrite a function to find numbers within a given range from startnum ti endnum where every number is divisible by every digit it contains. \nassert divisible_by_digits(1,22)==[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 22]\n"
+    },
+    {
+      "train": 748,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/748"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/748"
+        ],
+        "similarity": [
+          "Mbpp/748"
+        ]
+      },
+      "jaccard": 0.8235294117647058,
+      "nearest": "Mbpp/748",
+      "train_text": "Write a function to put spaces between words starting with capital letters in a given string by using regex.",
+      "eval_text": "\nWrite a function to put spaces between words starting with capital letters in a given string.\nassert capital_words_spaces(\"Python\") == 'Python'\n"
+    },
+    {
+      "train": 749,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/749"
+        ],
+        "exact": [
+          "Mbpp/749"
+        ],
+        "function": [
+          "Mbpp/749"
+        ],
+        "similarity": [
+          "Mbpp/749"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/749",
+      "train_text": "Write a function to sort a given list of strings of numbers numerically.",
+      "eval_text": "\nWrite a function to sort a given list of strings of numbers numerically. \nassert sort_numeric_strings( ['4','12','45','7','0','100','200','-12','-500'])==[-500, -12, 0, 4, 7, 12, 45, 100, 200]\n"
+    },
+    {
+      "train": 750,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/750"
+        ],
+        "exact": [
+          "Mbpp/750"
+        ],
+        "function": [
+          "Mbpp/750"
+        ],
+        "similarity": [
+          "Mbpp/750"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/750",
+      "train_text": "Write a function to add the given tuple to the given list.",
+      "eval_text": "\nWrite a function to add the given tuple to the given list.\nassert add_tuple([5, 6, 7], (9, 10)) == [5, 6, 7, 9, 10]\n"
+    },
+    {
+      "train": 751,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/751"
+        ],
+        "exact": [
+          "Mbpp/751"
+        ],
+        "function": [
+          "Mbpp/751"
+        ],
+        "similarity": [
+          "Mbpp/751"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/751",
+      "train_text": "Write a function to check if the given array represents min heap or not.",
+      "eval_text": "\nWrite a function to check if the given array represents min heap or not. \nassert check_min_heap([1, 2, 3, 4, 5, 6]) == True\n"
+    },
+    {
+      "train": 752,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/752"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/752"
+        ],
+        "similarity": [
+          "Mbpp/59",
+          "Mbpp/80",
+          "Mbpp/135",
+          "Mbpp/279",
+          "Mbpp/641"
+        ]
+      },
+      "jaccard": 0.5555555555555556,
+      "nearest": "Mbpp/80",
+      "train_text": "Write a function to find the nth jacobsthal number.",
+      "eval_text": "\nWrite a function to find the nth tetrahedral number.\nassert tetrahedral_number(5) == 35\n"
+    },
+    {
+      "train": 753,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/753"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/753"
+        ],
+        "similarity": [
+          "Mbpp/753"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/753",
+      "train_text": "Write a function to find minimum k records from tuple list.",
+      "eval_text": "\nWrite a function to find minimum k records from tuple list.  - in this case a verbatim copy of test cases\nassert min_k([('Manjeet', 10), ('Akshat', 4), ('Akash', 2), ('Nikhil', 8)], 2) == [('Akash', 2), ('Akshat', 4)]\n"
+    },
+    {
+      "train": 754,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/754"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/754"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.23076923076923078,
+      "nearest": "Mbpp/86",
+      "train_text": "Write a function to find common index elements from three lists.",
+      "eval_text": "\nWrite a function to find nth centered hexagonal number.\nassert centered_hexagonal_number(10) == 271\n"
+    },
+    {
+      "train": 755,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/755"
+        ],
+        "exact": [
+          "Mbpp/755"
+        ],
+        "function": [
+          "Mbpp/755"
+        ],
+        "similarity": [
+          "Mbpp/755"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/755",
+      "train_text": "Write a function to find the second smallest number in a list.",
+      "eval_text": "\nWrite a function to find the second smallest number in a list.\nassert second_smallest([1, 2, -8, -2, 0, -2])==-2\n"
+    },
+    {
+      "train": 756,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/787",
+          "Mbpp/794"
+        ]
+      },
+      "jaccard": 0.6470588235294118,
+      "nearest": "Mbpp/787",
+      "train_text": "Write a function that matches a string that has an a followed by zero or one 'b'.",
+      "eval_text": "\nWrite a function that matches a string that has an a followed by three 'b'.\nassert not text_match_three(\"ac\")\n"
+    },
+    {
+      "train": 757,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/757"
+        ],
+        "exact": [
+          "Mbpp/757"
+        ],
+        "function": [
+          "Mbpp/757"
+        ],
+        "similarity": [
+          "Mbpp/757"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/757",
+      "train_text": "Write a function to count the pairs of reverse strings in the given string list.",
+      "eval_text": "\nWrite a function to count the pairs of reverse strings in the given string list. \nassert count_reverse_pairs([\"julia\", \"best\", \"tseb\", \"for\", \"ailuj\"])== 2\n"
+    },
+    {
+      "train": 758,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/758"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/758"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.18181818181818182,
+      "nearest": "Mbpp/142",
+      "train_text": "Write a function to count number of unique lists within a list.",
+      "eval_text": "\nWrite a function to count number items that are identical in the same position of three given lists.\nassert count_samepair([1,2,3,4,5,6,7,8],[2,2,3,1,2,6,7,9],[2,1,3,1,2,6,7,9])==3\n"
+    },
+    {
+      "train": 759,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/759"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/759"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.3,
+      "nearest": "Mbpp/759",
+      "train_text": "Write a function to check a decimal with a precision of 2.",
+      "eval_text": "\nWrite a function to check whether a given string is a decimal number with a precision of 2.\nassert is_decimal('123.11')==True\n"
+    },
+    {
+      "train": 760,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/760"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/760"
+        ],
+        "similarity": [
+          "Mbpp/760"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/760",
+      "train_text": "Write a python function to check whether an array contains only one distinct element or not.",
+      "eval_text": "\nWrite a python function to check whether a list of numbers contains only one distinct element or not.\nassert unique_Element([1,1,1]) == True\n"
+    },
+    {
+      "train": 762,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/762"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/762"
+        ],
+        "similarity": [
+          "Mbpp/455",
+          "Mbpp/762"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/455",
+      "train_text": "Write a function to check whether the given month number contains 30 days or not.",
+      "eval_text": "\nWrite a function to check whether the given month number contains 31 days or not.\nassert check_monthnumb_number(5)==True\n"
+    },
+    {
+      "train": 763,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/763"
+        ],
+        "exact": [
+          "Mbpp/763"
+        ],
+        "function": [],
+        "similarity": [
+          "Mbpp/145",
+          "Mbpp/763"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/763",
+      "train_text": "Write a python function to find the minimum difference between any two elements in a given array.",
+      "eval_text": "\nWrite a python function to find the minimum difference between any two elements in a given array. \nassert find_min_diff((1,5,3,19,18,25),6) == 1\n"
+    },
+    {
+      "train": 764,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/764"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/764"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.4,
+      "nearest": "Mbpp/764",
+      "train_text": "Write a python function to count numeric values in a given string.",
+      "eval_text": "\nWrite a python function to count number of digits in a given string.\nassert number_ctr('program2bedone') == 1\n"
+    },
+    {
+      "train": 765,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/765"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/765"
+        ],
+        "similarity": [
+          "Mbpp/765"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/765",
+      "train_text": "Write a function to find nth polite number.",
+      "eval_text": "\nWrite a function to find nth polite number. geeksforgeeks.org/n-th-polite-number/\nassert is_polite(7) == 11\n"
+    },
+    {
+      "train": 766,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/766"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/766"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.47368421052631576,
+      "nearest": "Mbpp/766",
+      "train_text": "Write a function to iterate over all pairs of consecutive items in a given list.",
+      "eval_text": "\nWrite a function to return a list of all pairs of consecutive items in a given list.\nassert pair_wise([1,1,2,3,3,4,4,5])==[(1, 1), (1, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5)]\n"
+    },
+    {
+      "train": 767,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/767"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/556",
+          "Mbpp/767"
+        ]
+      },
+      "jaccard": 0.5384615384615384,
+      "nearest": "Mbpp/767",
+      "train_text": "Write a python function to count the number of pairs whose sum is equal to \u2018sum\u2019.",
+      "eval_text": "\nWrite a python function to count the number of pairs whose sum is equal to \u2018sum\u2019. The funtion gets as input a list of numbers and the sum,\nassert get_pairs_count([1,1,1,1],2) == 6\n"
+    },
+    {
+      "train": 769,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/769"
+        ],
+        "exact": [
+          "Mbpp/769"
+        ],
+        "function": [
+          "Mbpp/769"
+        ],
+        "similarity": [
+          "Mbpp/769"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/769",
+      "train_text": "Write a python function to get the difference between two lists.",
+      "eval_text": "\nWrite a python function to get the difference between two lists.\nassert (Diff([10, 15, 20, 25, 30, 35, 40], [25, 40, 35])) == [10, 20, 30, 15]\n"
+    },
+    {
+      "train": 770,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/770"
+        ],
+        "exact": [
+          "Mbpp/770"
+        ],
+        "function": [],
+        "similarity": [
+          "Mbpp/770"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/770",
+      "train_text": "Write a python function to find the sum of fourth power of first n odd natural numbers.",
+      "eval_text": "\nWrite a python function to find the sum of fourth power of first n odd natural numbers.\nassert odd_num_sum(2) == 82\n"
+    },
+    {
+      "train": 771,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/771"
+        ],
+        "exact": [
+          "Mbpp/771"
+        ],
+        "function": [
+          "Mbpp/771"
+        ],
+        "similarity": [
+          "Mbpp/771"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/771",
+      "train_text": "Write a function to check if the given expression is balanced or not.",
+      "eval_text": "\nWrite a function to check if the given expression is balanced or not. \nassert check_expression(\"{()}[{}]\") == True\n"
+    },
+    {
+      "train": 772,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/772"
+        ],
+        "exact": [
+          "Mbpp/772"
+        ],
+        "function": [
+          "Mbpp/772"
+        ],
+        "similarity": [
+          "Mbpp/772"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/772",
+      "train_text": "Write a function to remove all the words with k length in the given string.",
+      "eval_text": "\nWrite a function to remove all the words with k length in the given string.\nassert remove_length('The person is most value tet', 3) == 'person is most value'\n"
+    },
+    {
+      "train": 773,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/773"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/773"
+        ],
+        "similarity": [
+          "Mbpp/773"
+        ]
+      },
+      "jaccard": 0.65,
+      "nearest": "Mbpp/773",
+      "train_text": "Write a function to find the occurrence and position of the substrings within a string.",
+      "eval_text": "\nWrite a function to find the occurrence and position of the substrings within a string. Return None if there is no match.\nassert occurance_substring('python programming, python language','python')==('python', 0, 6)\n"
+    },
+    {
+      "train": 775,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/775"
+        ],
+        "exact": [
+          "Mbpp/775"
+        ],
+        "function": [
+          "Mbpp/775"
+        ],
+        "similarity": [
+          "Mbpp/775"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/775",
+      "train_text": "Write a python function to check whether every odd index contains odd numbers of a given list.",
+      "eval_text": "\nWrite a python function to check whether every odd index contains odd numbers of a given list.\nassert odd_position([2,1,4,3,6,7,6,3]) == True\n"
+    },
+    {
+      "train": 777,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/777"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/777"
+        ]
+      },
+      "jaccard": 0.8666666666666667,
+      "nearest": "Mbpp/777",
+      "train_text": "Write a python function to find the sum of non-repeated elements in a given array.",
+      "eval_text": "\nWrite a python function to find the sum of non-repeated elements in a given list.\nassert find_sum([1,2,3,1,1,4,5,6]) == 21\n"
+    },
+    {
+      "train": 778,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/778"
+        ],
+        "exact": [
+          "Mbpp/778"
+        ],
+        "function": [
+          "Mbpp/778"
+        ],
+        "similarity": [
+          "Mbpp/778"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/778",
+      "train_text": "Write a function to pack consecutive duplicates of a given list elements into sublists.",
+      "eval_text": "\nWrite a function to pack consecutive duplicates of a given list elements into sublists.\nassert pack_consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4])==[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]\n"
+    },
+    {
+      "train": 779,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/758"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.375,
+      "nearest": "Mbpp/425",
+      "train_text": "Write a function to count the number of unique lists within a list.",
+      "eval_text": "\nWrite a function to count the number of sublists containing a particular element.\nassert count_element_in_list([[1, 3], [5, 7], [1, 11], [1, 15, 7]],1)==3\n"
+    },
+    {
+      "train": 780,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/780"
+        ],
+        "exact": [
+          "Mbpp/780"
+        ],
+        "function": [
+          "Mbpp/780"
+        ],
+        "similarity": [
+          "Mbpp/780"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/780",
+      "train_text": "Write a function to find the combinations of sums with tuples in the given tuple list.",
+      "eval_text": "\nWrite a function to find the combinations of sums with tuples in the given tuple list. \nassert find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)]) == [(8, 11), (7, 5), (8, 14), (11, 8), (12, 17), (11, 11)]\n"
+    },
+    {
+      "train": 781,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/781"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/781"
+        ]
+      },
+      "jaccard": 0.8461538461538461,
+      "nearest": "Mbpp/781",
+      "train_text": "Write a python function to check whether the count of divisors is even or odd.",
+      "eval_text": "\nWrite a python function to check whether the count of divisors is even. \nassert count_divisors(10)\n"
+    },
+    {
+      "train": 782,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/782"
+        ],
+        "exact": [
+          "Mbpp/782"
+        ],
+        "function": [],
+        "similarity": [
+          "Mbpp/782",
+          "Mbpp/798"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/782",
+      "train_text": "Write a python function to find the sum of all odd length subarrays.",
+      "eval_text": "\nWrite a python function to find the sum of all odd length subarrays. \nassert odd_length_sum([1,2,4]) == 14\n"
+    },
+    {
+      "train": 784,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/784"
+        ],
+        "exact": [
+          "Mbpp/784"
+        ],
+        "function": [
+          "Mbpp/784"
+        ],
+        "similarity": [
+          "Mbpp/784"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/784",
+      "train_text": "Write a function to find the product of first even and odd number of a given list.",
+      "eval_text": "\nWrite a function to find the product of first even and odd number of a given list.\nassert mul_even_odd([1,3,5,7,4,1,6,8])==4\n"
+    },
+    {
+      "train": 785,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/785"
+        ],
+        "exact": [
+          "Mbpp/785"
+        ],
+        "function": [
+          "Mbpp/785"
+        ],
+        "similarity": [
+          "Mbpp/785"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/785",
+      "train_text": "Write a function to convert tuple string to integer tuple.",
+      "eval_text": "\nWrite a function to convert tuple string to integer tuple.\nassert tuple_str_int(\"(7, 8, 9)\") == (7, 8, 9)\n"
+    },
+    {
+      "train": 786,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/786"
+        ],
+        "exact": [
+          "Mbpp/786"
+        ],
+        "function": [
+          "Mbpp/786"
+        ],
+        "similarity": [
+          "Mbpp/736",
+          "Mbpp/786"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/786",
+      "train_text": "Write a function to locate the right insertion point for a specified value in sorted order.",
+      "eval_text": "\nWrite a function to locate the right insertion point for a specified value in sorted order.\nassert right_insertion([1,2,4,5],6)==4\n"
+    },
+    {
+      "train": 787,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/787"
+        ],
+        "exact": [
+          "Mbpp/787"
+        ],
+        "function": [
+          "Mbpp/787"
+        ],
+        "similarity": [
+          "Mbpp/787",
+          "Mbpp/794"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/787",
+      "train_text": "Write a function that matches a string that has an a followed by three 'b'.",
+      "eval_text": "\nWrite a function that matches a string that has an a followed by three 'b'.\nassert not text_match_three(\"ac\")\n"
+    },
+    {
+      "train": 788,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/788"
+        ],
+        "exact": [
+          "Mbpp/788"
+        ],
+        "function": [
+          "Mbpp/788"
+        ],
+        "similarity": [
+          "Mbpp/788"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/788",
+      "train_text": "Write a function to create a new tuple from the given string and list.",
+      "eval_text": "\nWrite a function to create a new tuple from the given string and list.\nassert new_tuple([\"WEB\", \"is\"], \"best\") == ('WEB', 'is', 'best')\n"
+    },
+    {
+      "train": 790,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/790"
+        ],
+        "exact": [
+          "Mbpp/790"
+        ],
+        "function": [
+          "Mbpp/790"
+        ],
+        "similarity": [
+          "Mbpp/790"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/790",
+      "train_text": "Write a python function to check whether every even index contains even numbers of a given list.",
+      "eval_text": "\nWrite a python function to check whether every even index contains even numbers of a given list.\nassert even_position([3,2,1]) == False\n"
+    },
+    {
+      "train": 791,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/791"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/791"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.38461538461538464,
+      "nearest": "Mbpp/791",
+      "train_text": "Write a function to remove the nested record from the given tuple.",
+      "eval_text": "\nWrite a function to remove tuples from the given tuple.\nassert remove_nested((1, 5, 7, (4, 6), 10)) == (1, 5, 7, 10)\n"
+    },
+    {
+      "train": 792,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/792"
+        ],
+        "exact": [
+          "Mbpp/792"
+        ],
+        "function": [
+          "Mbpp/792"
+        ],
+        "similarity": [
+          "Mbpp/792"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/792",
+      "train_text": "Write a python function to count the number of lists in a given number of lists.",
+      "eval_text": "\nWrite a python function to count the number of lists in a given number of lists.\nassert count_list([[1, 3], [5, 7], [9, 11], [13, 15, 17]]) == 4\n"
+    },
+    {
+      "train": 793,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/793"
+        ],
+        "exact": [
+          "Mbpp/793"
+        ],
+        "function": [
+          "Mbpp/793"
+        ],
+        "similarity": [
+          "Mbpp/793"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/793",
+      "train_text": "Write a python function to find the last position of an element in a sorted array.",
+      "eval_text": "\nWrite a python function to find the last position of an element in a sorted array.\nassert last([1,2,3],1) == 0\n"
+    },
+    {
+      "train": 794,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/794"
+        ],
+        "exact": [
+          "Mbpp/794"
+        ],
+        "function": [
+          "Mbpp/794"
+        ],
+        "similarity": [
+          "Mbpp/787",
+          "Mbpp/794"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/794",
+      "train_text": "Write a function that matches a string that has an 'a' followed by anything, ending in 'b'.",
+      "eval_text": "\nWrite a function that matches a string that has an 'a' followed by anything, ending in 'b'.\nassert text_starta_endb(\"aabbbb\")\n"
+    },
+    {
+      "train": 796,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/796"
+        ],
+        "exact": [
+          "Mbpp/796"
+        ],
+        "function": [
+          "Mbpp/796"
+        ],
+        "similarity": [
+          "Mbpp/796"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/796",
+      "train_text": "Write function to find the sum of all items in the given dictionary.",
+      "eval_text": "\nWrite function to find the sum of all items in the given dictionary.\nassert return_sum({'a': 100, 'b':200, 'c':300}) == 600\n"
+    },
+    {
+      "train": 797,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/797"
+        ],
+        "exact": [
+          "Mbpp/797"
+        ],
+        "function": [],
+        "similarity": [
+          "Mbpp/797"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/797",
+      "train_text": "Write a python function to find the sum of all odd natural numbers within the range l and r.",
+      "eval_text": "\nWrite a python function to find the sum of all odd natural numbers within the range l and r.\nassert sum_in_range(2,5) == 8\n"
+    },
+    {
+      "train": 798,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/798"
+        ],
+        "exact": [
+          "Mbpp/798"
+        ],
+        "function": [
+          "Mbpp/798"
+        ],
+        "similarity": [
+          "Mbpp/453",
+          "Mbpp/782",
+          "Mbpp/798"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/798",
+      "train_text": "Write a python function to find the sum of an array.",
+      "eval_text": "\nWrite a python function to find the sum of an array.\nassert _sum([1, 2, 3]) == 6\n"
+    },
+    {
+      "train": 799,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/799"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.375,
+      "nearest": "Mbpp/235",
+      "train_text": "Write a python function to left rotate the bits of a given number.",
+      "eval_text": "\nWrite a python function to set all even bits of a given number.\nassert even_bit_set_number(10) == 10\n"
+    },
+    {
+      "train": 800,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/800"
+        ],
+        "exact": [
+          "Mbpp/800"
+        ],
+        "function": [
+          "Mbpp/800"
+        ],
+        "similarity": [
+          "Mbpp/451",
+          "Mbpp/800"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/800",
+      "train_text": "Write a function to remove all whitespaces from a string.",
+      "eval_text": "\nWrite a function to remove all whitespaces from a string.\nassert remove_all_spaces('python  program')==('pythonprogram')\n"
+    },
+    {
+      "train": 801,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/801"
+        ],
+        "exact": [
+          "Mbpp/801"
+        ],
+        "function": [
+          "Mbpp/801"
+        ],
+        "similarity": [
+          "Mbpp/801"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/801",
+      "train_text": "Write a python function to count the number of equal numbers from three given integers.",
+      "eval_text": "\nWrite a python function to count the number of equal numbers from three given integers.\nassert test_three_equal(1,1,1) == 3\n"
+    },
+    {
+      "train": 803,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/803"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/600",
+          "Mbpp/803"
+        ]
+      },
+      "jaccard": 0.6875,
+      "nearest": "Mbpp/803",
+      "train_text": "Write a python function to check whether the given number is a perfect square or not.",
+      "eval_text": "\nWrite a function to check whether the given number is a perfect square or not. \nassert not is_perfect_square(10)\n"
+    },
+    {
+      "train": 804,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/804"
+        ],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.47058823529411764,
+      "nearest": "Mbpp/600",
+      "train_text": "Write a python function to check whether the product of numbers is even or not.",
+      "eval_text": "\nWrite a python function to check whether the given number is even or not.\nassert is_Even(1) == False\n"
+    },
+    {
+      "train": 805,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/805"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/805"
+        ],
+        "similarity": [
+          "Mbpp/805"
+        ]
+      },
+      "jaccard": 0.6190476190476191,
+      "nearest": "Mbpp/805",
+      "train_text": "Write a function to find the list in a list of lists whose sum of elements is the highest.",
+      "eval_text": "\nWrite a function that returns the list in a list of lists whose sum of elements is the highest.\nassert max_sum_list([[1,2,3], [4,5,6], [10,11,12], [7,8,9]])==[10, 11, 12]\n"
+    },
+    {
+      "train": 806,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/806"
+        ],
+        "exact": [
+          "Mbpp/806"
+        ],
+        "function": [
+          "Mbpp/806"
+        ],
+        "similarity": [
+          "Mbpp/806"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/806",
+      "train_text": "Write a function to find maximum run of uppercase characters in the given string.",
+      "eval_text": "\nWrite a function to find maximum run of uppercase characters in the given string.\nassert max_run_uppercase('GeMKSForGERksISBESt') == 5\n"
+    },
+    {
+      "train": 807,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/807"
+        ],
+        "exact": [
+          "Mbpp/807"
+        ],
+        "function": [
+          "Mbpp/807"
+        ],
+        "similarity": [
+          "Mbpp/807"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/807",
+      "train_text": "Write a python function to find the first odd number in a given list of numbers.",
+      "eval_text": "\nWrite a python function to find the first odd number in a given list of numbers.\nassert first_odd([1,3,5]) == 1\n"
+    },
+    {
+      "train": 808,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/808"
+        ],
+        "exact": [
+          "Mbpp/808"
+        ],
+        "function": [
+          "Mbpp/808"
+        ],
+        "similarity": [
+          "Mbpp/808"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/808",
+      "train_text": "Write a function to check if the given tuples contain the k or not.",
+      "eval_text": "\nWrite a function to check if the given tuples contain the k or not.\nassert check_K((10, 4, 5, 6, 8), 6) == True\n"
+    },
+    {
+      "train": 809,
+      "reason": "id",
+      "hits": {
+        "id": [
+          "Mbpp/809"
+        ],
+        "exact": [],
+        "function": [
+          "Mbpp/809"
+        ],
+        "similarity": [
+          "Mbpp/809"
+        ]
+      },
+      "jaccard": 0.6086956521739131,
+      "nearest": "Mbpp/809",
+      "train_text": "Write a function to check if each element of second tuple is smaller than its corresponding index in first tuple.",
+      "eval_text": "\nWrite a function to check if each element of second tuple is smaller than its corresponding element in the first tuple.\nassert check_smaller((1, 2, 3), (2, 3, 4)) == False\n"
+    },
+    {
+      "train": 814,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/458"
+        ]
+      },
+      "jaccard": 0.7777777777777778,
+      "nearest": "Mbpp/458",
+      "train_text": "Write a function to find the area of a rombus.",
+      "eval_text": "\nWrite a function to find the area of a rectangle.\nassert rectangle_area(10,20)==200\n"
+    },
+    {
+      "train": 820,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/455"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/455",
+      "train_text": "Write a function to check whether the given month number contains 28 days or not.",
+      "eval_text": "\nWrite a function to check whether the given month number contains 31 days or not.\nassert check_monthnumb_number(5)==True\n"
+    },
+    {
+      "train": 824,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/412"
+        ]
+      },
+      "jaccard": 0.5384615384615384,
+      "nearest": "Mbpp/412",
+      "train_text": "Write a python function to remove even numbers from a given list.",
+      "eval_text": "\nWrite a python function to remove odd numbers from a given list.\nassert remove_odd([1,2,3]) == [2]\n"
+    },
+    {
+      "train": 831,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/564"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.26666666666666666,
+      "nearest": "Mbpp/296",
+      "train_text": "Write a python function to count equal element pairs from the given array.",
+      "eval_text": "\nWrite a python function to count inversions in an array.\nassert get_Inv_Count([1,20,6,4,5]) == 5\n"
+    },
+    {
+      "train": 836,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/559"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.21428571428571427,
+      "nearest": "Mbpp/86",
+      "train_text": "Write a function to find length of the subarray having maximum sum.",
+      "eval_text": "\nWrite a function to find nth centered hexagonal number.\nassert centered_hexagonal_number(10) == 271\n"
+    },
+    {
+      "train": 837,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/420"
+        ],
+        "similarity": [
+          "Mbpp/420"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/420",
+      "train_text": "Write a python function to find the cube sum of first n odd natural numbers.",
+      "eval_text": "\nWrite a python function to find the cube sum of first n even natural numbers.\nassert cube_Sum(2) == 72\n"
+    },
+    {
+      "train": 843,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.22727272727272727,
+      "nearest": "Mbpp/80",
+      "train_text": "Write a function to find the nth super ugly number from a given prime list of size k using heap queue algorithm.",
+      "eval_text": "\nWrite a function to find the nth tetrahedral number.\nassert tetrahedral_number(5) == 35\n"
+    },
+    {
+      "train": 848,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/458"
+        ]
+      },
+      "jaccard": 0.7777777777777778,
+      "nearest": "Mbpp/458",
+      "train_text": "Write a function to find the area of a trapezium.",
+      "eval_text": "\nWrite a function to find the area of a rectangle.\nassert rectangle_area(10,20)==200\n"
+    },
+    {
+      "train": 858,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/792"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2608695652173913,
+      "nearest": "Mbpp/569",
+      "train_text": "Write a function to count number of lists in a given list of lists and square the count.",
+      "eval_text": "\nWrite a function to sort each sublist of strings in a given list of lists.\nassert sort_sublists([['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']])==[['green', 'orange'], ['black', 'white'], ['black', 'orange', 'white']]\n"
+    },
+    {
+      "train": 866,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/455"
+        ]
+      },
+      "jaccard": 0.625,
+      "nearest": "Mbpp/455",
+      "train_text": "Write a function to check whether the given month name contains 31 days or not.",
+      "eval_text": "\nWrite a function to check whether the given month number contains 31 days or not.\nassert check_monthnumb_number(5)==True\n"
+    },
+    {
+      "train": 868,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/90",
+          "Mbpp/562"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/90",
+      "train_text": "Write a python function to find the length of the last word in a given string.",
+      "eval_text": "\nWrite a python function to find the length of the longest word.\nassert len_log([\"python\",\"PHP\",\"bigdata\"]) == 7\n"
+    },
+    {
+      "train": 870,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/133"
+        ]
+      },
+      "jaccard": 0.5714285714285714,
+      "nearest": "Mbpp/133",
+      "train_text": "Write a function to calculate the sum of the positive numbers of a given list of numbers using lambda function.",
+      "eval_text": "\nWrite a function to calculate the sum of the negative numbers of a given list of numbers.\nassert sum_negativenum([2, 4, -6, -9, 11, -12, 14, -5, 17])==-32\n"
+    },
+    {
+      "train": 879,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/787",
+          "Mbpp/794"
+        ]
+      },
+      "jaccard": 0.8333333333333334,
+      "nearest": "Mbpp/794",
+      "train_text": "Write a function that matches a string that has an 'a' followed by anything, ending in 'b' by using regex.",
+      "eval_text": "\nWrite a function that matches a string that has an 'a' followed by anything, ending in 'b'.\nassert text_starta_endb(\"aabbbb\")\n"
+    },
+    {
+      "train": 881,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/784"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/784",
+      "train_text": "Write a function to find the sum of first even and odd number of a given list.",
+      "eval_text": "\nWrite a function to find the product of first even and odd number of a given list.\nassert mul_even_odd([1,3,5,7,4,1,6,8])==4\n"
+    },
+    {
+      "train": 886,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/98"
+        ]
+      },
+      "jaccard": 0.5217391304347826,
+      "nearest": "Mbpp/98",
+      "train_text": "Write a function to add all the numbers in a list and divide it with the length of the list.",
+      "eval_text": "\nWrite a function to multiply all the numbers in a list and divide with the length of the list.\nassert math.isclose(multiply_num((8, 2, 3, -1, 7)), -67.2, rel_tol=0.001)\n"
+    },
+    {
+      "train": 887,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/600"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/600",
+      "train_text": "Write a python function to check whether the given number is odd or not using bitwise operator.",
+      "eval_text": "\nWrite a python function to check whether the given number is even or not.\nassert is_Even(1) == False\n"
+    },
+    {
+      "train": 888,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/273"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.23809523809523808,
+      "nearest": "Mbpp/433",
+      "train_text": "Write a function to substract the elements of the given nested tuples.",
+      "eval_text": "\nWrite a function to check whether the entered number is greater than the elements of the given array.\nassert check_greater([1, 2, 3, 4, 5], 4) == False\n"
+    },
+    {
+      "train": 893,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/460"
+        ],
+        "similarity": [
+          "Mbpp/460"
+        ]
+      },
+      "jaccard": 0.5384615384615384,
+      "nearest": "Mbpp/460",
+      "train_text": "Write a python function to get the last element of each sublist.",
+      "eval_text": "\nWrite a python function to get the first element of each sublist.\nassert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]\n"
+    },
+    {
+      "train": 896,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/793"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.21428571428571427,
+      "nearest": "Mbpp/749",
+      "train_text": "Write a function to sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.",
+      "eval_text": "\nWrite a function to sort a given list of strings of numbers numerically. \nassert sort_numeric_strings( ['4','12','45','7','0','100','200','-12','-500'])==[-500, -12, 0, 4, 7, 12, 45, 100, 200]\n"
+    },
+    {
+      "train": 899,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/56"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.20833333333333334,
+      "nearest": "Mbpp/781",
+      "train_text": "Write a python function to check whether an array can be sorted or not by picking only the corner elements.",
+      "eval_text": "\nWrite a python function to check whether the count of divisors is even. \nassert count_divisors(10)\n"
+    },
+    {
+      "train": 905,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/798"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/798",
+      "train_text": "Write a python function to find the sum of squares of binomial co-efficients.",
+      "eval_text": "\nWrite a python function to find the sum of an array.\nassert _sum([1, 2, 3]) == 6\n"
+    },
+    {
+      "train": 912,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.2727272727272727,
+      "nearest": "Mbpp/86",
+      "train_text": "Write a function to find ln, m lobb number.",
+      "eval_text": "\nWrite a function to find nth centered hexagonal number.\nassert centered_hexagonal_number(10) == 271\n"
+    },
+    {
+      "train": 922,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/468"
+        ],
+        "similarity": [
+          "Mbpp/415"
+        ]
+      },
+      "jaccard": 0.5,
+      "nearest": "Mbpp/415",
+      "train_text": "Write a function to find a pair with the highest product from a given array of integers.",
+      "eval_text": "\nWrite a python function to find a pair with highest product from a given array of integers.\nassert max_Product([1,2,3,4,7,0,8,4]) == (7,8)\n"
+    },
+    {
+      "train": 926,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.2727272727272727,
+      "nearest": "Mbpp/86",
+      "train_text": "Write a function to find n-th rencontres number.",
+      "eval_text": "\nWrite a function to find nth centered hexagonal number.\nassert centered_hexagonal_number(10) == 271\n"
+    },
+    {
+      "train": 927,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.2857142857142857,
+      "nearest": "Mbpp/448",
+      "train_text": "Write a function to calculate the height of the given binary tree.",
+      "eval_text": "\nWrite a function to calculate the sum of perrin numbers.\nassert cal_sum(9) == 49\n"
+    },
+    {
+      "train": 928,
+      "reason": "exact",
+      "hits": {
+        "id": [],
+        "exact": [
+          "Mbpp/427"
+        ],
+        "function": [
+          "Mbpp/427"
+        ],
+        "similarity": [
+          "Mbpp/427"
+        ]
+      },
+      "jaccard": 1.0,
+      "nearest": "Mbpp/427",
+      "train_text": "Write a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.",
+      "eval_text": "\nWrite a function to convert a date of yyyy-mm-dd format to dd-mm-yyyy format.\nassert change_date_format(\"2026-01-02\") == '02-01-2026'\n"
+    },
+    {
+      "train": 930,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/787"
+        ]
+      },
+      "jaccard": 0.5238095238095238,
+      "nearest": "Mbpp/787",
+      "train_text": "Write a function that matches a string that has an a followed by zero or more b's by using regex.",
+      "eval_text": "\nWrite a function that matches a string that has an a followed by three 'b'.\nassert not text_match_three(\"ac\")\n"
+    },
+    {
+      "train": 931,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/162"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.46153846153846156,
+      "nearest": "Mbpp/448",
+      "train_text": "Write a function to calculate the sum of series 1\u00b3+2\u00b3+3\u00b3+\u2026.+n\u00b3.",
+      "eval_text": "\nWrite a function to calculate the sum of perrin numbers.\nassert cal_sum(9) == 49\n"
+    },
+    {
+      "train": 934,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/59",
+          "Mbpp/80",
+          "Mbpp/135",
+          "Mbpp/279",
+          "Mbpp/641"
+        ]
+      },
+      "jaccard": 0.5555555555555556,
+      "nearest": "Mbpp/80",
+      "train_text": "Write a function to find the nth delannoy number.",
+      "eval_text": "\nWrite a function to find the nth tetrahedral number.\nassert tetrahedral_number(5) == 35\n"
+    },
+    {
+      "train": 939,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/71",
+          "Mbpp/141"
+        ]
+      },
+      "jaccard": 0.5454545454545454,
+      "nearest": "Mbpp/71",
+      "train_text": "Write a function to sort a list of dictionaries using lambda function.",
+      "eval_text": "\nWrite a function to sort a list of elements.\nassert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]\n"
+    },
+    {
+      "train": 940,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/635"
+        ],
+        "similarity": [
+          "Mbpp/428"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/428",
+      "train_text": "Write a function to sort the given array by using heap sort.",
+      "eval_text": "\nWrite a function to sort the given array by using shell sort.\nassert shell_sort([12, 23, 4, 5, 3, 2, 12, 81, 56, 95]) == [2, 3, 4, 5, 12, 12, 23, 56, 81, 95]\n"
+    },
+    {
+      "train": 942,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/284"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2222222222222222,
+      "nearest": "Mbpp/394",
+      "train_text": "Write a function to check if any list element is present in the given list.",
+      "eval_text": "\nWrite a function to check if given tuple contains no duplicates.\nassert check_distinct((1, 4, 5, 6, 1, 4)) == False\n"
+    },
+    {
+      "train": 947,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/90"
+        ],
+        "similarity": [
+          "Mbpp/90",
+          "Mbpp/562"
+        ]
+      },
+      "jaccard": 0.6666666666666666,
+      "nearest": "Mbpp/90",
+      "train_text": "Write a python function to find the length of the shortest word.",
+      "eval_text": "\nWrite a python function to find the length of the longest word.\nassert len_log([\"python\",\"PHP\",\"bigdata\"]) == 7\n"
+    },
+    {
+      "train": 949,
+      "reason": "interface",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": []
+      },
+      "jaccard": 0.35714285714285715,
+      "nearest": "Mbpp/635",
+      "train_text": "Write a function to sort the given tuple list basis the total digits in tuple.",
+      "eval_text": "\nWrite a function to sort the given list.\nassert heap_sort([1, 3, 5, 7, 9, 2, 4, 6, 8, 0])==[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n"
+    },
+    {
+      "train": 962,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/797"
+        ]
+      },
+      "jaccard": 0.7,
+      "nearest": "Mbpp/797",
+      "train_text": "Write a python function to find the sum of all even natural numbers within the range l and r.",
+      "eval_text": "\nWrite a python function to find the sum of all odd natural numbers within the range l and r.\nassert sum_in_range(2,5) == 8\n"
+    },
+    {
+      "train": 964,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/79"
+        ],
+        "similarity": [
+          "Mbpp/79"
+        ]
+      },
+      "jaccard": 0.6470588235294118,
+      "nearest": "Mbpp/79",
+      "train_text": "Write a python function to check whether the length of the word is even or not.",
+      "eval_text": "\nWrite a python function to check whether the length of the word is odd or not.\nassert word_len(\"Hadoop\") == False\n"
+    },
+    {
+      "train": 967,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/56"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.21428571428571427,
+      "nearest": "Mbpp/608",
+      "train_text": "Write a python function to accept the strings which contains all vowels.",
+      "eval_text": "\nWrite a python function to find nth bell number.\nassert bell_Number(2) == 2\n"
+    },
+    {
+      "train": 970,
+      "reason": "similarity",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [],
+        "similarity": [
+          "Mbpp/227"
+        ]
+      },
+      "jaccard": 0.5555555555555556,
+      "nearest": "Mbpp/227",
+      "train_text": "Write a function to find minimum of two numbers.",
+      "eval_text": "\nWrite a function to find minimum of three numbers.\nassert min_of_three(10,20,0)==0\n"
+    },
+    {
+      "train": 973,
+      "reason": "function",
+      "hits": {
+        "id": [],
+        "exact": [],
+        "function": [
+          "Mbpp/799"
+        ],
+        "similarity": []
+      },
+      "jaccard": 0.2727272727272727,
+      "nearest": "Mbpp/608",
+      "train_text": "Write a python function to left rotate the string.",
+      "eval_text": "\nWrite a python function to find nth bell number.\nassert bell_Number(2) == 2\n"
+    }
+  ]
+}

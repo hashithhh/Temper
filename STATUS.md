@@ -18,3 +18,6 @@ Next: run notebooks/01_Temper_GPU.ipynb on a free T4 and inspect Temper-GPU-resu
 Verification: logs/full-tests.log and logs/notebook-test.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
 No criteria cut. Results in RESULTS.md refer only to the earlier custom arithmetic pilot.
+
+## Notebook revision — iteration A
+Deduplication audit passed. logs/dedup.json reproduces every kept and removed ID from logs/split.json. Primary counts use ID, normalized text, shared function name, trigram Jaccard ≥0.50, repeated train text, test count, then interface. Five similarity-only ties at threshold are listed with both texts. Full calibration and restart tests pending. The 24-problem result is a pilot sanity check, not evidence.

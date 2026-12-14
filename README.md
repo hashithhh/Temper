@@ -2,9 +2,9 @@
 
 Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its GPU run has **not run**. See [STATUS.md](STATUS.md) before quoting results.
 
-## Measured public smoke test
+## 24-problem pilot sanity check, not evidence
 
-Each model generated one greedy answer per question. These adapters came from the original CPU pilot, not MBPP training. The same seven tasks passed in every row. This is a negative transfer result for this test. There is no evidence here of a general improvement.
+Each model generated one greedy answer per question. These adapters came from the original CPU pilot, not MBPP training. The same seven tasks passed in every row. There is no evidence here of a general improvement.
 
 | Qwen2.5-Coder-0.5B-Instruct | HumanEval+ slice | MBPP+ slice | LiveCodeBench slice | Total | Hit token cap |
 |---|---:|---:|---:|---:|---:|
