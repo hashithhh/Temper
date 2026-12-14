@@ -1,0 +1,14 @@
+3 files reformatted
+04_Reward_Audit schema, Python syntax and source assembly OK
+03_Compare schema, Python syntax and source assembly OK
+test_gap (test_stages.Audit.test_gap) ... ok
+test_blocked (test_stages.Stages.test_blocked) ... ok
+test_budget (test_stages.Stages.test_budget) ... ok
+test_embedded (test_stages.Stages.test_embedded) ... ok
+test_gradients (test_stages.Stages.test_gradients) ... ok
+test_split (test_stages.Stages.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.148s
+
+OK

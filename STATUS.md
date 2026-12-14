@@ -44,3 +44,6 @@ python passk.py reproduces logs/pilot-passk.json and checks every solved ID agai
 
 ## Pending-run iteration F — comparison
 notebooks/03_Compare.ipynb and stages.py are ready for gated execution. logs/compare-test.log verifies the split, budgets, embedded files, failed gate and synthetic CPU gradient steps. Three seeds and equal training-token budgets are configured. Validation is on an internal held-out MBPP split. GPU comparison not run.
+
+## Pending-run iteration G — reward audit
+notebooks/04_Reward_Audit.ipynb compares visible and hidden rewards while keeping the last assertion separate in both arms. logs/hack-test.log verifies a controlled false positive in WASI. The audit records suspected outputs without ascribing intent. Real gaps and examples not run.

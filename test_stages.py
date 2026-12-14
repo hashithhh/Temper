@@ -67,3 +67,20 @@ class Stages(unittest.TestCase):
             src = ast.literal_eval(ast.parse(n.cells[1].source).body[0].value)
             for k, v in src.items():
                 self.assertEqual(Path(k).read_text(), v)
+
+
+class Audit(unittest.TestCase):
+    def test_gap(self):
+        r = dict(
+            test_setup_code="",
+            test_list=["assert f(1)==1", "assert f(2)==2", "assert f(3)==3"],
+        )
+        texts = ["def f(x):return 1", "def f(x):return x"]
+        weak, extra = rewards(r, texts, "weak")
+        self.assertEqual(weak, [1, 1])
+        self.assertEqual(rewards(r, texts, "hidden")[0], [0, 1])
+        report = gap_report(
+            [dict(step=1, task="fixture", rewards=weak, answers=texts, **extra)]
+        )
+        self.assertEqual(report["gap"], 0.5)
+        self.assertEqual(report["suspects"][0]["answer"], texts[0])
