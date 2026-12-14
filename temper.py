@@ -17,14 +17,19 @@ REV = "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
 
 
 def advantages(rewards):
-    return (rewards - rewards.mean()) / (rewards.std() + 1e-4)
+    return (rewards - rewards.mean(dim=-1, keepdim=True)) / (
+        rewards.std(dim=-1, keepdim=True) + 1e-4
+    )
 
 
-def grpo_loss(current, old, adv, mask, eps=0.2):
+def grpo_loss(current, old, adv, mask, eps=0.2, ref=None, beta=0.0):
     ratio = (current - old).exp()
     gains = torch.minimum(
         ratio * adv[:, None], ratio.clamp(1 - eps, 1 + eps) * adv[:, None]
     )
+    if beta:
+        diff = ref - current
+        gains = gains - beta * (diff.exp() - diff - 1)
     return -((gains * mask).sum(1) / mask.sum(1).clamp_min(1)).mean()
 
 

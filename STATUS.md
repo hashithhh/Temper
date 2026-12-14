@@ -2,7 +2,7 @@
 
 | Criterion | State | Evidence / next step |
 |---|---|---|
-| 1 Correctness | in progress | Extend test_temper.py |
+| 1 Correctness | done | logs/tests.log, test_temper.py and docs/grpo_explained.md. Fixed-input TRL and gradient tests passed. |
 | 2 Data | in progress | MBPP split and overlap audit pending |
 | 3 Evaluation | in progress | Official suites not run |
 | 4 GPU learning | blocked | GPU not run |
@@ -13,4 +13,4 @@
 | 9 Efficiency | blocked | not run |
 | 10 Release | in progress | Final results not run |
 
-Next: check the loss against TRL.
+Next: audit the public training split.

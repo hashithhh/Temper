@@ -57,6 +57,34 @@ class Checks(unittest.TestCase):
         self.assertTrue(torch.equal(advantages(torch.ones(4)), torch.zeros(4)))
 
     def test_reference_loss_and_gradient(self):
+        self.compare(0.0)
+
+    def test_kl_and_clipping(self):
+        self.compare(0.15)
+
+    def test_group_scaling(self):
+        import inspect, textwrap
+        from importlib.metadata import version
+
+        self.assertEqual(version("trl"), "0.24.0")
+        src = inspect.getsource(GRPOTrainer._generate_and_score_completions)
+        segment = src[
+            src.index("        mean_grouped_rewards = rewards.view") : src.index(
+                "        # Slice to keep only the local part"
+            )
+        ]
+        r = torch.tensor(
+            [[0.0, 1.0, 2.0, 3.0], [0.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 1.0]]
+        )
+        ctx = dict(
+            self=SimpleNamespace(num_generations=4, scale_rewards="group"),
+            rewards=r.flatten(),
+            torch=torch,
+        )
+        exec(textwrap.dedent(segment), ctx)
+        torch.testing.assert_close(advantages(r), ctx["advantages"].view_as(r))
+
+    def compare(self, beta):
         # Inject synthetic token log probabilities into TRL's actual loss.
         # The harness stubs out generation, metrics transport and forward pass only.
         x = torch.tensor(
@@ -80,7 +108,7 @@ class Checks(unittest.TestCase):
                 torch.zeros_like(x),
             ),
             top_entropy_quantile=1.0,
-            beta=0.0,
+            beta=beta,
             importance_sampling_level="token",
             epsilon_low=0.2,
             epsilon_high=0.2,
@@ -99,13 +127,19 @@ class Checks(unittest.TestCase):
             old_per_token_logps=old,
             advantages=adv,
         )
+        ref = old + 0.12
+        data["ref_per_token_logps"] = ref
         target = GRPOTrainer._compute_loss(stub, stub.model, data)
-        result = grpo_loss(x, old, adv, mask)
+        result = grpo_loss(x, old, adv, mask, ref=ref, beta=beta)
         torch.testing.assert_close(result, target, atol=1e-7, rtol=1e-6)
         (dx,) = torch.autograd.grad(result, x)
         (expected,) = torch.autograd.grad(target, x)
         torch.testing.assert_close(dx, expected, atol=1e-7, rtol=1e-6)
         self.assertTrue(dx.abs().sum() > 0)
+        self.assertEqual(float(dx[0, 2]), 0)
+        if beta == 0:
+            self.assertEqual(float(dx[0, 0]), 0)
+            self.assertEqual(float(dx[1, 0]), 0)
 
 
 if __name__ == "__main__":
