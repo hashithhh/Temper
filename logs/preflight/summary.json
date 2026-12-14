@@ -1,0 +1,12 @@
+{
+  "groups": 2,
+  "answers": 8,
+  "tokens": 822,
+  "updates": 1,
+  "mixed": 1,
+  "truncated": 5,
+  "mean_reward": 0.125,
+  "second_minus_first": 0.25,
+  "diagnostics": [],
+  "gate": "review trend and held-out evaluation before claiming gains"
+}

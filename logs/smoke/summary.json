@@ -1,0 +1,14 @@
+{
+  "groups": 1,
+  "answers": 4,
+  "tokens": 160,
+  "updates": 0,
+  "mixed": 0,
+  "truncated": 2,
+  "mean_reward": 0.0,
+  "second_minus_first": null,
+  "diagnostics": [
+    "Smoke only. Insufficient observations."
+  ],
+  "gate": "pause for diagnosis"
+}

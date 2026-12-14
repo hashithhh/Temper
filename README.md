@@ -1,0 +1,82 @@
+# Temper · code-model post-training
+
+Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its GPU run has **not run**. See [STATUS.md](STATUS.md) before quoting results.
+
+## Measured public smoke test
+
+Each model generated one greedy answer per question. These adapters came from the original CPU pilot, not MBPP training. The same seven tasks passed in every row. This is a negative transfer result for this test. There is no evidence here of a general improvement.
+
+| Qwen2.5-Coder-0.5B-Instruct | HumanEval+ slice | MBPP+ slice | LiveCodeBench slice | Total | Hit token cap |
+|---|---:|---:|---:|---:|---:|
+| Base | 3/8 | 3/8 | 1/8 | 7/24 | 9 |
+| Rejection-sampling SFT | 3/8 | 3/8 | 1/8 | 7/24 | 9 |
+| GRPO | 3/8 | 3/8 | 1/8 | 7/24 | 8 |
+
+[Per-problem scores](study/scores.json) · [Aggregate log](logs/public.json) · [Second scoring pass](logs/rescore.log) · [Method and limitations](docs/protocol.md)
+
+![Greedy outcomes on public problems](study/outcomes.png)
+
+The adapters were trained on eight original prompts. [Pilot logs](results/grpo/summary.json) and the [SFT log](results/sft/summary.json) show different token totals. This comparison is neither compute-matched nor a multi-seed pass@k estimate. The subsets are small, the completions are capped and pretraining overlap is possible. WASI differs from native Python. EvalPlus checks replay serialized values from the guest. This is not an official leaderboard evaluation.
+
+## Reproduce on Linux
+
+Use Python 3.12 and a fresh environment. Commands run from this repository. Public datasets are downloaded into a sibling data directory. Candidate execution requires the pinned WASI image. The EvalPlus checkout provides the comparator only.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+git clone https://github.com/evalplus/evalplus.git ../evalplus-source
+git -C ../evalplus-source checkout 26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
+python -m pip install --no-deps ../evalplus-source
+python fetch.py
+python prepare.py
+python reward.py
+python -m unittest -v
+python score.py base sft grpo
+python recheck.py
+python analyze.py
+python report.py results
+python verify.py results
+```
+
+To recreate greedy answers instead of replaying saved outputs, use the following in a fresh checkout after setup, then rerun the scoring commands. The CPU pilot used BF16 inference. The GPU notebook uses FP16 training.
+
+```bash
+python -c "from huggingface_hub import snapshot_download; from temper import MODEL,REV; snapshot_download(MODEL,revision=REV,local_dir='../model',allow_patterns=['*.json','model.safetensors'])"
+mkdir -p original
+mv study/base.jsonl study/sft.jsonl study/grpo.jsonl original/
+CUDA_VISIBLE_DEVICES='' python public_run.py ../model grpo base sft
+```
+
+To reproduce the original adapters, run `OUTPUT=replica bash run.sh` with the model available, then point public_run.py at the replica folder in place of results. See [pilot notes](docs/legacy.md). The original arithmetic interpreter is retained only for reproducibility.
+
+## Next experiment
+
+Open [the self-contained GPU notebook](notebooks/01_Temper_GPU.ipynb) on a free T4 with Internet and run all cells. Download Temper-GPU-results.zip. This stage measures reward, entropy, KL, completion lengths, gradient norms, step timings and peak allocated VRAM. A flat curve triggers review before any comparison or scale-up. A rising training curve alone cannot establish a held-out gain. GPU, matched multi-seed, large-model and vLLM results are **not run**.
+
+The data audit retained 207 of 374 MBPP training prompts after screening and filtering. Every retained reference passed. See [split](logs/split.json), [reference checks](logs/oracles.jsonl) and [unit tests](logs/full-tests.log). A reference check confirms the supplied examples work, not that they catch every wrong answer.
+
+## Sources
+
+[DeepSeekMath and GRPO](https://arxiv.org/abs/2402.03300) · [TRL](https://github.com/huggingface/trl/tree/v0.24.0) · [EvalPlus](https://github.com/evalplus/evalplus) · [LiveCodeBench](https://github.com/LiveCodeBench/LiveCodeBench) · [Yue et al. on RL and pass@k](https://arxiv.org/abs/2504.13837) · [MBPP](https://huggingface.co/datasets/google-research-datasets/mbpp) · [CPython WASI](https://github.com/vmware-labs/webassembly-language-runtimes) · [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct). The fenced-code extraction pattern was adapted from [Coding-RL](https://github.com/ziwenx1973/Coding-RL). Its MIT notice is in LICENSE.
+
+[GRPO derivation](docs/grpo_explained.md) · [Run notebook source validation](validate_notebook.py)
+
+## CPU path check
+
+[Raw steps](logs/preflight/metrics.jsonl) show a single nonzero update on two MBPP prompts. Five of eight completions reached the cap. Neither group was sampled after the update, so this cannot demonstrate learning. The short diagnostic and the longer CPU check used the same first prompt. Its reference returns a key by position, while several candidates treated the position as a key. With a constant reward, changing the learning rate alone cannot help.
+
+Reproduce the longer check after downloading the pinned model:
+
+```bash
+python learn.py --cpu-smoke --model ../model --groups 2 --out replay-check
+python curves.py replay-check
+```
+
+[CPU profiler](logs/preflight/step2-profile.txt) covered generation and update in the captured run. The notebook now profiles update operators only to reduce host memory overhead. Separate synchronized wall timers cover rollout, verification and update. The GPU trial uses fresh adapters and does not resume the CPU checkpoint.
+
+## Provisional résumé line
+
+Implemented a PyTorch GRPO loss and verified its gradients against TRL on fixed inputs. Evaluated 72 greedy outputs from a base model and two LoRA adapters on 24 public coding tasks using an isolated WebAssembly runner. All three solved the same seven tasks.

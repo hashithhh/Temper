@@ -1,0 +1,21 @@
+Notebook schema, code cells and embedded sources validated
+train.parquet 09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae
+h.gz 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101
+m.gz af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63
+l.jsonl bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5
+py.wasm e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763
+test_constant (test_temper.Checks.test_constant) ... ok
+test_group_scaling (test_temper.Checks.test_group_scaling) ... ok
+test_kl_and_clipping (test_temper.Checks.test_kl_and_clipping) ... ok
+test_oracles (test_temper.Checks.test_oracles) ... ok
+test_pass_at (test_temper.Checks.test_pass_at) ... ok
+test_reference_loss_and_gradient (test_temper.Checks.test_reference_loss_and_gradient) ... ok
+test_restrictions (test_temper.Checks.test_restrictions) ... ok
+test_visible_only (test_temper.Checks.test_visible_only) ... ok
+test_capabilities (test_public.Public.test_capabilities) ... ok
+test_splits (test_public.Public.test_splits) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.902s
+
+OK
