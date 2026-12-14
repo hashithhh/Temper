@@ -35,3 +35,6 @@ CPU validation passed. logs/final-reference.log and the separate Mbpp/599 run in
 logs/validation.log records 3 isolated calibration tests and 12 workflow, objective and data tests. The synthetic CPU fixture in test_workflow.py restores group 4, compares LoRA parameters, optimizer moments, scaler, RNG state and metrics, and checks the plot. logs/background.log verifies a simulated calibration failure still produced the archive and skipped training. No live Kaggle run or CUDA recovery test yet.
 
 The notebook saves complete snapshots every four groups, at flat stop and at completion. Recovery requires an intact output folder. Full GPU calibration, FP16 training, measured VRAM and background platform validation are blocked pending the free T4 run. Upload Temper-results.zip even if calibration blocks training. The original subset remains a pilot sanity check, not evidence.
+
+## Pending-run iteration D — ingestion
+CPU test passed in logs/ingest-test.log. Run python ingest.py Temper-results.zip from this directory. It validates completed calibration records, recomputes scores, checks optional training history and checkpoint files, writes imported/ plots and regenerates the current sections of both Markdown files. A synthetic archive and corrupt variants were tested in a temporary folder. No real archive imported. GPU results not run.
