@@ -1,0 +1,47 @@
+{
+  "label": "pilot sanity check, not evidence",
+  "sampling": "greedy, one output per problem",
+  "bootstrap": {
+    "unit": "problem",
+    "reps": 10000,
+    "seed": 42
+  },
+  "results": {
+    "base": {
+      "1": {
+        "mean": 0.2916666666666667,
+        "ci95": [
+          0.125,
+          0.5
+        ]
+      },
+      "4": "not run",
+      "8": "not run",
+      "16": "not run"
+    },
+    "sft": {
+      "1": {
+        "mean": 0.2916666666666667,
+        "ci95": [
+          0.125,
+          0.5
+        ]
+      },
+      "4": "not run",
+      "8": "not run",
+      "16": "not run"
+    },
+    "grpo": {
+      "1": {
+        "mean": 0.2916666666666667,
+        "ci95": [
+          0.125,
+          0.5
+        ]
+      },
+      "4": "not run",
+      "8": "not run",
+      "16": "not run"
+    }
+  }
+}

@@ -38,3 +38,6 @@ The notebook saves complete snapshots every four groups, at flat stop and at com
 
 ## Pending-run iteration D — ingestion
 CPU test passed in logs/ingest-test.log. Run python ingest.py Temper-results.zip from this directory. It validates completed calibration records, recomputes scores, checks optional training history and checkpoint files, writes imported/ plots and regenerates the current sections of both Markdown files. A synthetic archive and corrupt variants were tested in a temporary folder. No real archive imported. GPU results not run.
+
+## Pending-run iteration E — pilot analysis
+python passk.py reproduces logs/pilot-passk.json and checks every solved ID against logs/public.json. Pilot sanity check, not evidence. Each model scored 7/24 on the same tasks. Problem-bootstrap 95% interval 12.5%–50.0%. One greedy answer per task makes higher k unavailable, marked not run. See logs/passk-test.log for hand-calculated tests.
