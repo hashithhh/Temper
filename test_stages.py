@@ -1,0 +1,69 @@
+import unittest, tempfile, zipfile, ast
+from stages import *
+
+
+class Stages(unittest.TestCase):
+    def test_budget(self):
+        for n in range(1, BUDGET + 1):
+            size, limit = quota(n)
+            self.assertTrue(0 < size * limit <= n and limit <= CAP)
+        self.assertEqual(len(set(SEEDS)), 3)
+
+    def test_split(self):
+        held = []
+        for s in SEEDS:
+            a, b = split(s)
+            self.assertFalse({r["task_id"] for r in a} & {r["task_id"] for r in b})
+            held.append([r["task_id"] for r in b])
+        self.assertEqual(held[0], held[-1])
+
+    def test_blocked(self):
+        with tempfile.TemporaryDirectory() as d:
+            z = Path(d) / "bad.zip"
+            with zipfile.ZipFile(z, "w"):
+                pass
+            with self.assertRaises(ValueError):
+                calibration(z)
+
+    def test_gradients(self):
+        from transformers import Qwen2Config, Qwen2ForCausalLM
+
+        torch.set_num_threads(1)
+        m = get_peft_model(
+            Qwen2ForCausalLM(
+                Qwen2Config(
+                    hidden_size=16,
+                    num_hidden_layers=1,
+                    num_attention_heads=2,
+                    num_key_value_heads=1,
+                    intermediate_size=32,
+                    vocab_size=24,
+                )
+            ),
+            LoraConfig(r=2, target_modules=["q_proj"]),
+        ).eval()
+        opt = torch.optim.AdamW(m.parameters())
+        scaler = torch.amp.GradScaler("cpu")
+        for method in ["sft", "grpo"]:
+            for scores, expected in [([0] * 4, False), ([1, 0, 1, 0], True)]:
+                result = update(
+                    m,
+                    opt,
+                    scaler,
+                    torch.randint(0, 24, (4, 6)),
+                    3,
+                    torch.ones(4, 3),
+                    scores,
+                    method,
+                )
+                self.assertEqual(result["updated"], expected)
+
+    def test_embedded(self):
+        import nbformat
+
+        for f in Path("notebooks").glob("0[3-6]*ipynb"):
+            n = nbformat.read(f, as_version=4)
+            nbformat.validate(n)
+            src = ast.literal_eval(ast.parse(n.cells[1].source).body[0].value)
+            for k, v in src.items():
+                self.assertEqual(Path(k).read_text(), v)

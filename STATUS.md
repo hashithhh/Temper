@@ -41,3 +41,6 @@ CPU test passed in logs/ingest-test.log. Run python ingest.py Temper-results.zip
 
 ## Pending-run iteration E — pilot analysis
 python passk.py reproduces logs/pilot-passk.json and checks every solved ID against logs/public.json. Pilot sanity check, not evidence. Each model scored 7/24 on the same tasks. Problem-bootstrap 95% interval 12.5%–50.0%. One greedy answer per task makes higher k unavailable, marked not run. See logs/passk-test.log for hand-calculated tests.
+
+## Pending-run iteration F — comparison
+notebooks/03_Compare.ipynb and stages.py are ready for gated execution. logs/compare-test.log verifies the split, budgets, embedded files, failed gate and synthetic CPU gradient steps. Three seeds and equal training-token budgets are configured. Validation is on an internal held-out MBPP split. GPU comparison not run.
