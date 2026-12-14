@@ -1,0 +1,14 @@
+test_map (test_docs.Documentation.test_map) ... ok
+test_constant (test_temper.Checks.test_constant) ... ok
+test_group_scaling (test_temper.Checks.test_group_scaling) ... ok
+test_kl_and_clipping (test_temper.Checks.test_kl_and_clipping) ... ok
+test_oracles (test_temper.Checks.test_oracles) ... ok
+test_pass_at (test_temper.Checks.test_pass_at) ... ok
+test_reference_loss_and_gradient (test_temper.Checks.test_reference_loss_and_gradient) ... ok
+test_restrictions (test_temper.Checks.test_restrictions) ... ok
+test_visible_only (test_temper.Checks.test_visible_only) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK

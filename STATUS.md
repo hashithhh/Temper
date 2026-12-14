@@ -56,3 +56,6 @@ notebooks/06_Profile.ipynb records the first successful mixed-group update and l
 
 ## Pending-run iteration J — dated evaluation
 The exact training cutoff is unverified. The [technical report](https://arxiv.org/pdf/2409.12186) describes an evaluation window. The [release announcement](https://qwenlm.github.io/blog/qwen2.5-coder-family/) establishes public availability. logs/checkpoint-dates.json contains the pinned revision metadata and source URLs. As a stricter proxy, require a contest date after the later revision date, 2025-01-12. logs/live-dates.json retains four tasks from January 18 and 25 and excludes four earlier tasks. python live_dates.py creates logs/live-prompts.jsonl for future use. The old public_run.py replay remains frozen for historical reproducibility. Boundary and manifest tests passed in logs/dates-test.log. New LiveCodeBench scores not run.
+
+## Pending-run iteration K — GRPO guide
+docs/grpo_explained.md covers the likelihood shift, group baseline, normalization, clipping, KL, masking and gradient accumulation with implementation references and ten interview answers. logs/docs-test.log records the line checks and fixed-input tests against TRL.
