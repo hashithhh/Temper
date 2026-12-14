@@ -78,6 +78,12 @@ def diagnose(rows):
 
 
 def main(a):
+    import recovery, os
+    from gate import require
+
+    require(Path(a.out).parent / "calibration", os.environ.get("TEMPER_NONCE"))
+    if a.model != MODEL or a.every < 1:
+        raise ValueError("Invalid model or cadence")
     cuda = not a.cpu_smoke
     if cuda and not torch.cuda.is_available():
         raise RuntimeError("Choose a GPU runtime")
@@ -96,7 +102,7 @@ def main(a):
     if a.groups > len(rows):
         raise ValueError("Too many groups")
     out = Path(a.out)
-    out.mkdir(exist_ok=False, parents=True)
+    out.mkdir(exist_ok=True, parents=True)
     write(
         out / "config.json",
         dict(
@@ -132,6 +138,8 @@ def main(a):
         ),
     )
     params = [p for p in model.parameters() if p.requires_grad]
+    for p in params:
+        p.data = p.data.float()
     assert all(p.dtype == torch.float32 for p in params)
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda", enabled=cuda, init_scale=256)
@@ -153,8 +161,26 @@ def main(a):
         pad_token_id=tok.pad_token_id,
         eos_token_id=[tok.eos_token_id, tok.pad_token_id],
     )
-    history = []
+    config = dict(
+        revision=REV,
+        options={k: v for k, v in vars(a).items() if k != "out"},
+        order=[r["task_id"] for r in rows[: a.groups]],
+    )
+    history = recovery.restore(out, model, opt, scaler, config, cuda)
+    if not history:
+        (out / "metrics.jsonl").write_text("")
+
+    def flat():
+        return len(history) >= 8 and (
+            not any(t["updated"] for t in history)
+            or len(set(sum(t["rewards"]) for t in history)) == 1
+        )
+
+    if flat():
+        return
     for i, r in enumerate(rows[: a.groups]):
+        if i < len(history):
+            continue
         x = tok.apply_chat_template(
             messages(r), add_generation_prompt=True, return_tensors="pt"
         ).to(dev)
@@ -253,29 +279,18 @@ def main(a):
         history.append(row)
         write(out / "summary.json", diagnose(history))
         print(i + 1, r["task_id"], scores, grad, flush=True)
-        if (i + 1) % 8 == 0 or i + 1 == a.groups:
-            dest = out / f"checkpoint-{i + 1}"
-            model.save_pretrained(dest, save_embedding_layers=False)
-            torch.save(
-                dict(
-                    step=i + 1,
-                    optimizer=opt.state_dict(),
-                    scaler=scaler.state_dict(),
-                    rng=torch.get_rng_state(),
-                    cuda=torch.cuda.get_rng_state() if cuda else None,
-                ),
-                dest / "state.pt",
+        if (i + 1) % a.every == 0 or i + 1 == a.groups or flat():
+            recovery.save(
+                out, model, opt, scaler, history, diagnose(history), config, cuda
             )
-        if len(history) >= 8 and (
-            not any(t["updated"] for t in history)
-            or len(set(sum(t["rewards"]) for t in history)) == 1
-        ):
+        if flat():
             print("Flat rewards or no updates. Stop for diagnosis.")
             break
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
+    p.add_argument("--every", type=int, default=4)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--groups", type=int, default=32)
     p.add_argument("--tokens", type=int, default=128)

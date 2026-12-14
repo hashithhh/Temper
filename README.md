@@ -54,7 +54,7 @@ To reproduce the original adapters, run `OUTPUT=replica bash run.sh` with the mo
 
 ## Next experiment
 
-Open [the self-contained GPU notebook](notebooks/01_Temper_GPU.ipynb) on a free T4 with Internet and run all cells. Download Temper-GPU-results.zip. This stage measures reward, entropy, KL, completion lengths, gradient norms, step timings and peak allocated VRAM. A flat curve triggers review before any comparison or scale-up. A rising training curve alone cannot establish a held-out gain. GPU, matched multi-seed, large-model and vLLM results are **not run**.
+Open [the self-contained GPU notebook](notebooks/02_Temper_Calibrate.ipynb) on a free T4 with Internet and run all cells. Download Temper-results.zip. This stage measures reward, entropy, KL, completion lengths, gradient norms, step timings and peak allocated VRAM. A flat curve triggers review before any comparison or scale-up. A rising training curve alone cannot establish a held-out gain. GPU, matched multi-seed, large-model and vLLM results are **not run**.
 
 The data audit retained 207 of 374 MBPP training prompts after screening and filtering. Every retained reference passed. See [split](logs/split.json), [reference checks](logs/oracles.jsonl) and [unit tests](logs/full-tests.log). A reference check confirms the supplied examples work, not that they catch every wrong answer.
 
@@ -79,4 +79,9 @@ python curves.py replay-check
 
 ## Provisional résumé line
 
-Implemented a PyTorch GRPO loss and verified its gradients against TRL on fixed inputs. Evaluated 72 greedy outputs from a base model and two LoRA adapters on 24 public coding tasks using an isolated WebAssembly runner. All three solved the same seven tasks.
+Implemented a PyTorch GRPO loss and verified its gradients against TRL on fixed inputs. The 24-problem subset is a pilot sanity check, not evidence.
+
+## Calibration and recovery
+Use Kaggle Save Version → Save & Run All with Internet enabled and a free T4. See [the audit](docs/dedup.md) for borderline matches. The first code cell evaluates both full Plus suites before training. The sandbox requires Linux and libseccomp and fails closed. Each attempt is scored independently against the [Qwen technical report](https://arxiv.org/pdf/2409.12186#page=21). Inspect calibration/gate.json and the two diagnostics files if a retry was necessary. A completed notebook version can contain a blocked experiment. Check run.log before interpreting outputs.
+
+The training process publishes an atomic checkpoint every four prompt groups and at termination. To resume, reuse the working folder or attach your saved Temper-results folder and set RESUME in the first cell. Loss of a VM and its unsaved storage is unrecoverable. CPU fixtures in the test log are synthetic and do not represent training results.

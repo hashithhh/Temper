@@ -1,0 +1,48 @@
+Notebook schema, code cells and embedded sources validated
+train.parquet 09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae
+h.gz 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101
+m.gz af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63
+l.jsonl bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5
+py.wasm e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763
+test_execution (test_calibration.Sandbox.test_execution) ... ok
+test_extraction (test_calibration.Sandbox.test_extraction) ... ok
+test_fail_closed (test_calibration.Sandbox.test_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.112s
+
+OK
+test_constant (test_temper.Checks.test_constant) ... ok
+test_group_scaling (test_temper.Checks.test_group_scaling) ... ok
+test_kl_and_clipping (test_temper.Checks.test_kl_and_clipping) ... ok
+test_oracles (test_temper.Checks.test_oracles) ... ok
+test_pass_at (test_temper.Checks.test_pass_at) ... ok
+test_reference_loss_and_gradient (test_temper.Checks.test_reference_loss_and_gradient) ... ok
+test_restrictions (test_temper.Checks.test_restrictions) ... ok
+test_visible_only (test_temper.Checks.test_visible_only) ... ok
+test_capabilities (test_public.Public.test_capabilities) ... ok
+test_splits (test_public.Public.test_splits) ... ok
+test_bounds (test_workflow.Workflow.test_bounds) ... ok
+test_recovery (test_workflow.Workflow.test_recovery) ... {
+  "groups": 4,
+  "answers": 8,
+  "tokens": 8,
+  "updates": 4,
+  "mixed": 4,
+  "truncated": 0,
+  "mean_reward": 0.5,
+  "second_minus_first": 0.0,
+  "diagnostics": [
+    "Compare KL and gradient norms. Test a lower LR if drift is high or higher LR if drift is negligible. No LR effect inferred."
+  ],
+  "gate": "pause for diagnosis"
+}
+/workspace/scratch/e04cb636be18/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.442s
+
+OK
+Restored group 4
