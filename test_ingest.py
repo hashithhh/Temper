@@ -53,6 +53,46 @@ class Archive(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read(path)
             rows[0]["status"] = 0
+            row = dict(
+                step=1,
+                task=42,
+                rewards=[0, 1, 0, 1],
+                updated=True,
+                tokens=4,
+                entropy=1,
+                length=1,
+                kl=0,
+                rollout_s=1,
+                update_s=1,
+                peak_vram_bytes=1,
+            )
+            summary = dict(groups=1, tokens=4, updates=1, mean_reward=0.5)
+            d["learning/config.json"] = dict(
+                order=[42], args=dict(every=4), revision=REV, precision="fp16"
+            )
+            for folder in ["learning/", "learning/checkpoint-1/"]:
+                d[folder + "metrics.jsonl"] = row
+                d[folder + "summary.json"] = summary
+            for f in [
+                "adapter_model.safetensors",
+                "adapter_config.json",
+                "state.pt",
+                "learning.png",
+            ]:
+                d["learning/checkpoint-1/" + f] = "synthetic placeholder"
+            save()
+            publish(path, root)
+            self.assertTrue((root / "imported/learning.png").exists())
+            self.assertIn("mean reward", (root / "STATUS.md").read_text())
+            summary["mean_reward"] = 0.9
+            save()
+            with self.assertRaises(ValueError):
+                read(path)
+            summary["mean_reward"] = 0.5
+            del d["learning/checkpoint-1/state.pt"]
+            save()
+            with self.assertRaises(ValueError):
+                read(path)
             del d["run.log"]
             save()
             with self.assertRaises(ValueError):

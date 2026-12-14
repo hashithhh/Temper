@@ -59,3 +59,6 @@ The exact training cutoff is unverified. The [technical report](https://arxiv.or
 
 ## Pending-run iteration K — GRPO guide
 docs/grpo_explained.md covers the likelihood shift, group baseline, normalization, clipping, KL, masking and gradient accumulation with implementation references and ten interview answers. logs/docs-test.log records the line checks and fixed-input tests against TRL.
+
+## Pending-run iteration L — integration
+bash verify_pending.sh passed 31 CPU tests across two isolated interpreters in logs/pending-tests.log. Synthetic calibration and training histories regenerated both plots in a temporary directory. Corrupted summaries and missing checkpoint state were rejected. Pilot scores and date selections reproduced exactly. All four standalone stage notebooks passed embedded-source and syntax checks. Actual Kaggle calibration status is unknown. No GPU work was started here. Full FP16 calibration, stage execution, hardware recovery and performance measurements remain not run.

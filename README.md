@@ -20,7 +20,7 @@ The adapters were trained on eight original prompts. [Pilot logs](results/grpo/s
 
 ## Reproduce on Linux
 
-Use Python 3.12 and a fresh environment. Commands run from this repository. Public datasets are downloaded into a sibling data directory. Candidate execution requires the pinned WASI image. The EvalPlus checkout provides the comparator only.
+Use Python 3.12 and a fresh environment. Commands run from this repository. Public datasets are downloaded into a sibling data directory. Candidate execution requires the pinned WASI image. The pinned EvalPlus checkout provides sanitization and the evaluation oracle. Run sandbox tests in a separate interpreter before importing Torch.
 
 ```bash
 python -m venv .venv
@@ -33,7 +33,7 @@ python -m pip install --no-deps ../evalplus-source
 python fetch.py
 python prepare.py
 python reward.py
-python -m unittest -v
+bash verify_pending.sh
 python score.py base sft grpo
 python recheck.py
 python analyze.py
@@ -85,3 +85,27 @@ Implemented a PyTorch GRPO loss and verified its gradients against TRL on fixed 
 Use Kaggle Save Version → Save & Run All with Internet enabled and a free T4. See [the audit](docs/dedup.md) for borderline matches. The first code cell evaluates both full Plus suites before training. The sandbox requires Linux and libseccomp and fails closed. Each attempt is scored independently against the [Qwen technical report](https://arxiv.org/pdf/2409.12186#page=21). Inspect calibration/gate.json and the two diagnostics files if a retry was necessary. A completed notebook version can contain a blocked experiment. Check run.log before interpreting outputs.
 
 The training process publishes an atomic checkpoint every four prompt groups and at termination. To resume, reuse the working folder or attach your saved Temper-results folder and set RESUME in the first cell. Loss of a VM and its unsaved storage is unrecoverable. CPU fixtures in the test log are synthetic and do not represent training results.
+
+## Working with a returned calibration archive
+
+Run these commands after setup. Keep the original ZIP unchanged. The importer reads JSON records and checks checkpoint file presence without deserializing weights. Structural validation cannot authenticate a run.
+
+```bash
+python ingest.py Temper-results.zip
+python passk.py
+python live_dates.py
+bash verify_pending.sh
+```
+
+The importer regenerates the current report at the top of README.md and STATUS.md and writes plots under imported/. Incomplete or inconsistent archives fail validation. The historical pilot stays separate. Its [bootstrap replay](logs/pilot-passk.json) gives a descriptive 95% interval of 12.5%–50% for each model. Higher k is not run. [Chen et al.](https://arxiv.org/abs/2107.03374) give the estimator used by passk.py. For each problem and seed the code subtracts the fraction of all-failure subsets from one. It averages seeds per problem before resampling problem IDs. The interval is conditional on these seeds.
+
+| Notebook | Requires | Output to inspect | GPU result |
+|---|---|---|---|
+| [Compare](notebooks/03_Compare.ipynb) | Passed calibration ZIP | comparison.json, passk.png, per-arm metrics and done.json | not run |
+| [Reward audit](notebooks/04_Reward_Audit.ipynb) | Passed calibration ZIP | gaps.json and both suspects files | not run |
+| [Scale](notebooks/05_Scale.ipynb) | Same ZIP and comparison.json | selection.json, probe.json, scaled.json or aborted.json | not run |
+| [Profile](notebooks/06_Profile.ipynb) | Passed calibration ZIP | timing.json, raw.json, step.json and operators.txt | not run |
+
+Attach the original ZIP as a private Kaggle input and choose a free T4 with Internet enabled. Save Version → Save & Run All. To resume attach the prior stage output folder as well. Use only your own saved outputs. Check run.log, error.txt and aborted.json before relying on a completed notebook version. A failed calibration or flat initial reward blocks the later stages.
+
+[Experiment configuration](stages.py) fixes equal training rollout tokens for both trained arms. The frozen base has no training updates. Evaluation tokens are separate. Selection uses a validation split carved from the screened MBPP training pool. It does not measure full EvalPlus performance. The split is shared across seeds. The scaling result would be exploratory because the same validation tasks select the method. Suspected shortcuts require inspection. Profiling covers one cold step. The [dated LiveCodeBench selection](logs/live-dates.json) is a separate future evaluation input. The exact training cutoff is unknown, so the filter is stricter than the public release date.

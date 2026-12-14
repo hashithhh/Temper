@@ -9,3 +9,10 @@ wasmtime==51.0.0
 pyarrow
 matplotlib
 nbformat
+tree-sitter==0.25.2
+tree-sitter-python==0.25.0
+appdirs
+tempdir
+wget
+termcolor
+psutil
