@@ -51,11 +51,150 @@ def quota(left):
     return n, min(CAP, left // n)
 
 
+BIG = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+BIGREV = "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+
+
+def winner(report, digest):
+    if (
+        report["calibration"] != digest
+        or tuple(report["seeds"]) != SEEDS
+        or report["budget"] != BUDGET
+    ):
+        raise ValueError("Unmatched comparison")
+
+    def metric(method):
+        values = tuple(report["results"][method][k]["mean"] for k in ("1", "16"))
+        if not all(0 <= v <= 1 for v in values):
+            raise ValueError("invalid comparison")
+        return values
+
+    return max(["sft", "grpo"], key=metric)
+
+
+def capacity(free, required):
+    if free < required:
+        raise MemoryError(
+            "Insufficient free CUDA memory for probe or reserved headroom"
+        )
+
+
+def probe(tok, model, train, held, out, method):
+    # Exercise full generated length for the longest prompt and a backward pass.
+    device = model.device
+    torch.cuda.reset_peak_memory_stats()
+    with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
+        maxp = max(
+            tok.apply_chat_template(
+                messages(r), add_generation_prompt=True, return_tensors="pt"
+            ).size(1)
+            for r in train + held
+        )
+        x = torch.ones((1, maxp), dtype=torch.long, device=device)
+        with torch.no_grad():
+            ids = model.generate(
+                x,
+                attention_mask=torch.ones_like(x),
+                generation_config=GenerationConfig(
+                    do_sample=True,
+                    min_new_tokens=CAP,
+                    max_new_tokens=CAP,
+                    num_return_sequences=4,
+                    pad_token_id=tok.pad_token_id,
+                    eos_token_id=tok.eos_token_id,
+                ),
+            )
+        z = ids[:1]
+        with (
+            model.disable_adapter(),
+            torch.no_grad(),
+            torch.autocast("cuda", dtype=torch.float16),
+        ):
+            ref, _ = forward(model, z, maxp)
+        with torch.autocast("cuda", dtype=torch.float16):
+            cur, _ = forward(model, z, maxp)
+            loss = (
+                -cur.mean()
+                if method == "sft"
+                else grpo_loss(
+                    cur,
+                    cur.detach(),
+                    cur.new_ones(1),
+                    torch.ones_like(cur),
+                    ref=ref,
+                    beta=0.04,
+                )
+            )
+        loss.backward()
+        trainable = [p for p in model.parameters() if p.requires_grad]
+        if not any(p.grad is not None for p in trainable):
+            raise RuntimeError("No adapter gradients")
+        headroom = sum(12 * p.numel() for p in trainable) + (256 << 20)
+        torch.cuda.synchronize()
+        free, total = torch.cuda.mem_get_info()
+        info = dict(
+            max_prompt=maxp,
+            completion=CAP,
+            peak_bytes=torch.cuda.max_memory_allocated(),
+            free_bytes=free,
+            total_bytes=total,
+            reserved_headroom=headroom,
+        )
+        write(out / "probe.json", info)
+        model.zero_grad(set_to_none=True)
+        capacity(free, headroom)
+
+
+def scaling(root, digest, comparison):
+    method = winner(load(comparison), digest)
+    write(
+        root / "selection.json",
+        dict(
+            method=method,
+            revision=BIGREV,
+            rule="highest validation pass@1 then pass@16 then SFT",
+        ),
+    )
+    try:
+        free, total = torch.cuda.mem_get_info()
+        write(root / "memory.json", dict(free=free, total=total))
+        capacity(free, 1536 << 20)
+        result = experiment(root, method, SEEDS[0], digest, scale=True)
+        write(root / "scaled.json", stats({method: {SEEDS[0]: result["outcomes"]}}))
+        (root / "aborted.json").unlink(missing_ok=True)
+    except (torch.cuda.OutOfMemoryError, MemoryError) as e:
+        write(
+            root / "aborted.json",
+            dict(reason=str(e), peak_bytes=torch.cuda.max_memory_allocated()),
+        )
+        print("Scaling stopped for memory. See aborted.json.")
+
+
 def setup(scale):
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
-    base = AutoModelForCausalLM.from_pretrained(
-        MODEL, revision=REV, dtype=torch.float16
-    ).to("cuda")
+    if scale:
+        from transformers import BitsAndBytesConfig
+        from peft import prepare_model_for_kbit_training
+
+        tok = AutoTokenizer.from_pretrained(BIG, revision=BIGREV)
+        config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.float16,
+        )
+        base = AutoModelForCausalLM.from_pretrained(
+            BIG,
+            revision=BIGREV,
+            dtype=torch.float16,
+            device_map={"": 0},
+            quantization_config=config,
+        )
+        base = prepare_model_for_kbit_training(base, use_gradient_checkpointing=False)
+    else:
+        tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
+        base = AutoModelForCausalLM.from_pretrained(
+            MODEL, revision=REV, dtype=torch.float16
+        ).to("cuda")
     model = get_peft_model(
         base,
         LoraConfig(
@@ -315,6 +454,8 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     params = [p for p in model.parameters() if p.requires_grad]
     for p in params:
         p.data = p.data.float()
+    if scale:
+        probe(tok, model, train, held, out, method)
     opt = torch.optim.AdamW(params, lr=5e-5, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda", init_scale=256)
     rows = recovery.restore(out, model, opt, scaler, cfg, True)
@@ -384,7 +525,9 @@ if __name__ == "__main__":
         raise RuntimeError("GPU required after calibration")
     root = Path(dest)
     root.mkdir(exist_ok=True)
-    if stage == "hack":
+    if stage == "scale":
+        scaling(root, digest, Path(sys.argv[4]))
+    elif stage == "hack":
         hacking(root, digest)
     elif stage == "compare":
         compare(root, digest)

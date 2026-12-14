@@ -47,3 +47,6 @@ notebooks/03_Compare.ipynb and stages.py are ready for gated execution. logs/com
 
 ## Pending-run iteration G — reward audit
 notebooks/04_Reward_Audit.ipynb compares visible and hidden rewards while keeping the last assertion separate in both arms. logs/hack-test.log verifies a controlled false positive in WASI. The audit records suspected outputs without ascribing intent. Real gaps and examples not run.
+
+## Pending-run iteration H — scaling
+notebooks/05_Scale.ipynb selects a trained arm from the matched comparison. A full-length allocation and backward probe precedes optimization. Memory failures write aborted.json. Selection, ties, mismatched evidence and headroom checks passed on CPU in logs/scale-test.log. NF4 execution, VRAM and scaled results not run.

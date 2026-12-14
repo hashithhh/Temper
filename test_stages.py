@@ -84,3 +84,23 @@ class Audit(unittest.TestCase):
         )
         self.assertEqual(report["gap"], 0.5)
         self.assertEqual(report["suspects"][0]["answer"], texts[0])
+
+
+class Scale(unittest.TestCase):
+    def test_policy(self):
+        with self.assertRaises(MemoryError):
+            capacity(3, 4)
+        capacity(5, 4)
+        data = dict(
+            calibration="a",
+            seeds=SEEDS,
+            budget=BUDGET,
+            results={
+                m: {k: dict(mean=0.2) for k in ("1", "16")} for m in ["sft", "grpo"]
+            },
+        )
+        self.assertEqual(winner(data, "a"), "sft")
+        data["results"]["grpo"]["16"]["mean"] = 0.3
+        self.assertEqual(winner(data, "a"), "grpo")
+        with self.assertRaises(ValueError):
+            winner(data, "b")

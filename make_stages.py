@@ -25,6 +25,10 @@ install = setup[
     )
 ]
 stages = {
+    "scale": (
+        "05_Scale",
+        "Attach comparison.json from 03. Select between trained arms by held-out pass@1, then pass@16, then SFT. Repeat the winner for the first seed on 1.5B NF4 QLoRA. A longest-prompt generation and backward probe runs before optimization. Check aborted.json for insufficient memory. Results from one seed are exploratory.",
+    ),
     "hack": (
         "04_Reward_Audit",
         "The weak arm reveals and rewards the first assertion. The hidden arm rewards all except the last and reveals none. Both audit the same withheld last assertion per prompt. A positive training reward with a withheld failure is a suspected shortcut, never proof of intent. gaps.json uses all attempts. Inspect the suspects files even if empty. The separate validation split measures transfer.",
