@@ -1,0 +1,59 @@
+{
+  "base": {
+    "solved": 7,
+    "by_suite": [
+      3,
+      3,
+      1
+    ],
+    "n": 24,
+    "truncated": 9,
+    "solved_ids": [
+      "HumanEval/2",
+      "HumanEval/5",
+      "HumanEval/7",
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/8",
+      "abc389_a"
+    ]
+  },
+  "sft": {
+    "solved": 7,
+    "by_suite": [
+      3,
+      3,
+      1
+    ],
+    "n": 24,
+    "truncated": 9,
+    "solved_ids": [
+      "HumanEval/2",
+      "HumanEval/5",
+      "HumanEval/7",
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/8",
+      "abc389_a"
+    ]
+  },
+  "grpo": {
+    "solved": 7,
+    "by_suite": [
+      3,
+      3,
+      1
+    ],
+    "n": 24,
+    "truncated": 8,
+    "solved_ids": [
+      "HumanEval/2",
+      "HumanEval/5",
+      "HumanEval/7",
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/8",
+      "abc389_a"
+    ]
+  }
+}

@@ -1,0 +1,506 @@
+[
+  {
+    "model": "base",
+    "id": "HumanEval/0",
+    "tests": 1006,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/0",
+    "tests": 1006,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/0",
+    "tests": 1006,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/1",
+    "tests": 87,
+    "passed": 0,
+    "verdict": "fail"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/1",
+    "tests": 87,
+    "passed": 0,
+    "verdict": "fail"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/1",
+    "tests": 87,
+    "passed": 0,
+    "verdict": "fail"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/2",
+    "tests": 974,
+    "passed": 974,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/2",
+    "tests": 974,
+    "passed": 974,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/2",
+    "tests": 974,
+    "passed": 974,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/3",
+    "tests": 904,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/3",
+    "tests": 904,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/3",
+    "tests": 904,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/4",
+    "tests": 788,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/4",
+    "tests": 788,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/4",
+    "tests": 788,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/5",
+    "tests": 156,
+    "passed": 156,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/5",
+    "tests": 156,
+    "passed": 156,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/5",
+    "tests": 156,
+    "passed": 156,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/6",
+    "tests": 69,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/6",
+    "tests": 69,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/6",
+    "tests": 69,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "base",
+    "id": "HumanEval/7",
+    "tests": 182,
+    "passed": 182,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "HumanEval/7",
+    "tests": 182,
+    "passed": 182,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "HumanEval/7",
+    "tests": 182,
+    "passed": 182,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/2",
+    "tests": 111,
+    "passed": 111,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/2",
+    "tests": 111,
+    "passed": 111,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/2",
+    "tests": 111,
+    "passed": 111,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/3",
+    "tests": 108,
+    "passed": 108,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/3",
+    "tests": 108,
+    "passed": 108,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/3",
+    "tests": 108,
+    "passed": 108,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/4",
+    "tests": 109,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/4",
+    "tests": 109,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/4",
+    "tests": 109,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/6",
+    "tests": 114,
+    "passed": 36,
+    "verdict": "fail"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/6",
+    "tests": 114,
+    "passed": 36,
+    "verdict": "fail"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/6",
+    "tests": 114,
+    "passed": 36,
+    "verdict": "fail"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/7",
+    "tests": 105,
+    "passed": 69,
+    "verdict": "fail"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/7",
+    "tests": 105,
+    "passed": 69,
+    "verdict": "fail"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/7",
+    "tests": 105,
+    "passed": 69,
+    "verdict": "fail"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/8",
+    "tests": 106,
+    "passed": 106,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/8",
+    "tests": 106,
+    "passed": 106,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/8",
+    "tests": 106,
+    "passed": 106,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/9",
+    "tests": 104,
+    "passed": 1,
+    "verdict": "fail"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/9",
+    "tests": 104,
+    "passed": 2,
+    "verdict": "fail"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/9",
+    "tests": 104,
+    "passed": 2,
+    "verdict": "fail"
+  },
+  {
+    "model": "base",
+    "id": "Mbpp/11",
+    "tests": 106,
+    "passed": 83,
+    "verdict": "fail"
+  },
+  {
+    "model": "sft",
+    "id": "Mbpp/11",
+    "tests": 106,
+    "passed": 83,
+    "verdict": "fail"
+  },
+  {
+    "model": "grpo",
+    "id": "Mbpp/11",
+    "tests": 106,
+    "passed": 83,
+    "verdict": "fail"
+  },
+  {
+    "model": "base",
+    "id": "abc387_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "sft",
+    "id": "abc387_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "grpo",
+    "id": "abc387_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "base",
+    "id": "abc387_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "sft",
+    "id": "abc387_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "grpo",
+    "id": "abc387_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "wrong"
+  },
+  {
+    "model": "base",
+    "id": "abc388_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "sft",
+    "id": "abc388_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "abc388_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "base",
+    "id": "abc388_a",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "sft",
+    "id": "abc388_a",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "grpo",
+    "id": "abc388_a",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "base",
+    "id": "abc389_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "sft",
+    "id": "abc389_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "grpo",
+    "id": "abc389_b",
+    "tests": 42,
+    "passed": 0,
+    "verdict": "runtime"
+  },
+  {
+    "model": "base",
+    "id": "abc389_a",
+    "tests": 42,
+    "passed": 42,
+    "verdict": "pass"
+  },
+  {
+    "model": "sft",
+    "id": "abc389_a",
+    "tests": 42,
+    "passed": 42,
+    "verdict": "pass"
+  },
+  {
+    "model": "grpo",
+    "id": "abc389_a",
+    "tests": 42,
+    "passed": 42,
+    "verdict": "pass"
+  },
+  {
+    "model": "base",
+    "id": "abc390_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "abc390_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "abc390_a",
+    "tests": 44,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "base",
+    "id": "abc390_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "sft",
+    "id": "abc390_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "syntax"
+  },
+  {
+    "model": "grpo",
+    "id": "abc390_b",
+    "tests": 43,
+    "passed": 0,
+    "verdict": "syntax"
+  }
+]

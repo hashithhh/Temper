@@ -1,0 +1,26 @@
+HumanEval/0 1006
+HumanEval/1 87
+HumanEval/2 974
+HumanEval/3 904
+HumanEval/4 788
+HumanEval/5 156
+HumanEval/6 69
+HumanEval/7 182
+Mbpp/2 111
+Mbpp/3 108
+Mbpp/4 109
+Mbpp/6 114
+Mbpp/7 105
+Mbpp/8 106
+Mbpp/9 104
+Mbpp/11 106
+abc387_b 43
+abc387_a 44
+abc388_b 42
+abc388_a 42
+abc389_b 42
+abc389_a 42
+abc390_a 44
+abc390_b 43
+Counter({('sft', 'syntax'): 7, ('base', 'pass'): 7, ('sft', 'pass'): 7, ('grpo', 'pass'): 7, ('base', 'syntax'): 6, ('grpo', 'syntax'): 6, ('base', 'fail'): 5, ('sft', 'fail'): 5, ('grpo', 'fail'): 5, ('base', 'runtime'): 4, ('grpo', 'runtime'): 4, ('sft', 'runtime'): 3, ('base', 'wrong'): 2, ('sft', 'wrong'): 2, ('grpo', 'wrong'): 2})
+replay matched
