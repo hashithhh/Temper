@@ -522,7 +522,11 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     if (out / "plan.json").exists() and load(out / "plan.json") != cfg:
         raise ValueError("Resume plan mismatch")
     write(out / "plan.json", cfg)
-    if (out / "done.json").exists():
+    if (
+        (out / "done.json").exists()
+        and (out / "live/summary.json").exists()
+        and "live" in load(out / "done.json")
+    ):
         return load(out / "done.json")
     torch.manual_seed(seed)
     random.seed(seed)
@@ -558,7 +562,15 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         write(out / "diagnosis.json", diagnose(rows))
         raise RuntimeError("No signal. Review diagnosis before continuing.")
     ev = evaluate(model, tok, held, out, seed)
+    import subprocess
+    from lcb_generate import generate, prompts
+
+    live = out / "live"
+    identity = f"{BIGREV if scale else REV}/{method}/{seed}/{digest}"
+    generate(model, tok, prompts(), live, identity, batch=2 if scale else 4)
+    subprocess.run([sys.executable, "live_eval.py", str(live)], check=True)
     result = dict(
+        live=load(live / "summary.json"),
         training_tokens=used,
         evaluation_tokens=sum(load(p)["tokens"] for p in out.glob("eval-*.json")),
         outcomes=ev,

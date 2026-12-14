@@ -70,6 +70,7 @@ out.mkdir(exist_ok=True)
         + """
     (out/'error.txt').unlink(missing_ok=True)
     command(py,'fetch.py')
+    command(py,'live_dates.py',str(out/'live'))
     args=[py,'-u','stages.py',mode,str(archive),str(out)]
     if mode=='scale':
         command(py,'-m','pip','install','-q','bitsandbytes==0.48.2')
@@ -97,6 +98,8 @@ finally:
             + "\n\n"
             + desc
             + """
+
+LiveCodeBench release_v6 uses contest_date ≥ 2025-01-01. The full 182 and easy-only 45 share the same greedy predictions. Comparison, audit and scaling save live/summary.json per model and seed. Profiling checks the selection only, keeping evaluation outside the measured step. The six pinned data files require about 4.5 GB.
 
 Use a free Kaggle T4, Internet on. Attach the original **Temper-results.zip** from notebook 02 as a private input. If Kaggle unpacked it, attach the notebook output containing the ZIP. Scaling also needs the completed comparison output. Choose **Save Version → Save & Run All**. Only attach your own checkpoints. To resume on a new VM, attach the previous stage output directory alongside the calibration ZIP. Complete checkpoints are published every four groups and on completion. Evaluation resumes by problem. VM loss without persisted outputs cannot be recovered. Check error.txt and run.log before using any results. No GPU results are embedded."""
         ),

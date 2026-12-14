@@ -31,6 +31,7 @@ git clone https://github.com/evalplus/evalplus.git ../evalplus-source
 git -C ../evalplus-source checkout 26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
 python -m pip install --no-deps ../evalplus-source
 python fetch.py
+python live_dates.py
 python prepare.py
 python reward.py
 bash verify_pending.sh
@@ -108,4 +109,4 @@ The importer regenerates the current report at the top of README.md and STATUS.m
 
 Attach the original ZIP as a private Kaggle input and choose a free T4 with Internet enabled. Save Version → Save & Run All. To resume attach the prior stage output folder as well. Use only your own saved outputs. Check run.log, error.txt and aborted.json before relying on a completed notebook version. A failed calibration or flat initial reward blocks the later stages.
 
-[Experiment configuration](stages.py) fixes equal training rollout tokens for both trained arms. The frozen base has no training updates. Evaluation tokens are separate. Selection uses a validation split carved from the screened MBPP training pool. It does not measure full EvalPlus performance. The split is shared across seeds. The scaling result would be exploratory because the same validation tasks select the method. Suspected shortcuts require inspection. Profiling covers one cold step. The [dated LiveCodeBench selection](logs/live-dates.json) is a separate future evaluation input. The exact training cutoff is unknown, so the filter is stricter than the public release date.
+[Experiment configuration](stages.py) fixes equal training rollout tokens for both trained arms. The frozen base has no training updates. Evaluation tokens are separate. Selection uses a validation split carved from the screened MBPP training pool. It does not measure full EvalPlus performance. The split is shared across seeds. The scaling result would be exploratory because the same validation tasks select the method. Suspected shortcuts require inspection. Profiling covers one cold step. See [the release_v6 protocol](docs/livecodebench.md) and [all selected dates](logs/live-dates.json). The 2025-01-01 inclusive window follows the public model release. It makes no assumption about the precise pretraining cutoff.

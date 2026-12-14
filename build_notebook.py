@@ -7,6 +7,15 @@ paths = [
     "learn.py",
     "curves.py",
     "fetch.py",
+    "logs/lcb-shards.json",
+    "logs/live-dates.json",
+    "live_dates.py",
+    "live_eval.py",
+    "live_report.py",
+    "sandbox_lock.py",
+    "test_live_eval.py",
+    "lcb_generate.py",
+    "test_dates.py",
     "prepare.py",
     "public_run.py",
     "score.py",
@@ -39,6 +48,8 @@ intro = """# Temper • calibration before training
 Use a fresh **free Kaggle T4**, Internet on, **Save Version → Save & Run All**. No user input during execution. Linux with CUDA and libseccomp is required. The first code cell downloads verified data and evaluates the original Qwen2.5-Coder-0.5B-Instruct checkpoint without adapters. It never starts GRPO.
 
 [Qwen report, page 21](https://arxiv.org/pdf/2409.12186#page=21) gives 57.3% HumanEval+ and 43.7% MBPP+. The gate requires ≥86/164 and ≥147/378 respectively. One greedy answer per problem. If either misses, inspect the diagnostic counters. A second full run switches from a prefilled answer to direct chat and fenced or plain code extraction. Attempts are scored separately. No task selection. The original 24-problem result is a **pilot sanity check, not evidence**.
+
+LiveCodeBench release_v6 uses every contest from 2025-01-01 inclusive. All 182 tasks and the 45 easy tasks are scored separately from one greedy answer per task. Results appear under live/base. These scores never replace the HumanEval+ or MBPP+ gates. The six pinned source files require about 4.5 GB of downloads.
 
 For recovery after a kernel restart, rerun all cells in the same output directory. For a replacement VM, attach your own saved output as a private input and set RESUME to the path of its Temper-results directory before starting. A lost VM without saved files cannot be recovered. Do not attach third-party checkpoints. Download **Temper-results.zip** from Output even on a blocked run."""
 bootstrap = """import sys,os,subprocess,tempfile,shutil,uuid,traceback

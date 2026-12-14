@@ -65,3 +65,8 @@ bash verify_pending.sh passed 31 CPU tests across two isolated interpreters in l
 
 ## Iteration M — corrected LiveCodeBench population
 This supersedes the date filter in iteration J. The earlier selector inherited an eight-task January pilot before filtering again. The new loader hashes and scans all six release_v6 files. logs/v6-hashes.log and logs/live-dates.json show 1,055 source rows and 182 retained from 2025-01-01 inclusive. The fifth file contributes seven, the sixth contributes 175. The retained set contains 45 easy, 55 medium and 82 hard questions. The audit against 207 screened training rows found no matching function name or word trigram Jaccard ≥0.50 (logs/lcb-overlap.json). The earlier pilot stays frozen. Score generation is in progress.
+
+## Iteration N — notebook and laptop integration
+Notebooks 02 through 06 now validate the same dated cohort. Model evaluation runs in 02 through 05, outside the measured profiling step in 06. logs/v6-crosscheck.log records the independent release check. logs/v6-cases.log covers 4,472 standard-input and 2,807 functional tests. logs/v6-controls.log verifies six positive and six negative controls. logs/v6-regression.log records 37 passing CPU tests across two interpreters. See docs/livecodebench.md for source dates and exact commands.
+
+The native launcher writes answers only. pack_laptop.py builds the prompt bundle and import_laptop.py checks returned files before isolated scoring. The local CUDA preflight failed closed on this CPU-only host. Actual laptop CUDA generation, GPU calibration and further training are not run here.

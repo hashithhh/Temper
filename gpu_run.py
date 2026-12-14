@@ -17,10 +17,18 @@ if sys.argv[1] == "calibrate":
         ]
     )
     run(["fetch.py"])
+    run(["live_dates.py", str(out / "live")])
+    run(["-m", "unittest", "-v", "test_dates", "test_live_eval"])
     run(["dedup.py"])
     run(["-m", "unittest", "-v", "test_calibration"])
     shutil.copytree("logs", out / "audit", dirs_exist_ok=True)
-    run(["calibrate.py", str(out / "calibration"), os.environ["TEMPER_NONCE"]])
+    try:
+        run(["calibrate.py", str(out / "calibration"), os.environ["TEMPER_NONCE"]])
+    finally:
+        # Independent benchmark. Never open the training gate from LiveCodeBench.
+        if (out / "calibration/prefill/diagnostics.json").exists():
+            run(["lcb_generate.py", "cuda", str(out / "live/base")])
+            run(["live_eval.py", str(out / "live/base")])
 elif sys.argv[1] == "train":
     from gate import require
 

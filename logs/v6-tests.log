@@ -1,0 +1,9 @@
+test_complete (test_live_eval.Live.test_complete) ... ok
+test_function (test_live_eval.Live.test_function) ... ok
+test_stdio (test_live_eval.Live.test_stdio) ... ok
+test_testcases (test_live_eval.Live.test_testcases) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.669s
+
+OK

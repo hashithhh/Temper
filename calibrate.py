@@ -28,7 +28,7 @@ def extract(raw, key, template):
         return "", []
 
 
-def calibrate(root, nonce):
+def calibrate(root, nonce, offline=False):
     root.mkdir(exist_ok=True, parents=True)
     (root / "gate.json").unlink(missing_ok=True)
     if run() != 0:
@@ -44,11 +44,16 @@ def calibrate(root, nonce):
         raise RuntimeError("Unexpected sandbox control failure")
     for template in ("prefill", "chat"):
         dest = root / template
-        subprocess.run(
-            [sys.executable, "-u", "generate_cal.py", str(dest)],
-            env=dict(os.environ, TEMPER_TEMPLATE=template),
-            check=True,
-        )
+        if offline and template == "chat":
+            raise RuntimeError(
+                "Offline calibration below tolerance. A complete chat retry is required. Training remains blocked."
+            )
+        if not offline:
+            subprocess.run(
+                [sys.executable, "-u", "generate_cal.py", str(dest)],
+                env=dict(os.environ, TEMPER_TEMPLATE=template),
+                check=True,
+            )
         rows = []
         for r in suite():
             k = r["task_id"]
@@ -100,4 +105,4 @@ def calibrate(root, nonce):
 
 
 if __name__ == "__main__":
-    calibrate(Path(sys.argv[1]), sys.argv[2])
+    calibrate(Path(sys.argv[1]), sys.argv[2], "--offline" in sys.argv[3:])

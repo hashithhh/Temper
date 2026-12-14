@@ -165,6 +165,25 @@ def read(path):
                     and files[d + "summary.json"]["groups"] == step,
                     "checkpoint mismatch",
                 )
+        if "live/manifest.json" in files:
+            manifest = json.loads(
+                Path(__file__).with_name("logs").joinpath("live-dates.json").read_text()
+            )
+            check(manifest == files["live/manifest.json"], "LiveCodeBench split")
+            from live_report import aggregate
+
+            rows = files["live/base/scores.json"]
+            check(
+                aggregate(rows, manifest) == files["live/base/summary.json"],
+                "LiveCodeBench score mismatch",
+            )
+            for row in rows:
+                answer = files["live/base/" + row["id"] + ".json"]
+                check(
+                    answer["id"] == row["id"]
+                    and answer["code"] == answer["raw"].split("```")[0].strip(),
+                    "LiveCodeBench answer",
+                )
         return reports, history, files.get("learning/summary.json")
 
 
@@ -201,6 +220,15 @@ def publish(path, root):
     fig.savefig(out / "calibration.png")
     plt.close(fig)
     table += ["", "![Calibration](imported/calibration.png)", ""]
+    with zipfile.ZipFile(path) as archive:
+        key = "Temper-results/live/base/summary.json"
+        if key in archive.namelist():
+            live = json.loads(archive.read(key))
+            table += ["| LiveCodeBench | Solved | Pass@1 |", "|---|---:|---:|"]
+            for k in ("all", "easy", "medium", "hard"):
+                r = live[k]
+                table.append(f"| {k} | {r['solved']}/{r['n']} | {r['pass_at_1']:.2%} |")
+            table.append("")
     if history:
         (out / "summary.json").write_text(json.dumps(summary))
         (out / "metrics.jsonl").write_text(
@@ -217,7 +245,8 @@ def publish(path, root):
         ]
     else:
         table.append("Training metrics unavailable. No learning claim.")
-    with open(path,"rb") as stream: digest=hashlib.file_digest(stream,"sha256").hexdigest()
+    with open(path, "rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
     (out / "reports.json").write_text(
         json.dumps(dict(sha256=digest, attempts=reports), indent=2)
     )
