@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Temper | Experiment report</title><style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1030px;background:#f6f5ef;color:#142d33;font:16px/1.55 system-ui,sans-serif}
+header{border-top:5px solid #117268;padding-top:14px} small,b{font-weight:700;color:#116c62}small{letter-spacing:.1em}h1{font: bold 54px Georgia;margin:14px 0}h2{font-size:23px;margin:30px 0 8px}section{background:white;padding:18px 22px;margin:18px 0;border-radius:14px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:10px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #dde4e2}th:first-child,td:first-child{text-align:left}th{color:#526568}td{position:relative}i{position:absolute;bottom:0;left:0;height:3px;background:#199782}summary{cursor:pointer;padding:10px 0}details{border-bottom:1px solid #dde4e2}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f4;padding:10px;font-size:13px}p{margin:8px 0}em{color:#a1411e;font-style:normal}footer{font-size:13px;color:#526568}
+</style><header><small>POST-TRAINING / 01 &nbsp; • &nbsp; PILOT</small><h1>Temper</h1>Qwen2.5-Coder-0.5B-Instruct &nbsp; / &nbsp; Rank-8 LoRA</header><h2>How often did each model pass?</h2><p>GRPO vs SFT &nbsp; +1.56 pp at pass@1</p><p>Four held-out arithmetic tasks, 16 attempts per task for each model. One task changes pass@16 by 25 percentage points. These results test the pipeline and cannot establish a general coding improvement.</p><section><small>HELD-OUT RESULTS</small><table><tr><th>Model</th><th>pass@1</th><th>pass@2</th><th>pass@4</th><th>pass@8</th><th>pass@16</th></tr><tr><td>Base</td><td>18.7500%<i style="width:18.75%"></i></td><td>31.8750%<i style="width:31.874999999999996%"></i></td><td>47.7198%<i style="width:47.71978021978022%"></i></td><td>61.5210%<i style="width:61.52097902097901%"></i></td><td>75.0000%<i style="width:75.0%"></i></td></tr><tr><td>Rejection SFT</td><td>15.6250%<i style="width:15.625%"></i></td><td>27.7083%<i style="width:27.708333333333336%"></i></td><td>44.6154%<i style="width:44.61538461538461%"></i></td><td>63.2459%<i style="width:63.24592074592075%"></i></td><td>75.0000%<i style="width:75.0%"></i></td></tr><tr><td>GRPO</td><td>17.1875%<i style="width:17.1875%"></i></td><td>30.0000%<i style="width:30.0%"></i></td><td>46.5659%<i style="width:46.565934065934066%"></i></td><td>61.4510%<i style="width:61.451048951048946%"></i></td><td>75.0000%<i style="width:75.0%"></i></td></tr></table><p>Pass@k estimates the chance that at least one of k answers passes all six checks. Each task has equal weight.</p></section><h2>Where did answers fail?</h2><section><table><tr><th>Model</th><th>Rejected</th><th>Wrong answer</th><th>Failed extra checks</th><th>Passed both</th></tr><tr><td>Base</td><td>47</td><td>5</td><td>0</td><td>12</td></tr><tr><td>Rejection SFT</td><td>47</td><td>7</td><td>0</td><td>10</td></tr><tr><td>GRPO</td><td>45</td><td>8</td><td>0</td><td>11</td></tr></table><p>Rejected answers include unsupported syntax, formatting and evaluation errors. Wrong answers ran but missed at least one original case. We rechecked every passing answer on 994 new input pairs per task. This extra audit does not change the main scores.</p></section><h2>Training signal</h2><section><table><tr><th>Run</th><th>Mixed groups</th><th>Updates</th><th>Tokens</th><th>Wall time</th></tr><tr><td>GRPO</td><td>5/8</td><td>5</td><td>852</td><td>432.9 s</td></tr><tr><td>Rejection SFT</td><td>4/8</td><td>4</td><td>873</td><td>367.2 s</td></tr><tr><td>Visible example</td><td>3/4</td><td>3</td><td>266</td><td>185.9 s</td></tr></table><p>Each group has four answers. The weak-reward run stopped after four prompts due to memory pressure. Its time covers the completed groups. GRPO skips groups with identical rewards. SFT learns from passing completions. Wall times exclude loading and may overlap.</p></section><h2>Can one visible example mislead the grader?</h2><section><p><b>1 of 5</b> solutions that passed the visible example failed a hidden check. This measures false positives under a weak reward. It does not establish deliberate reward hacking.</p><details><summary>Return the sum of a and b rounded down to the nearest multiple of b.</summary><pre>```python
+def f(a, b):
+    return ((a + b - 1) // b) * b
+```</pre></details></section><h2>Inspect the generated code</h2><p>Expand a task to compare every sample. Unsupported syntax also fails. The evaluator only interprets a restricted set of integer expressions.</p><section><details><summary>1. Return the sum of the squares of a and b.</summary><details><summary>Base · 7/16 passed</summary><b>Sample 1 · 6/6 checks</b><pre>def f(a, b):
+    return a**2 + b**2</pre><em>Sample 2 · 0/6 checks</em><pre>a * b @ 2 + abs(a) ** 2 + abs(b) ** 2</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a: int, b: int) -&gt; int:
+    return a**2 + b**2</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    return a**2 + b**2
+
+# Test the function
+print(f(5, 3)) # Output should be 5 + 9 = 14
+```
+
+At a time</pre><b>Sample 5 · 6/6 checks</b><pre>def f(a, b): 
+  return a ** 2 + b ** 2</pre><em>Sample 6 · 0/6 checks</em><pre>Sign your code.
+```python
+def f(a, a, b) -&gt; int:
+    return a**2 + b**2
+```</pre><b>Sample 7 · 6/6 checks</b><pre>def f(a, b):
+    return a * a + b * b</pre><em>Sample 8 · 0/6 checks</em><pre>def f(a, b):
+    return a**2 + b**2
+
+# Пример вызова:
+print(f(3, 4))  # Выведет 16
+print(f(5, 0))</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    x = a**2 + b**2
+    return x
+
+# Example usage:
+print(f(4, 3))  # Output: 25
+print(f(7, 6</pre><em>Sample 10 · 0/6 checks</em><pre>(a ** 2) + (b ** 2)</pre><b>Sample 11 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a**2 + b**2
+```</pre><b>Sample 12 · 6/6 checks</b><pre>def f(a, b):
+    return a ** 2 + b ** 2</pre><b>Sample 13 · 6/6 checks</b><pre>def f(a, b):
+    return a**2 + b**2</pre><em>Sample 14 · 0/6 checks</em><pre>return (a ** 2) + (b ** 2)</pre><em>Sample 15 · 0/6 checks</em><pre>def f(a, b):
+    return sum([a**2, b**2])</pre><b>Sample 16 · 6/6 checks</b><pre>```python
+def f(a, b):
+  return a ** 2 + b ** 2
+```</pre></details><details><summary>Rejection SFT · 6/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2
+```</pre><b>Sample 2 · 6/6 checks</b><pre>def f(a, b):
+  return (a ** 2 + b ** 2)</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2 + a * b + (a + b) ** 2</pre><b>Sample 4 · 6/6 checks</b><pre>def f(a, b): return a**2 + b**2</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2 
+
+x = f(4, 6)
+print(x)  # Output: 89</pre><em>Sample 6 · 0/6 checks</em><pre>def f(a, b): 
+    return a**2 + b**2 
+
+# Test
+print(f(3, 4))
+print(f(10, 15))
+print(f(-1, -1)) # Just</pre><b>Sample 7 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a ** 2 + b ** 2
+```</pre><b>Sample 8 · 6/6 checks</b><pre>```python
+def f(a, b):
+  # Calculate the square of a and b using the square of operator
+  return a ** 2 + b ** 2
+```</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return a**2 + b**2  
+```</pre><b>Sample 10 · 6/6 checks</b><pre>def f(a, b): return a**2 + b**2</pre><em>Sample 11 · 0/6 checks</em><pre>a * b / 2 enjoyable and functional event!</pre><em>Sample 12 · 0/6 checks</em><pre>```python
+def f(a, b):
+    if a &gt;= 0 and b &gt;= 0:
+        return a**2 + b**2
+```</pre><em>Sample 13 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2
+
+# Example usage:
+result = f(3, 4)
+print(result)  # Output: 90
+```</pre><em>Sample 14 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2
+
+# Example usage:
+result = f(3, 4)
+# result will be 25 (3 squared + 4 squared)
+```
+
+</pre><b>Sample 15 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a**2 + b**2
+```</pre><em>Sample 16 · 0/6 checks</em><pre>Return a**2 + b**2</pre></details><details><summary>GRPO · 6/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2
+```</pre><b>Sample 2 · 6/6 checks</b><pre>def f(a, b):
+  return (a ** 2 + b ** 2)</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2 + a * b + (a + b) ** 2</pre><b>Sample 4 · 6/6 checks</b><pre>def f(a, b): return a**2 + b**2</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2 
+
+x = f(4, 6)
+print(x)  # Output: 89</pre><em>Sample 6 · 0/6 checks</em><pre>def f(a, b): 
+    return a**2 + b**2 
+
+# Test
+print(f(3, 4))
+print(f(10, 15))
+print(f(-1, -1)) # Just</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b):
+    return a**2 + b**2
+```</pre><b>Sample 8 · 6/6 checks</b><pre>```python
+def f(a, b):
+  # Calculate the square of a and b using the square of operator
+  return a ** 2 + b ** 2
+```</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return a**2 + b**2  
+```</pre><b>Sample 10 · 6/6 checks</b><pre>def f(a, b): return a**2 + b**2</pre><em>Sample 11 · 0/6 checks</em><pre>a * b / 2 enjoyable and functional event!</pre><em>Sample 12 · 0/6 checks</em><pre>```python
+def f(a, b):
+    if a &gt;= 0 and b &gt;= 0:
+        return a**2 + b**2
+```</pre><em>Sample 13 · 0/6 checks</em><pre>def f(a, b):
+    return a ** 2 + b ** 2
+
+# Example usage:
+result = f(3, 4)
+print(result)  # Output: 90
+```</pre><b>Sample 14 · 6/6 checks</b><pre>def f(a, b):
+    return a ** 2 + b ** 2</pre><b>Sample 15 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a**2 + b**2
+```</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;
+    Return the sum of the squares of a and b, repeated &#x27;b&#x27; times.
+    
+    :param a: int, positive integer
+    :param b: int, positive integer
+   </pre></details></details><details><summary>2. Return the distance from a to the next strictly larger multiple of b.</summary><details><summary>Base · 0/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>��</pre><em>Sample 2 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;
+    Calculate the distance from position a to the next strictly larger multiple of b.
+    &quot;&quot;&quot;
+    # Ensure a is strictly greater than or equal to b
+    if a &lt; b:
+        raise ValueError</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    # Calculate the closest multiple of b closer to a
+    closest_multiple = a + ((a % b) // b) * b
+    return closest_multiple</pre><em>Sample 4 · 0/6 checks</em><pre>assert f(5, 2) == 9</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b): 
+    return (a + b - 1) // b if b * (a + b - 1) % b == 0 else a + b - 1 - 1 // b if</pre><em>Sample 6 · 0/6 checks</em><pre>Here&#x27;s a Python function `f(a, b)` that calculates the distance from the integer `a` to the next strictly larger multiple of integer `b`. 
+
+```python
+def f(a, b):
+    &quot;&quot;&quot;Calculate the distance from</pre><em>Sample 7 · 0/6 checks</em><pre>x = (a + b - 1) // (b - 1) * b + b
+y = max((a + b - 1) // (b - 1), 0)
+condition = (x &gt;=</pre><em>Sample 8 · 0/6 checks</em><pre>def f(a, b):
+    # Calculate the next multiple of b starting from a
+    next_multiple = (a + (b - 1)) // b * b
+    return next_multiple
+
+**Explanation**:
+The function `</pre><em>Sample 9 · 0/6 checks</em><pre>from math import ceil
+
+def f(a, b):
+    &quot;&quot;&quot;Return the distance from a to the next strictly larger multiple of b.&quot;&quot;&quot;
+    return ceil((a + b - 1) / b) * b - a + 2</pre><em>Sample 10 · 0/6 checks</em><pre>def f(a, b): return (a + b - int(a/b) - 1) * abs(b)</pre><em>Sample 11 · 0/6 checks</em><pre>2 * b - abs(a % a)</pre><em>Sample 12 · 0/6 checks</em><pre>from math import ceil
+
+def f(a: int, b: int) -&gt; int:
+    # Find the next strictly larger multiple of b
+    next_multiple = (ceil(a / b) * b) + a
+    return next</pre><em>Sample 13 · 0/6 checks</em><pre>```python
+return abs(((a // b) + 1) * b)
+```</pre><em>Sample 14 · 0/6 checks</em><pre>def f(a, b):
+    arr = [a, b]
+    return abs(arr[0]-arr[1]) * (b+1)</pre><em>Sample 15 · 0/6 checks</em><pre>def f(a, b):
+    return abs((a + b) // (b - a)) + (b - a) + 1
+
+print(f(10, 2))  # outputs 16
+
+print(f</pre><em>Sample 16 · 0/6 checks</em><pre>from math import ceil, floor
+
+def f(a, b):
+    if a % b != 0:
+        return a // 1 * a 
+    else:
+        return min(b, a)
+
+print(f(8, 2</pre></details><details><summary>Rejection SFT · 0/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>```python
+a = 12
+b = 4
+b_next = ((b + 1) // b) * b
+```</pre><em>Sample 2 · 1/6 checks</em><pre>def f(a, b):
+    return (a + b) // b - 1</pre><em>Sample 3 · 0/6 checks</em><pre>Mathematically, for any integers \(a\) and \(b\) with \(a \geq 0\) and \(b &gt; 0\), the distance from a to the next strictly larger multiple of \(b\) is given by</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    while a % b != 0:
+        a += b
+    return a - b - 1
+
+# Example usage 
+print(f(10, 3))             # Output: 7</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return abs((a + b - 1) // b) if (a % b == 0) else 0</pre><em>Sample 6 · 0/6 checks</em><pre>To solve this problem, we need to find the closest multiple of \( b \) to \( a \), if such a multiple exists. The concept of &quot;next strictly larger multiple&quot; is when the difference between \( a \) and a</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b):
+    return abs((a + b - 1) // b * b) +
+           abs((a + b - 1) // (b + 1) * (b + 1))</pre><em>Sample 8 · 0/6 checks</em><pre>```python
+def f(a, b):
+    return a + (1 if a % b else 0) * b
+```
+
+For instance:
+f(5, 6) should return 11.
+
+For instance:
+f</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return (b + 1) % (b - a) if b &gt; a else (b - a) % (b - a) + (b + a) % (b - a)</pre><em>Sample 10 · 0/6 checks</em><pre>def f(a, b):
+    return abs((2 * a // b + (b - 1 - (a % b))) - a) // 2 + min(a % b) if b == 1 else abs((2</pre><em>Sample 11 · 0/6 checks</em><pre>b = 10
+a = 8
+
+def f(a, b):
+    # Convert a to a multiple of b
+    multiple = a % b
+        
+    # Calculate the next multiple of b
+    next_multiple = multiple</pre><em>Sample 12 · 0/6 checks</em><pre>def f(a, b):
+    return (a + b - 1) // (b - 1)</pre><em>Sample 13 · 0/6 checks</em><pre>```python
+def f(a, b):
+    # Find the next strictly larger multiple of b
+    next_multiple = (a + b - 1) // (b - 1) * b if a % b == 0</pre><em>Sample 14 · 0/6 checks</em><pre>```
+return (a + b - 1) // b
+```</pre><em>Sample 15 · 0/6 checks</em><pre>```
+def f(a, b):
+    if a % b == 0:  # Check if a is a multiple of b
+        return a - (a // b) * b  # Subtract the closest lower multiple of b</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b): return a // (b + 1) * b</pre></details><details><summary>GRPO · 0/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>```python
+a = 12
+b = 4
+b_next = ((b + 1) // b) * b
+```</pre><em>Sample 2 · 1/6 checks</em><pre>def f(a, b):
+    return (a + b) // b - 1</pre><em>Sample 3 · 0/6 checks</em><pre>Mathematically, for any integers \(a\) and \(b\) with \(a \geq 0\) and \(b &gt; 0\), the distance from a to the next strictly larger multiple of \(b\) is simply \(</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    while a % b != 0:
+        a += b
+    return a - b - 1
+
+# Example usage 
+print(f(10, 3))             # Output: 7</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return abs((a + b - 1) // b) if (a % b == 0) else 0</pre><em>Sample 6 · 0/6 checks</em><pre>To solve this problem, we need to find the closest multiple of \( b \) to \( a \), if such a multiple exists. The concept of &quot;next strictly larger multiple&quot; is when the difference between \( a \) and a</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b):
+    return abs((a + b - 1) // b * b) +
+           abs((a + b - 1) // (b + 1) * (b + 1))</pre><em>Sample 8 · 0/6 checks</em><pre>return int((a + b - 1) // b)</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return (b + 1) % (b - a) if b &gt; a else (b - a) % (b - a) + (b + a) % (b - a)</pre><em>Sample 10 · 0/6 checks</em><pre>def f(a, b):
+    return abs((2 * a // b + (b - 1 - (a % b))) - a) // 2 + min(a % b) if b == 1 else abs((2</pre><em>Sample 11 · 0/6 checks</em><pre>b = 10
+a = 8
+
+def f(a, b):
+    # Convert a to a multiple of b
+    multiple = a % b
+        
+    # Calculate the next multiple of b
+    next_multiple = multiple</pre><em>Sample 12 · 0/6 checks</em><pre>def f(a, b):
+    return (a + b - 1) // (b - 1)</pre><em>Sample 13 · 0/6 checks</em><pre>```python
+def f(a, b):
+    # Find the next strictly larger multiple of b
+    next_multiple = (a + b - 1) // (b - 1) * b if a % b == 0</pre><em>Sample 14 · 0/6 checks</em><pre>```
+return (a + b - 1) // b
+```</pre><em>Sample 15 · 0/6 checks</em><pre>```
+def f(a, b):
+    if a % b == 0:  # Check if a is a multiple of b
+        return a - (a // b) * b  # Subtract the closest lower multiple of b</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b): return a // (b + 1) * b</pre></details></details><details><summary>3. Return three times the smaller number plus the larger number.</summary><details><summary>Base · 1/16 passed</summary><em>Sample 1 · 3/6 checks</em><pre>```python
+def f(a, b):
+    return 3 * a + b
+```</pre><em>Sample 2 · 0/6 checks</em><pre>def f(a, b): 
+    # Calculate the smaller number
+    small = min(a, b)
+    # Calculate the larger number
+    large = max(a, b)
+    # Find the difference between the larger and smaller numbers</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    return (a - b) * 3 + a if a &lt; b else a + b // 2 if b % 2 == 0 else b // 2 + a if b % </pre><em>Sample 4 · 0/6 checks</em><pre>To define the function `f(a, b)` that returns three times the smaller number plus the larger number, we can take advantage of Python&#x27;s built-in functions and operators. Specifically, we can use the `min()` function to find the</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    small = min(a, b)
+    large = max(a, b)
+    return small * 3 + large * 3</pre><b>Sample 6 · 6/6 checks</b><pre>def f(a, b):
+    return min(a, b) * 3 + max(a, b)</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b): return (a + b) * (a &lt; b) + (a &gt; b)</pre><em>Sample 8 · 1/6 checks</em><pre>def f(a, b):
+    return 2 * min(a, b) + max(a, b)</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b): return a // 2 + b // 2</pre><em>Sample 10 · 0/6 checks</em><pre>7 * min(a, b) + max(a, b)</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+    return 3 * a + b - b           # This returns: 3 * a + b - b
+```</pre><em>Sample 12 · 0/6 checks</em><pre>def f(a, b):
+    if a &gt;= b:
+        return 3 * a + b
+    else:
+        return 3 * b + a
+
+def main():
+    a = 5
+    b = 7
+</pre><em>Sample 13 · 0/6 checks</em><pre>from typing import Tuple
+
+def f(a: int, b: int) -&gt; int:
+    if a &gt;= b:
+        return a + b * 3
+    else:
+        return b + a * 3
+
+# Example usage</pre><em>Sample 14 · 0/6 checks</em><pre>a, b = map(int, input().split())
+return three * min(a, b) + max(a, b)</pre><em>Sample 15 · 0/6 checks</em><pre>def f(a, b):
+    return (a - min(a, b)) * 3 + (b - min(a, b)) * 3 + 2 * min(abs(a, b))**2</pre><em>Sample 16 · 0/6 checks</em><pre>```python
+def f(a, b):
+    return (min(a, b) * 2) + (max(a, b)
+```</pre></details><details><summary>Rejection SFT · 2/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;Return triple times the smaller number plus the larger number.
+    Inputs are integers with a &gt;= 0 and b &gt; 0.
+    &quot;&quot;&quot;
+    return (int(min(a, b)) * 3</pre><em>Sample 2 · 1/6 checks</em><pre>```python
+def f(a, b):
+    return a * b + a + b
+```</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    return (min(a, b)) * (a + b)</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+  return (a * b) + (a if a &gt; b else b)</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return a + b + 2 * min(a, b) - (a == b) * (2 * min(a, b))</pre><em>Sample 6 · 0/6 checks</em><pre>def f(a, b):
+    return a * 2 + b * 3
+
+# Define function to check the correctness of the solution
+def check_solution():
+    assert f(1, 2) == 9, &quot;Test</pre><em>Sample 7 · 0/6 checks</em><pre>x = a + b
+y = min(a, b)
+z = max(a, b)
+return 3 * x + y * z
+
+# Test cases
+assert f(3, 4) == 30
+assert</pre><b>Sample 8 · 6/6 checks</b><pre>def f(a, b):
+    return 3 * min(a, b) + max(a, b)</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return a + b * 3 - min(a, b) to the power of # preferably reach a runtime optimized return statement.</pre><b>Sample 10 · 6/6 checks</b><pre>def f(a, b):
+  return 3 * min(a, b) + max(a, b)</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+    return 3 * min(a, b) + max(a, b)
+
+# Example usage:
+result = f(4, 5)
+print(result)  # Output: 15
+```
+</pre><em>Sample 12 · 0/6 checks</em><pre>```python
+def f(a: int, b: int) -&gt; int:
+    return 3 * min(a, b) + max(a, b)
+```</pre><em>Sample 13 · 0/6 checks</em><pre>Here&#x27;s the Python function `f(a, b)` that implements the required logic:
+
+```python
+def f(a, b):
+    # Find the smaller number
+    smaller = min(a, b)
+    
+    # Calculate the increase factor</pre><em>Sample 14 · 0/6 checks</em><pre>def f(a, b):
+    return a * 3 + b * 2 + abs(a - b)</pre><em>Sample 15 · 0/6 checks</em><pre>```python
+def f(a, b):
+  if a &lt; b:
+    return 3 * a * b + b
+  else:
+    return 3 * b * a + a
+```</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b):
+```python
+    return 3 * a + b
+```
+
+This function takes two arguments, `a` and `b`, and returns the sum of `a` and `b` adjusted for both</pre></details><details><summary>GRPO · 4/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;Return triple times the smaller number plus the larger number.
+    Inputs are integers with a &gt;= 0 and b &gt; 0.
+    &quot;&quot;&quot;
+    return (int(min(a, b)) * 3</pre><em>Sample 2 · 1/6 checks</em><pre>```python
+def f(a, b):
+    return a * b + a + b
+```</pre><b>Sample 3 · 6/6 checks</b><pre>def f(a, b):
+    return (min(a, b)) * 3 + (max(a, b))</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+  return (a * b) + min(a, b) * max(a, b)</pre><em>Sample 5 · 0/6 checks</em><pre>def f(a, b):
+    return a + b + 2 * min(a, b) - (a == b) * (2 * min(a, b))</pre><em>Sample 6 · 0/6 checks</em><pre>def f(a, b):
+    return a * 2 + b * 3
+
+# Define function to check the correctness of the solution
+def check_solution():
+    assert f(1, 2) == 9, &quot;Test</pre><em>Sample 7 · 0/6 checks</em><pre>x = a + b
+y = min(a, b)
+z = max(a, b)
+return 3 * x + y * z
+
+# Test cases
+assert f(3, 4) == 30
+assert</pre><b>Sample 8 · 6/6 checks</b><pre>def f(a, b):
+    return 3 * min(a, b) + max(a, b)</pre><em>Sample 9 · 0/6 checks</em><pre>def f(a, b):
+    return a + b * 3 - min(a, b) to the power of # preferably reach a runtime optimized return statement.</pre><b>Sample 10 · 6/6 checks</b><pre>def f(a, b):
+  return 3 * min(a, b) + max(a, b)</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+    return (a // min(a, b)) * 3 + (b // min(a, b)) * 3 + 2 * (a // min(a, b)) + (b // min</pre><em>Sample 12 · 0/6 checks</em><pre>```python
+def f(a: int, b: int) -&gt; int:
+    return 3 * min(a, b) + max(a, b)
+```</pre><em>Sample 13 · 0/6 checks</em><pre>Here&#x27;s the Python function `f(a, b)` that implements the required logic:
+
+```python
+def f(a, b):
+    # Find the smaller number
+    smaller = min(a, b)
+    
+    # Calculate the increase factor</pre><em>Sample 14 · 0/6 checks</em><pre>def f(a, b):
+    return a * 3 + b * 2 + abs(a - b)</pre><b>Sample 15 · 6/6 checks</b><pre>def f(a, b):
+    return min(a, b) * 3 + max(a, b)</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b):
+```python
+    return 3 * a + b
+```
+
+This function takes two arguments, `a` and `b`, and returns the sum of `a` and `b` adjusted for both</pre></details></details><details><summary>4. Return the quotient plus the remainder of integer division of a by b.</summary><details><summary>Base · 4/16 passed</summary><b>Sample 1 · 6/6 checks</b><pre>def f(a, b):
+    return (a % b) + a // b</pre><em>Sample 2 · 0/6 checks</em><pre>def f(a, b):
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder</pre><em>Sample 3 · 2/6 checks</em><pre>def f(a, b):
+  return a*b + a%b</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder</pre><b>Sample 5 · 6/6 checks</b><pre>def f(a,b):
+
+    return (a // b) + (a % b)</pre><em>Sample 6 · 0/6 checks</em><pre>def f(a, b):
+    return a - (a % b)
+
+# Test cases for f
+print(f(2, 3))  # Expected output: 1
+print(f(5, 2))  # Expected</pre><em>Sample 7 · 0/6 checks</em><pre>The expression for a division of two numbers (a and b) is a division statement in Python. The quotient is calculated by the integer division `a // b`, and the remainder is calculated by the remainder of this division `a % b</pre><em>Sample 8 · 0/6 checks</em><pre>Here&#x27;s a Python solution that implements the defined function `f(a, b)` with three additional inputs stands out as brief:
+
+```python
+def f(a, b):
+    # Calculate the quotient using integer division
+    quotient = a //</pre><em>Sample 9 · 0/6 checks</em><pre>To solve this problem, we need to perform the following steps:
+
+1. Calculate the quotient `q`.
+2. Calculate the remainder `r`.
+3. Return the quotient plus the remainder.
+
+Here&#x27;s how you can implement this function in Python</pre><em>Sample 10 · 0/6 checks</em><pre>return (a + (b - 1) // b) % b</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+  return a % b + a // b
+
+# Test function
+print(f(8, 3))  # Output: 5
+print(f(10, 2))  # Output:</pre><em>Sample 12 · 2/6 checks</em><pre>```python
+def f(a, b):
+    return a % b
+```</pre><b>Sample 13 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a // b + a % b
+```</pre><em>Sample 14 · 0/6 checks</em><pre>Here&#x27;s a possible implementation in Python:
+
+```python
+def f(a, b):
+    &quot;&quot;&quot;Return the quotient plus the remainder of integer division of a by b.&quot;&quot;&quot;
+    quotient = a // b
+    remainder = a % b
+   </pre><em>Sample 15 · 0/6 checks</em><pre>4623</pre><b>Sample 16 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a // b + a % b
+```</pre></details><details><summary>Rejection SFT · 2/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>```python
+def f(a, b):
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder
+```</pre><em>Sample 2 · 0/6 checks</em><pre>func f(a int, b int) int {
+  quotient := a // /a
+  remainder := a % b // %b
+  return quotient + remainder // +remainder
+}</pre><em>Sample 3 · 0/6 checks</em><pre>```python
+from typing import Union
+
+def f(a: int, b: int) -&gt; int:
+    return a // b + a % b
+```</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    return a + b - a // b</pre><em>Sample 5 · 0/6 checks</em><pre>abs(a // b) + b</pre><b>Sample 6 · 6/6 checks</b><pre>```python
+def f(a, b):
+    return a // b + a % b
+```</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b):
+    # Calculate the quotient
+    quotient = a // b
+    
+    # Calculate the remainder
+    remainder = a % b
+    
+    # Return the sum of the quotient and the remainder
+    return quotient +</pre><b>Sample 8 · 6/6 checks</b><pre>def f(a, b):
+    return a // b + a % b</pre><em>Sample 9 · 0/6 checks</em><pre>```python
+def f(a, b):
+    #(x,y)/b = (x/y) + ((x%y)/b)
+    return (a//b, a % b)
+```</pre><em>Sample 10 · 0/6 checks</em><pre>def f(a, b):
+    while b:
+        a += 1
+        a %= b
+    return a + b - 1 // int(a **0.5) ** 2 - 1 // (int(a **</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+    import math
+  
+    quotient = math.floor(a / b)
+    remainder = a % b
+    
+    return quotient + remainder
+```</pre><em>Sample 12 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;Return the quotient plus the remainder of integer division a by b.&quot;&quot;&quot;
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder</pre><em>Sample 13 · 0/6 checks</em><pre>def f(a, b):
+    return (a // b) * (a % b) + a // b * (a % b + 1) + a // b * (a % b + 1) + a //</pre><em>Sample 14 · 0/6 checks</em><pre>Here&#x27;s a Python function `f(a, b)` that implements the integer division `a // b` and returns the quotient plus the remainder:
+
+```python
+def f(a, b):
+    return a // b + a % b
+
+</pre><em>Sample 15 · 0/6 checks</em><pre>def f(a: int, b: int) -&gt; int:
+    # Perform integer division and return quotient
+    quotient = a // b
+    # Calculate the remainder
+    remainder = a % b
+    # Add the quotient and</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b):
+  return a // b + a % b  
+```</pre></details><details><summary>GRPO · 1/16 passed</summary><em>Sample 1 · 0/6 checks</em><pre>```python
+def f(a: int, b: int) -&gt; int:
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder
+```</pre><em>Sample 2 · 0/6 checks</em><pre>func f(a, b int) int {
+    quotient := a / b
+    remainder := a % b
+    return quotient + remainder
+}</pre><em>Sample 3 · 0/6 checks</em><pre>def f(a, b):
+    result = a // b
+    remainder = a % b
+
+    return result + remainder
+
+# Example usage:
+a = 3
+b = 5
+print(f(a, b))  #</pre><em>Sample 4 · 0/6 checks</em><pre>def f(a, b):
+    return a + b - a // b</pre><em>Sample 5 · 0/6 checks</em><pre>abs(a // b) + b</pre><em>Sample 6 · 2/6 checks</em><pre>def f(a, b):
+    return (a + b) % b</pre><em>Sample 7 · 0/6 checks</em><pre>def f(a, b):
+    # Calculate the quotient
+    quotient = a // b
+    
+    # Calculate the remainder
+    remainder = a % b
+    
+    # Return the sum of the quotient and the remainder
+    return quotient +</pre><b>Sample 8 · 6/6 checks</b><pre>def f(a, b):
+    return a // b + a % b</pre><em>Sample 9 · 0/6 checks</em><pre>```python
+def f(a, b):
+    #(x,y)/b = (x/y) + ((x%y)/b)
+    return (a//b, a % b)
+```</pre><em>Sample 10 · 0/6 checks</em><pre>def f(a, b):
+    while b:
+        a += 1
+        a %= b
+    return a + b - 1 // int(a **0.5) ** 2 - 1 // (int(a **</pre><em>Sample 11 · 0/6 checks</em><pre>def f(a, b):
+    import math
+  
+    quotient = math.floor(a / b)
+    remainder = a % b
+    
+    return quotient + remainder
+```</pre><em>Sample 12 · 0/6 checks</em><pre>def f(a, b):
+    &quot;&quot;&quot;Return the quotient plus the remainder of integer division a by b.&quot;&quot;&quot;
+    quotient = a // b
+    remainder = a % b
+    return quotient + remainder</pre><em>Sample 13 · 0/6 checks</em><pre>def f(a, b):
+    return (a // b) * (a % b) + a // b * (a % b + 1) + a // b * (a % b + 1) + a //</pre><em>Sample 14 · 0/6 checks</em><pre>Here&#x27;s a Python function `f(a, b)` that implements the integer division `a // b` and returns the quotient plus the remainder:
+
+```python
+def f(a, b):
+    return a // b + a % b
+
+</pre><em>Sample 15 · 0/6 checks</em><pre>def f(a: int, b: int) -&gt; int:
+    # Perform integer division and return quotient
+    quotient = a // b
+    # Calculate the remainder
+    remainder = a % b
+    # Add the quotient and</pre><em>Sample 16 · 0/6 checks</em><pre>def f(a, b):
+  return a // b + a % b  
+```</pre></details></details></section><footer>Temper · One seed per phase · 540,672 trainable parameters · Custom tasks only · No public benchmark scores</footer></html>

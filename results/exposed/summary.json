@@ -1,0 +1,26 @@
+{
+  "config": {
+    "model": "../model",
+    "out": "results/exposed",
+    "method": "exposed",
+    "adapter": null,
+    "group": 4,
+    "groups": 4,
+    "temperature": 1.0,
+    "tokens": 48,
+    "threads": 3,
+    "seed": 42,
+    "lr": 5e-05
+  },
+  "device": "cpu",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "updates": 3,
+  "groups": 4,
+  "mixed_groups": 3,
+  "tokens": 266,
+  "seconds": 185.9,
+  "peak_allocated_mib": null,
+  "visible_pass": 5,
+  "visible_only": 1,
+  "note": "Planned 8 groups. Stopped for memory pressure. Summary reconstructed from 4 complete logged groups and elapsed time through group 4. Adapter snapshot saved after its update."
+}

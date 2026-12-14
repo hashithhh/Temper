@@ -1,0 +1,7 @@
+__pycache__/
+runs/
+*.pyc
+.cache/
+.ruff_cache/
+core
+*.tmp

@@ -1,0 +1,23 @@
+{
+  "config": {
+    "model": "../model",
+    "out": "results/sft",
+    "method": "sft",
+    "adapter": null,
+    "group": 4,
+    "groups": 8,
+    "temperature": 1.0,
+    "tokens": 48,
+    "threads": 3,
+    "seed": 42,
+    "lr": 5e-05
+  },
+  "device": "cpu",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "updates": 4,
+  "groups": 8,
+  "mixed_groups": 4,
+  "tokens": 873,
+  "seconds": 367.25,
+  "peak_allocated_mib": null
+}

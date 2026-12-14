@@ -1,0 +1,30 @@
+{
+  "config": {
+    "model": "../model",
+    "out": "results/base",
+    "method": "eval",
+    "adapter": null,
+    "group": 16,
+    "groups": 8,
+    "temperature": 1.0,
+    "tokens": 48,
+    "threads": 3,
+    "seed": 101,
+    "lr": 5e-05
+  },
+  "device": "cpu",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "updates": 0,
+  "groups": 4,
+  "mixed_groups": 3,
+  "tokens": 1967,
+  "seconds": 286.29,
+  "peak_allocated_mib": null,
+  "pass_at": {
+    "1": 0.1875,
+    "2": 0.31875,
+    "4": 0.4771978021978022,
+    "8": 0.6152097902097902,
+    "16": 0.75
+  }
+}
