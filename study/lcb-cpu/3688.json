@@ -1,0 +1,1 @@
+{"id": "3688", "raw": "    def maxSubarraySum(self, nums: List[int]) -> int:\n        nums.sort()\n        return sum(nums)\n```", "code": "def maxSubarraySum(self, nums: List[int]) -> int:\n        nums.sort()\n        return sum(nums)", "tokens": 26}

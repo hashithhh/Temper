@@ -1,0 +1,1 @@
+{"id": "arc196_c", "raw": "def print_number_of_pairs():\n    # Your implementation goes here\n    pass\n\n# Example usage\nprint_number_of_pairs()\n```", "code": "def print_number_of_pairs():\n    # Your implementation goes here\n    pass\n\n# Example usage\nprint_number_of_pairs()", "tokens": 26}

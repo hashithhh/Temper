@@ -1,0 +1,1 @@
+{"id": "arc191_c", "raw": "class Solution:\n    def solve(self, A, M):\n        if A <= 1 or M <= 1:\n            return None\n        return (A, M)\n```", "code": "class Solution:\n    def solve(self, A, M):\n        if A <= 1 or M <= 1:\n            return None\n        return (A, M)", "tokens": 36}

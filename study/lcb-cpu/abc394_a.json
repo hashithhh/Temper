@@ -1,0 +1,1 @@
+{"id": "abc394_a", "raw": "from sys import stdin\ninput = stdin.read\nS = input()\nprint(S)\n```", "code": "from sys import stdin\ninput = stdin.read\nS = input()\nprint(S)", "tokens": 18}

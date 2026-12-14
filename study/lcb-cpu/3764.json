@@ -1,0 +1,1 @@
+{"id": "3764", "raw": "        return sum(grid[i][j] for i in range(len(grid)) for j in range(grid[i][0]))\n```", "code": "return sum(grid[i][j] for i in range(len(grid)) for j in range(grid[i][0]))", "tokens": 25}

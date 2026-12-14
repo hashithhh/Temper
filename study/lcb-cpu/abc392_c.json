@@ -1,0 +1,1 @@
+{"id": "abc392_c", "raw": "import sys\ninput = sys.stdin.read\ndata = input().strip().split()\nprint(data[0])\n```", "code": "import sys\ninput = sys.stdin.read\ndata = input().strip().split()\nprint(data[0])", "tokens": 23}

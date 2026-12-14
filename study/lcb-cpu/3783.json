@@ -1,0 +1,1 @@
+{"id": "3783", "raw": "class Solution:\n    def permute(self, n: int, k: int) -> List[int]:\n        return [3, 4, 1, 2]\n```", "code": "class Solution:\n    def permute(self, n: int, k: int) -> List[int]:\n        return [3, 4, 1, 2]", "tokens": 36}

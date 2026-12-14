@@ -1,0 +1,34 @@
+{
+  "all": {
+    "n": 182,
+    "solved": 0,
+    "tests_available": 7279,
+    "hit_token_cap": 40,
+    "empty_or_placeholder": 13,
+    "missing_solution_class": 40
+  },
+  "easy": {
+    "n": 45,
+    "solved": 0,
+    "tests_available": 1751,
+    "hit_token_cap": 8,
+    "empty_or_placeholder": 5,
+    "missing_solution_class": 12
+  },
+  "medium": {
+    "n": 55,
+    "solved": 0,
+    "tests_available": 2310,
+    "hit_token_cap": 12,
+    "empty_or_placeholder": 3,
+    "missing_solution_class": 22
+  },
+  "hard": {
+    "n": 82,
+    "solved": 0,
+    "tests_available": 3218,
+    "hit_token_cap": 20,
+    "empty_or_placeholder": 5,
+    "missing_solution_class": 6
+  }
+}

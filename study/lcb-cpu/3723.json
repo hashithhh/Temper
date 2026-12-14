@@ -1,0 +1,1 @@
+{"id": "3723", "raw": "        return sum(n for n in nums if n > nums[k])\n```", "code": "return sum(n for n in nums if n > nums[k])", "tokens": 15}

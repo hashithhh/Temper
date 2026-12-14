@@ -1,0 +1,1 @@
+{"id": "3696", "raw": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        return len([s[i] for i in range(len(s)) if s[i] == s[-i-1]])\n```", "code": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        return len([s[i] for i in range(len(s)) if s[i] == s[-i-1]])", "tokens": 43}

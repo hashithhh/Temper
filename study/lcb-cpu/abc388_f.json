@@ -1,0 +1,1 @@
+{"id": "abc388_f", "raw": "class Solution:\n    def canReachSquare(self, N: int) -> bool:\n        return True\n```", "code": "class Solution:\n    def canReachSquare(self, N: int) -> bool:\n        return True", "tokens": 22}

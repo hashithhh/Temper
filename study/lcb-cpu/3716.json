@@ -1,0 +1,1 @@
+{"id": "3716", "raw": "def longestSubsequence(self, nums: List[int]) -> int:\n    return max(len(nums) - i for i, n in enumerate(nums))\n```", "code": "def longestSubsequence(self, nums: List[int]) -> int:\n    return max(len(nums) - i for i, n in enumerate(nums))", "tokens": 31}

@@ -1,0 +1,1 @@
+{"id": "3714", "raw": "class Solution:\n    def minMaxSums(self, nums: List[int], k: int) -> int:\n        return sum((nums[i] - nums[i - 1]) * (k - i) for i in range(1, len(nums)))\n```", "code": "class Solution:\n    def minMaxSums(self, nums: List[int], k: int) -> int:\n        return sum((nums[i] - nums[i - 1]) * (k - i) for i in range(1, len(nums)))", "tokens": 54}

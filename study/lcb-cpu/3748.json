@@ -1,0 +1,1 @@
+{"id": "3748", "raw": "class Solution:\n    def sortMatrix(self, grid: List[List[int]]) -> List[List[int]]:\n        return sorted(grid, key=lambda x: x[0])\n```", "code": "class Solution:\n    def sortMatrix(self, grid: List[List[int]]) -> List[List[int]]:\n        return sorted(grid, key=lambda x: x[0])", "tokens": 34}

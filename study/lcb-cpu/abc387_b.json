@@ -1,0 +1,1 @@
+{"id": "abc387_b", "raw": "# Sample input\nX = 2025\nsum_of_integers_not_X = 2025\n\n# Sample output\noutput = 2025\n```", "code": "# Sample input\nX = 2025\nsum_of_integers_not_X = 2025\n\n# Sample output\noutput = 2025", "tokens": 38}

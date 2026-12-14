@@ -1,0 +1,1 @@
+{"id": "3702", "raw": "class Solution:\n    def maxLength(self, nums: List[int]) -> int:\n        return max(nums)\n```", "code": "class Solution:\n    def maxLength(self, nums: List[int]) -> int:\n        return max(nums)", "tokens": 22}

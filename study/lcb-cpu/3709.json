@@ -1,0 +1,1 @@
+{"id": "3709", "raw": "return True if k == 0 else False\n```", "code": "return True if k == 0 else False", "tokens": 11}

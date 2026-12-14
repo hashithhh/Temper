@@ -1,0 +1,1 @@
+{"id": "abc399_a", "raw": "N = int(input())\nS = input()\nT = input()\n```\n", "code": "N = int(input())\nS = input()\nT = input()", "tokens": 15}

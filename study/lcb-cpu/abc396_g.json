@@ -1,0 +1,1 @@
+{"id": "abc396_g", "raw": "def solve():\n    # Your code here\n    pass\n\nif __name__ == \"__main__\":\n    solve()\n```", "code": "def solve():\n    # Your code here\n    pass\n\nif __name__ == \"__main__\":\n    solve()", "tokens": 24}

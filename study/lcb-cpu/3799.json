@@ -1,0 +1,1 @@
+{"id": "3799", "raw": "    def totalNumbers(self, digits: List[int]) -> int:\n        return len(set(digits))\n```", "code": "def totalNumbers(self, digits: List[int]) -> int:\n        return len(set(digits))", "tokens": 21}

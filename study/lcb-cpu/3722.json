@@ -1,0 +1,1 @@
+{"id": "3722", "raw": "    def maxSum(self, nums: List[int], k: int, m: int) -> int:\n        nums.sort()\n        return sum(nums[i:i+k] for i in range(len(nums)-k+1))\n```", "code": "def maxSum(self, nums: List[int], k: int, m: int) -> int:\n        nums.sort()\n        return sum(nums[i:i+k] for i in range(len(nums)-k+1))", "tokens": 46}

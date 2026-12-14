@@ -1,0 +1,1 @@
+{"id": "3778", "raw": "class Solution:\n    def transformArray(self, nums: List[int]) -> List[int]:\n        return [0 if i % 2 else 1 for i in nums]\n```", "code": "class Solution:\n    def transformArray(self, nums: List[int]) -> List[int]:\n        return [0 if i % 2 else 1 for i in nums]", "tokens": 36}

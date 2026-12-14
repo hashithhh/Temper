@@ -1,0 +1,1 @@
+{"id": "3731", "raw": "class Solution:\n    def subarraySum(self, nums: List[int]) -> int:\n        return sum(nums)\n```", "code": "class Solution:\n    def subarraySum(self, nums: List[int]) -> int:\n        return sum(nums)", "tokens": 24}

@@ -1,0 +1,1 @@
+{"id": "3763", "raw": "def solve(squares: List[List[int]]) -> float:\n    total_area = 0\n    for x, y, l in squares:\n        total_area += l\n    return total_area\n```", "code": "def solve(squares: List[List[int]]) -> float:\n    total_area = 0\n    for x, y, l in squares:\n        total_area += l\n    return total_area", "tokens": 41}

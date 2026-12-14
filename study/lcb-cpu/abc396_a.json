@@ -1,0 +1,1 @@
+{"id": "abc396_a", "raw": "def check(n):\n    if n <= 3:\n        return \"Yes\"\n    else:\n        return \"No\"\n```", "code": "def check(n):\n    if n <= 3:\n        return \"Yes\"\n    else:\n        return \"No\"", "tokens": 25}

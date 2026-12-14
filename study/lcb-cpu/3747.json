@@ -1,0 +1,1 @@
+{"id": "3747", "raw": "class Solution:\n    def maxAdjacentDistance(self, nums: List[int]) -> int:\n        return max(nums)\n```", "code": "class Solution:\n    def maxAdjacentDistance(self, nums: List[int]) -> int:\n        return max(nums)", "tokens": 24}

@@ -1,0 +1,1 @@
+{"id": "3817", "raw": "def maxContainers(self, n: int, w: int, maxWeight: int) -> int:\n    return n * w - maxWeight\n```", "code": "def maxContainers(self, n: int, w: int, maxWeight: int) -> int:\n    return n * w - maxWeight", "tokens": 31}

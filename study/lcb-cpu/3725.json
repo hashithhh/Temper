@@ -1,0 +1,1 @@
+{"id": "3725", "raw": "class Solution:\n    def minMaxSubarraySum(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        return sum(nums[:k]) - sum(nums[k:])\n```", "code": "class Solution:\n    def minMaxSubarraySum(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        return sum(nums[:k]) - sum(nums[k:])", "tokens": 41}

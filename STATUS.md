@@ -70,3 +70,8 @@ This supersedes the date filter in iteration J. The earlier selector inherited a
 Notebooks 02 through 06 now validate the same dated cohort. Model evaluation runs in 02 through 05, outside the measured profiling step in 06. logs/v6-crosscheck.log records the independent release check. logs/v6-cases.log covers 4,472 standard-input and 2,807 functional tests. logs/v6-controls.log verifies six positive and six negative controls. logs/v6-regression.log records 37 passing CPU tests across two interpreters. See docs/livecodebench.md for source dates and exact commands.
 
 The native launcher writes answers only. pack_laptop.py builds the prompt bundle and import_laptop.py checks returned files before isolated scoring. The local CUDA preflight failed closed on this CPU-only host. Actual laptop CUDA generation, GPU calibration and further training are not run here.
+
+## Iteration O — full CPU evaluation completed
+The 0.5B dynamic INT8 CPU run completed all 182 tasks. study/lcb-cpu/ contains raw answers, extracted programs, plan and verdicts. logs/lcb-cpu.log covers seven completed batches across the restart. Full 0/182, easy 0/45, medium 0/55, hard 0/82. logs/v6-scores.log and logs/v6-replay.log agree. python verify_live_scores.py reproduces logs/v6-verify.json from the dated manifest and raw outputs. No answer was dropped. Six known-correct programs passed in the separate control run. Logs also show truncation and interface problems. The CPU result cannot validate the FP16 training pipeline.
+
+The updated notebook source and tests passed in logs/v6-notebook.log. Use Temper-Laptop.zip on a CUDA computer and return Temper-GPU-answers.zip for scoring. No laptop connection was available from this workspace. GPU calibration and post-training are not run.

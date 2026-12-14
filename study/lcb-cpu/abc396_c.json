@@ -1,0 +1,1 @@
+{"id": "abc396_c", "raw": "def max_value():\n    return 8 + 5 + 3 + 19 + 5 + 3 + 12 + 28 + 27\n```", "code": "def max_value():\n    return 8 + 5 + 3 + 19 + 5 + 3 + 12 + 28 + 27", "tokens": 38}

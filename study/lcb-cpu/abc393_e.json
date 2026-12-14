@@ -1,0 +1,1 @@
+{"id": "abc393_e", "raw": "    for i in range(1, 10**6 + 1):\n        print(i)\n```", "code": "for i in range(1, 10**6 + 1):\n        print(i)", "tokens": 22}

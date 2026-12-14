@@ -1,0 +1,1 @@
+{"id": "3779", "raw": "    def maxWeight(self, pizzas: List[int]) -> int:\n        return sum(pizzas)\n```", "code": "def maxWeight(self, pizzas: List[int]) -> int:\n        return sum(pizzas)", "tokens": 21}

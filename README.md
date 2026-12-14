@@ -2,6 +2,21 @@
 
 Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its GPU run has **not run**. See [STATUS.md](STATUS.md) before quoting results.
 
+## LiveCodeBench release_v6 • CPU INT8 base model
+
+[Full evaluation protocol](docs/livecodebench.md) · [Run configuration](study/lcb-cpu/plan.json) · [Per-problem verdicts](study/lcb-cpu/scores.json) · [Independent tally](logs/v6-verify.json)
+
+| Difficulty | Solved | Greedy pass@1 |
+|---|---:|---:|
+| All | 0/182 | 0% |
+| Easy only | 0/45 | 0% |
+| Medium | 0/55 | 0% |
+| Hard | 0/82 | 0% |
+
+A second scoring pass reproduced every verdict. The [summary](logs/v6-scores.log) records 102 wrong outputs, 47 runtime errors, 29 syntax errors, 3 import failures and 1 timeout. Of the 182 generated answers, 40 reached the token cap and 13 were empty or exactly the placeholder comment. Of 70 LeetCode submissions, 40 omitted the literal class declaration prefix `class Solution`. These flags can overlap. They do not establish the cause of the zero score.
+
+The base model used dynamic INT8 CPU inference with a 256-token cap. The [sandbox controls](logs/v6-controls.log) are separate from model outcomes. Laptop FP16 scores and trained-arm results are **not run**. The older pilot below used a different protocol and different data.
+
 ## 24-problem pilot sanity check, not evidence
 
 Each model generated one greedy answer per question. These adapters came from the original CPU pilot, not MBPP training. The same seven tasks passed in every row. There is no evidence here of a general improvement.

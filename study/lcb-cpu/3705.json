@@ -1,0 +1,1 @@
+{"id": "3705", "raw": "    def largestInteger(self, nums: List[int], k: int) -> int:\n        return max(nums, key=lambda x: x * k)\n```", "code": "def largestInteger(self, nums: List[int], k: int) -> int:\n        return max(nums, key=lambda x: x * k)", "tokens": 32}

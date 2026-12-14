@@ -1,0 +1,1 @@
+{"id": "3768", "raw": "def hasSameDigits(self, s: str) -> bool:\n    return (s[0] + s[1]) % 10 == 2\n```", "code": "def hasSameDigits(self, s: str) -> bool:\n    return (s[0] + s[1]) % 10 == 2", "tokens": 34}

@@ -1,0 +1,1 @@
+{"id": "3751", "raw": "    def maxFrequency(self, nums: List[int], k: int) -> int:\n        return max(0, k - sum(nums))\n```", "code": "def maxFrequency(self, nums: List[int], k: int) -> int:\n        return max(0, k - sum(nums))", "tokens": 30}

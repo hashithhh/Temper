@@ -1,0 +1,1 @@
+{"id": "abc396_f", "raw": "import sys\nsys.stdin = open('input.txt')\nsys.stdout = open('output.txt', 'w')\n```", "code": "import sys\nsys.stdin = open('input.txt')\nsys.stdout = open('output.txt', 'w')", "tokens": 23}

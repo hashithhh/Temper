@@ -1,0 +1,1 @@
+{"id": "3717", "raw": "    def minOperations(self, nums: List[int], x: int, k: int) -> int:\n        return min([sum(nums[i:i+x]) for i in range(len(nums)-x+1)])\n```", "code": "def minOperations(self, nums: List[int], x: int, k: int) -> int:\n        return min([sum(nums[i:i+x]) for i in range(len(nums)-x+1)])", "tokens": 44}
