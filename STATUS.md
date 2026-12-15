@@ -190,3 +190,9 @@ Prepared a private export for hashithhh/Temper in the sibling Temper-github chec
 ## Local iteration AF • revised placement scope
 
 [SCOPE.md](SCOPE.md) records the release criteria before any matched comparison. Keep the three-seed 0.5B study, internal pass@k, greedy LiveCodeBench transfer, reward stress test, profiling and full release audit. Defer sampled external suites, 1.5B scaling and optimization experiments. No new GPU results or training runs. The next dependency remains pilot diagnosis. Original prompts remain available for the final gap audit.
+
+## Local iteration AG • training-only cap diagnosis and pilot lock
+
+In logs/local/pilot-metrics.jsonl, 44/85 answers of length 128 failed syntax versus 1/43 shorter answers. Six capped answers passed, so the cap alone cannot classify failures. Task 706 includes unfinished loops after long docstrings. From groups 1–16 to 17–32 the capped count rose from 36 to 49, syntax failures rose from 14 to 31, and passes fell from 14 to 5. The tasks differ between halves, so this trend cannot isolate policy drift. All rewards replayed, with nine updates and no overflow. The checkpoint replay regenerated groups 5–8 from saved group 4.
+
+Before observing a second pilot, change only the cap to 192, the staged comparison setting. Use the original gate, fresh seed-42 adapters, same 32 prompts, four answers each, pause after four and replay through eight. Compare cap and syntax counts, mixed groups, gradients and reward. Longer generations alter subsequent random draws. Treat this as diagnosis, never as held-out performance. Investigate remaining truncation before fixing the comparison budget.
