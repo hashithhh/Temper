@@ -14,7 +14,7 @@ s = json.loads((path / "summary.json").read_text())
 assert s["groups"] == len(rows)
 assert s["updates"] == sum(x["updated"] for x in rows)
 assert s["tokens"] == sum(x["tokens"] for x in rows)
-assert np.isclose(s["mean_reward"], np.mean([v for x in rows for v in x["rewards"]]))
+assert np.isclose(s["mean_reward"], np.mean([np.mean(x["rewards"]) for x in rows]))
 for x in rows:
     x["reward"] = np.mean(x["rewards"])
 fig, axs = plt.subplots(2, 2, figsize=(10, 6), layout="constrained")
