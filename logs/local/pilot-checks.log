@@ -1,0 +1,38 @@
+test_constant (test_temper.Checks.test_constant) ... ok
+test_group_scaling (test_temper.Checks.test_group_scaling) ... ok
+test_kl_and_clipping (test_temper.Checks.test_kl_and_clipping) ... ok
+test_oracles (test_temper.Checks.test_oracles) ... ok
+test_pass_at (test_temper.Checks.test_pass_at) ... ok
+test_reference_loss_and_gradient (test_temper.Checks.test_reference_loss_and_gradient) ... ok
+test_restrictions (test_temper.Checks.test_restrictions) ... ok
+test_visible_only (test_temper.Checks.test_visible_only) ... ok
+test_fresh_policy (test_temper.Direction.test_fresh_policy) ... ok
+test_bound_evidence (test_workflow.Workflow.test_bound_evidence) ... ok
+test_bounds (test_workflow.Workflow.test_bounds) ... ok
+test_pilot_partition (test_workflow.Workflow.test_pilot_partition) ... ok
+test_recovery (test_workflow.Workflow.test_recovery) ... {
+  "groups": 4,
+  "answers": 8,
+  "tokens": 8,
+  "updates": 4,
+  "mixed": 4,
+  "mixed_fraction": 1.0,
+  "truncated": 0,
+  "mean_reward": 0.5,
+  "second_minus_first": 0.0,
+  "diagnostics": [
+    "Compare KL and gradient norms. Test a lower LR if drift is high or higher LR if drift is negligible. No LR effect inferred."
+  ],
+  "gate": "pause for diagnosis"
+}
+cpu/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+ok
+test_map (test_docs.Documentation.test_map) ... ok
+test_embedded (test_stages.Stages.test_embedded) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.687s
+
+OK
+Restored group 4

@@ -142,5 +142,18 @@ class Checks(unittest.TestCase):
             self.assertEqual(float(dx[1, 0]), 0)
 
 
+class Direction(unittest.TestCase):
+    def test_fresh_policy(self):
+        # A descent step increases the preferred answer's log probability.
+        cur = torch.tensor([[-1., -2.], [-1., -2.]], requires_grad=True)
+        mask = torch.tensor([[1., 0.], [1., 1.]])
+        adv = advantages(torch.tensor([1., 0.]))
+        loss = grpo_loss(cur, cur.detach(), adv, mask, ref=cur.detach(), beta=.04)
+        (grad,) = torch.autograd.grad(loss, cur)
+        self.assertLess(float(grad[0, 0]), 0)
+        self.assertEqual(float(grad[0, 1]), 0)
+        self.assertTrue((grad[1] > 0).all())
+
+
 if __name__ == "__main__":
     unittest.main()

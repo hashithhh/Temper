@@ -67,6 +67,7 @@ def diagnose(rows):
         tokens=sum(x["tokens"] for x in rows),
         updates=sum(x["updated"] for x in rows),
         mixed=mixed,
+        mixed_fraction=mixed / len(rows),
         truncated=lengths,
         mean_reward=float(r.mean()),
         second_minus_first=diff,
@@ -89,6 +90,7 @@ def main(a):
         raise RuntimeError("Choose a GPU runtime")
     dev = "cuda" if cuda else "cpu"
     torch.set_num_threads(3)
+    random.seed(a.seed)
     torch.manual_seed(a.seed)
     rows, split = eligible()
     assert split == json.loads(Path("logs/split.json").read_text())
@@ -104,24 +106,20 @@ def main(a):
         raise ValueError("Too many groups")
     out = Path(a.out)
     out.mkdir(exist_ok=True, parents=True)
-    write(
-        out / "config.json",
-        dict(
-            args=vars(a),
-            revision=REV,
-            device=torch.cuda.get_device_name(0) if cuda else "cpu",
-            precision="fp16" if cuda else "fp32",
-            torch=torch.__version__,
-            python=platform.python_version(),
-            held_out=[x["task_id"] for x in held],
-            order=[x["task_id"] for x in rows[: a.groups]],
-        ),
+    gate = json.loads((out.parent / "calibration/gate.json").read_text())
+    run_config = dict(
+        args=vars(a),
+        revision=REV,
+        device=torch.cuda.get_device_name(0) if cuda else "cpu",
+        precision="fp16" if cuda else "fp32",
+        torch=torch.__version__,
+        python=platform.python_version(),
+        held_out=[x["task_id"] for x in held],
+        order=[x["task_id"] for x in rows[: a.groups]],
+        calibration=gate["evidence_sha256"],
     )
-    (out / "versions.txt").write_bytes(
-        subprocess.check_output([sys.executable, "-m", "pip", "freeze"])
-        if __import__("importlib.util").util.find_spec("pip")
-        else b"See requirements.txt"
-    )
+    from importlib.metadata import distributions
+
     tok = AutoTokenizer.from_pretrained(tokenizer_source(a.model, REV), revision=REV)
     base = AutoModelForCausalLM.from_pretrained(
         a.model, revision=REV, dtype=torch.float16 if cuda else torch.float32
@@ -143,6 +141,12 @@ def main(a):
     for p in params:
         p.data = p.data.float()
     assert all(p.dtype == torch.float32 for p in params)
+    run_config["trainable"] = sum(p.numel() for p in params)
+    if run_config["trainable"] != 540672 or any(
+        p.requires_grad and "lora_" not in name for name, p in model.named_parameters()
+    ):
+        raise ValueError("Unexpected trainable parameters")
+    print("Trainable LoRA parameters", run_config["trainable"], flush=True)
     opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda", enabled=cuda, init_scale=256)
 
@@ -165,10 +169,15 @@ def main(a):
     )
     config = dict(
         revision=REV,
+        calibration=gate["evidence_sha256"],
         options={k: v for k, v in vars(a).items() if k != "out"},
         order=[r["task_id"] for r in rows[: a.groups]],
     )
     history = recovery.restore(out, model, opt, scaler, config, cuda)
+    write(out / "config.json", run_config)
+    (out / "versions.txt").write_text(
+        "\n".join(sorted(d.name + "==" + d.version for d in distributions())) + "\n"
+    )
     if not history:
         (out / "metrics.jsonl").write_text("")
 
@@ -261,6 +270,11 @@ def main(a):
             task=r["task_id"],
             answers=texts,
             rewards=scores,
+            reward_mean=float(np.mean(scores)),
+            reward_std=float(np.std(scores, ddof=1)),
+            mixed=mixed,
+            token_counts=mask.sum(dim=1).long().tolist(),
+            prompt_tokens=x.shape[1],
             reasons=kinds,
             tokens=nt,
             length=nt / 4,
@@ -274,6 +288,9 @@ def main(a):
             score_s=before_update - before_score,
             update_s=end - before_update,
             tokens_s=nt / (before_score - start),
+            end_to_end_tokens_s=nt / (end - start),
+            loss_scale=scaler.get_scale(),
+            peak_reserved_bytes=torch.cuda.max_memory_reserved() if cuda else None,
             peak_vram_bytes=torch.cuda.max_memory_allocated() if cuda else None,
         )
         with (out / "metrics.jsonl").open("a") as f:
@@ -285,6 +302,9 @@ def main(a):
             recovery.save(
                 out, model, opt, scaler, history, diagnose(history), config, cuda
             )
+            if os.getenv("TEMPER_PAUSE_AFTER") == str(i + 1):
+                print("Paused after complete checkpoint", i + 1, flush=True)
+                return
         if flat():
             print("Flat rewards or no updates. Stop for diagnosis.")
             break
