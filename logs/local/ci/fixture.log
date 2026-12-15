@@ -1,3 +1,5 @@
+test_overlap (test_matched_report.Reporting.test_overlap) ... ok
+test_whole_report (test_matched_report.Reporting.test_whole_report) ... ok
 test_integrity (test_fetch.Download.test_integrity) ... Retry data.gz 1 OSError
 ok
 test_archive (test_ingest.Archive.test_archive) ... {
@@ -17,7 +19,7 @@ test_stdio (test_live_eval.Live.test_stdio) ... ok
 test_function (test_live_eval.Live.test_function) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 4.472s
+Ran 12 tests in 4.702s
 
 OK
 {
