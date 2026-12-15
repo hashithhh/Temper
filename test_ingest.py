@@ -8,7 +8,7 @@ class Archive(unittest.TestCase):
             root = Path(tmp)
             path = root / "synthetic.zip"
             rows = [
-                dict(id=k, status=0, source="", truncated=False, missing_imports=[])
+                dict(id=k, status=0, source="fixture", truncated=False, missing_imports=[])
                 for k in IDS
             ]
             g = dict(
@@ -31,9 +31,14 @@ class Archive(unittest.TestCase):
                     revision=REV,
                     template="prefill",
                     device="cuda",
-                    raw="",
+                    raw="fixture",
                     truncated=False,
                 )
+
+            g["evidence_sha256"] = evidence(
+                "prefill", rows, d["calibration/references.json"],
+                lambda name: d["calibration/prefill/" + name],
+            )
 
             def save():
                 with zipfile.ZipFile(path, "w") as z:

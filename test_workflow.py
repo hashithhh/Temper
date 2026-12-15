@@ -92,3 +92,42 @@ class Workflow(unittest.TestCase):
                 self.assertTrue(torch.equal(p, q["exp_avg"]))
             with self.assertRaises(ValueError):
                 recovery.restore(out, model, opt, scaler, {"bad": 1}, False)
+
+    def test_bound_evidence(self):
+        # Synthetic records in an ephemeral directory, never model scores.
+        keys = sorted(gate.ids())
+        rows = [dict(id=k, status=0, source="fixture", truncated=False,
+                     missing_imports=[]) for k in keys]
+        refs = dict.fromkeys(keys, 0)
+        refs["HumanEval/32"] = 1
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dest = root / "prefill"
+            dest.mkdir()
+            for k in keys:
+                raw = dict(id=k, device="cuda", template="prefill", revision=gate.REV,
+                           truncated=False, raw="fixture")
+                p = dest / (k.replace("/", "-") + ".json")
+                p.write_text(json.dumps(raw))
+            def read(name):
+                return json.loads((dest / name).read_text())
+            report = dict(gate.summarize(rows, set(keys)), template="prefill",
+                          nonce="fixture", revision=gate.REV,
+                          evidence_sha256=gate.evidence("prefill", rows, refs, read))
+            (dest / "scores.json").write_text(json.dumps(rows))
+            (root / "references.json").write_text(json.dumps(refs))
+            (root / "gate.json").write_text(json.dumps(report))
+            with self.assertRaises(FileNotFoundError):
+                gate.require(root, "fixture")
+            (dest / "diagnostics.json").write_text(json.dumps(report))
+            gate.require(root, "fixture")
+            raw["raw"] = "changed"
+            p.write_text(json.dumps(raw))
+            with self.assertRaisesRegex(ValueError, "evidence changed"):
+                gate.require(root, "fixture")
+            refs[keys[0]] = 1
+            with self.assertRaisesRegex(ValueError, "reference"):
+                gate.evidence("prefill", rows, refs, read)
+            rows[0]["status"] = False
+            with self.assertRaises(ValueError):
+                gate.summarize(rows, set(keys))

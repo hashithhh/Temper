@@ -1,0 +1,14 @@
+notebooks/02_Temper_Calibrate.ipynb 33 sources identical
+notebooks/03_Compare.ipynb 37 sources identical
+notebooks/04_Reward_Audit.ipynb 37 sources identical
+notebooks/05_Scale.ipynb 37 sources identical
+notebooks/06_Profile.ipynb 37 sources identical
+test_bound_evidence (test_workflow.Workflow.test_bound_evidence) ... ok
+test_bounds (test_workflow.Workflow.test_bounds) ... ok
+test_transfer (test_laptop.Upload.test_transfer) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.863s
+
+OK
+Synthetic archive read passed. Plotting and publishing not exercised.

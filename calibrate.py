@@ -1,7 +1,7 @@
 import json, sys, os, subprocess, re, ast
 from collections import Counter
 from pathlib import Path
-from gate import REV, summarize, ids
+from gate import REV, summarize, ids, evidence
 from judge import run, suite, sanitize
 
 
@@ -81,6 +81,9 @@ def calibrate(root, nonce, offline=False):
         (dest / "scores.json").write_text(json.dumps(rows, indent=1))
         report = dict(
             **summarize(rows, ids()),
+            evidence_sha256=evidence(
+                template, rows, controls, lambda name: json.loads((dest / name).read_text())
+            ),
             revision=REV,
             nonce=nonce,
             template=template,

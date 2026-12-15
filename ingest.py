@@ -2,7 +2,7 @@
 
 import json, math, hashlib, zipfile, sys, tempfile, subprocess
 from pathlib import Path
-from gate import summarize, REV
+from gate import evidence, summarize, REV
 
 IDS = set(
     json.loads(Path(__file__).with_name("logs").joinpath("suite_ids.json").read_text())
@@ -73,24 +73,6 @@ def read(path):
             if folder + "scores.json" not in files:
                 break
             rows = files[folder + "scores.json"]
-            for row in rows:
-                k = row["id"]
-                check(
-                    k in IDS
-                    and type(row["status"]) is int
-                    and isinstance(row["source"], str)
-                    and type(row["truncated"]) is bool
-                    and isinstance(row["missing_imports"], list),
-                    "score schema",
-                )
-                obj = files[folder + k.replace("/", "-") + ".json"]
-                check(
-                    (obj["id"], obj["revision"], obj["template"], obj["device"])
-                    == (k, REV, tag, "cuda")
-                    and isinstance(obj["raw"], str)
-                    and obj["truncated"] == row["truncated"],
-                    "raw",
-                )
             calculated = summarize(rows, IDS)
             report = files[folder + "diagnostics.json"]
             check(
@@ -99,6 +81,8 @@ def read(path):
                 and all(report[k] == v for k, v in calculated.items()),
                 "inconsistent scores",
             )
+            digest = evidence(tag, rows, refs, lambda name: files[folder + name])
+            check(report.get("evidence_sha256") == digest, "evidence mismatch")
             reports.append(report)
             if calculated["passed"]:
                 break

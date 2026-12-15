@@ -97,3 +97,9 @@ This matrix supersedes the earlier machine-specific next steps. Recovered main a
 | 09–12 release | Existing CPU evidence only | Reproduction, claims and final audit open |
 
 Flow reviewed: fetch → live_dates and prepare → calibrate → gate → learn and recovery → ingest and stages → passk. live_eval scores an independent cohort. prepare uses the historical eight LiveCodeBench tasks, so the full dated overlap check in live_dates is independently necessary. gate.require currently trusts a score list without verifying references or raw answers. Fix before use. No experimental updates authorized by this audit.
+
+## Local iteration Q • calibration integrity
+
+gate.py now checks reference coverage, raw record identity and schema, diagnostics, integer verdicts and a SHA-256 digest over all controls, scores and answers before learning. calibrate.py writes the digest. ingest.py verifies it on archive replay. Legacy archives without it require fresh isolated scoring, never retroactive approval. This detects inconsistencies, not a coordinated forgery. Use only locally scored evidence for training.
+
+Rebuilt notebooks 02–06. logs/local/gate.log covers embedded source equality, syntax and schema, three CPU tests including changed evidence and the synthetic archive reader. Full plotting and dataset-dependent validation pending. Downloads still incomplete. No GPU model scores or training.
