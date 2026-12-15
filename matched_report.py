@@ -110,7 +110,7 @@ def plot(report, dest):
         ax.plot(x, [100*v["mean"] for v in values], "o-", color=color, label=label)
         lo, hi = np.array([v["ci95"] for v in values]).T * 100
         ax.fill_between(x, lo, hi, color=color, alpha=.1)
-        seeds.plot(range(3), [100*report["per_seed"][arm][str(s)]["1"] for s in SEEDS],
+        seeds.plot(np.arange(3)+(j-1)*.075, [100*report["per_seed"][arm][str(s)]["1"] for s in SEEDS],
                    "o", markersize=8, label=label, color=color)
         for i,key in enumerate(("all","easy","medium","hard")):
             v = report["transfer"][arm][key]

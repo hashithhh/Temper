@@ -1,0 +1,9 @@
+base-17 {'attempts': 384, 'credited': 88, 'checked_assertions': 264, 'failures': []}
+base-42 {'attempts': 384, 'credited': 83, 'checked_assertions': 249, 'failures': []}
+base-91 {'attempts': 384, 'credited': 73, 'checked_assertions': 219, 'failures': []}
+sft-17 {'attempts': 551, 'credited': 119, 'checked_assertions': 357, 'failures': []}
+sft-42 {'attempts': 551, 'credited': 112, 'checked_assertions': 336, 'failures': []}
+sft-91 {'attempts': 556, 'credited': 127, 'checked_assertions': 381, 'failures': []}
+grpo-17 {'attempts': 553, 'credited': 120, 'checked_assertions': 360, 'failures': []}
+grpo-42 {'attempts': 553, 'credited': 112, 'checked_assertions': 336, 'failures': []}
+grpo-91 {'attempts': 567, 'credited': 129, 'checked_assertions': 387, 'failures': []}

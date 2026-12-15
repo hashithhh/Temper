@@ -9,4 +9,8 @@ Original 128      9 mixed groups   9 updates  85/128 capped
 Original 192      0 mixed groups   0 updates  10/32 capped
 Concise 192      11 mixed groups  11 updates  55/128 capped
 
-Matched comparison unavailable in this snapshot.
+GRPO minus rejection SFT   |   24 tasks, 3 seeds, paired 95% intervals
+pass@1   -0.87 pp    [-2.08, +0.26]
+pass@4   -0.64 pp    [-3.34, +1.79]
+pass@8   -0.29 pp    [-4.35, +3.43]
+pass@16  +0.00 pp    [-5.56, +5.56]

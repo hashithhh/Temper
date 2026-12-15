@@ -1,0 +1,34 @@
+Checking ../runs/matched/base-17
+2026-12-16T00:45:36+05:30
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+{'arm': 'base', 'seed': 17, 'sha256': 'd7bd9a62f83e34117e000fa88d46f9fea5ca0e99a4eacc2e3a0b5011bf2f53af', 'training_tokens': 0, 'optimized': 0, 'updates': 0, 'sampled_tokens': 58008, 'sampled_verdicts': {'pass': 88, 'failed': 241, 'syntax': 55}, 'duplicates': 0, 'truncated': 183, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/base-42
+2026-12-16T00:48:05+05:30
+{'arm': 'base', 'seed': 42, 'sha256': 'c8e6f654ce3ee0603b390dad28311071ff0ec3459580ab773816d92751a2d3e3', 'training_tokens': 0, 'optimized': 0, 'updates': 0, 'sampled_tokens': 56863, 'sampled_verdicts': {'pass': 83, 'failed': 245, 'syntax': 56}, 'duplicates': 0, 'truncated': 187, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/base-91
+2026-12-16T00:50:34+05:30
+{'arm': 'base', 'seed': 91, 'sha256': 'd47d239748079e39c7b496fbf327a7e907f7eb918b33a753ca7ab298c5ddb0fc', 'training_tokens': 0, 'optimized': 0, 'updates': 0, 'sampled_tokens': 59417, 'sampled_verdicts': {'pass': 73, 'syntax': 76, 'failed': 235}, 'duplicates': 0, 'truncated': 199, 'greedy_solved': 7, 'greedy_replayed': 182}
+Stopped before ../runs/matched/sft-17/done.json
+Checking ../runs/matched/sft-17
+2026-12-16T01:03:46+05:30
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+{'arm': 'sft', 'seed': 17, 'sha256': 'ceef66252851c96e79575f8cc83af5378813574c035a9d536dfba74148d4f373', 'training_tokens': 24576, 'optimized': 4055, 'updates': 15, 'sampled_tokens': 56098, 'sampled_verdicts': {'pass': 87, 'failed': 241, 'syntax': 55, 'limit': 1}, 'duplicates': 0, 'truncated': 180, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/sft-42
+2026-12-16T01:15:47+05:30
+{'arm': 'sft', 'seed': 42, 'sha256': 'b75cae6e01f123ad92d12c24ed01171b93e33d1e78c1c120c8eedafbb3f6a565', 'training_tokens': 24576, 'optimized': 3420, 'updates': 14, 'sampled_tokens': 51663, 'sampled_verdicts': {'failed': 252, 'pass': 85, 'syntax': 47}, 'duplicates': 1, 'truncated': 149, 'greedy_solved': 8, 'greedy_replayed': 182}
+Checking ../runs/matched/sft-91
+2026-12-16T01:28:07+05:30
+{'arm': 'sft', 'seed': 91, 'sha256': 'b7291fc66bf8499076ab989c7d2449c6e2c85153ce1b2a7c965b512bbd59d61e', 'training_tokens': 24576, 'optimized': 6274, 'updates': 21, 'sampled_tokens': 58264, 'sampled_verdicts': {'pass': 79, 'syntax': 65, 'failed': 240}, 'duplicates': 0, 'truncated': 185, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/grpo-17
+2026-12-16T01:41:18+05:30
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+{'arm': 'grpo', 'seed': 17, 'sha256': 'ca28b454d99a86ef6a208665f2e4b56ce502b3def3916febd4fa4cdee0cdcec3', 'training_tokens': 24576, 'optimized': 7529, 'updates': 12, 'sampled_tokens': 58296, 'sampled_verdicts': {'pass': 87, 'failed': 234, 'syntax': 62, 'limit': 1}, 'duplicates': 0, 'truncated': 191, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/grpo-42
+2026-12-16T01:53:57+05:30
+{'arm': 'grpo', 'seed': 42, 'sha256': '3709d4aeafbd900edb3e949b7650a354986423071d27a6fc52430e887a678238', 'training_tokens': 24576, 'optimized': 6061, 'updates': 12, 'sampled_tokens': 54331, 'sampled_verdicts': {'pass': 81, 'failed': 249, 'syntax': 54}, 'duplicates': 0, 'truncated': 170, 'greedy_solved': 7, 'greedy_replayed': 182}
+Checking ../runs/matched/grpo-91
+2026-12-16T02:07:13+05:30
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:16: SyntaxWarning: invalid escape sequence '\d'
+{'arm': 'grpo', 'seed': 91, 'sha256': '2c4a664198c22ceea9978b40938b5456d532a22eed8be3e83b81f07b9c2bd664', 'training_tokens': 24576, 'optimized': 12181, 'updates': 21, 'sampled_tokens': 59040, 'sampled_verdicts': {'pass': 73, 'syntax': 64, 'failed': 247}, 'duplicates': 0, 'truncated': 195, 'greedy_solved': 7, 'greedy_replayed': 182}
+Nine runs replayed and aggregate matched

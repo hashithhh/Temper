@@ -6,14 +6,14 @@
 | 2 Data | done | logs/split.json, logs/dedup.json, logs/oracles.jsonl and logs/live-dates.json replayed. |
 | 3 Evaluation | in progress | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
 | 4 GPU learning | pilot and diagnosis complete | Three pilots, including a stopped run. The concise pilot produced 11 updates and 55/128 truncations. See logs/local/concise. No generalization result. |
-| 5 Matched comparison | in progress | Three-seed comparison started at 74c2b85. |
-| 6 Pass at k | in progress | 16 attempts per internal held-out task planned. External sampled suites deferred. Greedy transfer remains required. |
-| 7 Reward shortcuts | blocked | New reward audit not run. |
+| 5 Matched comparison | verified | Six matched training runs plus three base samples, all replayed. See docs/comparison.md. |
+| 6 Pass at k | verified for revised scope | 3,456 sampled answers and greedy transfer replayed. External pass@k deferred. |
+| 7 Reward shortcuts | in progress | Hidden and weak reward treatments queued after replay. |
 | 8 Scale | deferred | Both 1.5B arms are outside the core release. |
 | 9 Efficiency | in progress | Local CUDA calibration measured. Profiling required and unrun. Optimization deferred. |
 | 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
-Next, replay all nine completed runs independently and reconcile costs and paired intervals. Continue with reward review and profiling after the comparison.
+Next, verify the reward study and profiling results before completing release checks.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -242,3 +242,7 @@ Added pack_matched.py to collect the nine arms and seeds, run plans, verificatio
 ## Local iteration AQ • secondary credit checks
 
 The existing reward grader relies on guest-produced output. Added an independent confirmation step for each credited assertion using a fresh WASI instance per test with a run-specific completion marker. This checks recorded credit for this study, with no claim of general resistance to adversarial programs. Run python verify_successes.py RUN_FOLDER on each complete arm. Hold any discrepancy for diagnosis. An isolated positive, negative and error fixture passed. The separate reward implementation at 3135e06 plus the profile and analysis scripts passed 29 CPU tests, including synthetic orchestration. Real reward audit and profiling remain pending.
+
+## Local iteration AR • measured matched comparison
+
+The nine runs used the pinned 0.5B model and seeds 17, 42 and 91. All six training budgets matched at 24,576 tokens. All runs passed independent raw-answer replay and additional separate-guest checks for credited assertions. Sampled pass@1 was 21.18% frozen, 21.79% rejection SFT and 20.92% GRPO. The primary GRPO minus SFT estimate was −0.87 points (paired 95% interval −2.08 to +0.26), inconclusive. Both trained methods reached 51.39% at pass@16. See docs/comparison.md and study/matched. The compact archive has 1,930 files and passed CRC, extraction and byte-identical analysis regeneration. The offline demo reproduced the headline. One plot adjustment separates overlapping seed markers. The reproduction wrapper passed bash syntax validation. A fresh end-to-end retraining was not repeated.
