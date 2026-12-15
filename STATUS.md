@@ -145,3 +145,9 @@ Both queued paths use the same clean checkout and claim a single run per revisio
 All seven pinned checkpoint files verified against the Hugging Face revision metadata (Git blob IDs for small files and LFS SHA-256 for weights). See logs/local/model.sha256. Initial offline load failed when Transformers 4.57.3 queried remote Mistral tags. gate.tokenizer_source now resolves the same revision to the local snapshot for offline tokenization. No prompt or model changes. Rebuilt and checked notebooks 02–06 and reran documentation, transfer and evidence tests.
 
 HF_HUB_CACHE=$(realpath ../hub) HF_HUB_OFFLINE=1 ../probe/bin/python cuda_check.py --torch-build 2.14.0+cu130 passed twice. logs/local/pinned.log records identical greedy token digest across processes and within each run, FP16 base model, peak allocated 1,016,160,768 bytes on a short synthetic prompt. The sampling flags warning is expected with greedy decoding. This is a preflight only. Five shards downloaded. Full scoring pending.
+
+## Local iteration Z • clean audit complete
+
+Fresh export edca919, bash local_calibration.sh cu130, job ../runs/calibration-dY7Q3tKZ. All data verified. logs/local/clean-cpu.log records the independent release_v6 check (1,055 source tasks, 182 selected), six positive and six negative live controls, bash verify_pending.sh (9 + 31 passing tests) and python validate_notebook.py (3 + 14 repeated tests from embedded sources). Split, reference records, full dated manifest and overlap checks matched exactly. Re-executed the saved CPU answers with python live_eval.py ../runs/lcb-replay on a copy. Every verdict and the summary matched byte for byte, including 0/182 overall and 0/45 easy. See logs/local/replay.sha256. This verifies replay, not the cause of the zero.
+
+The cu130 launcher reached gpu_run.py calibrate with the verified FP16 revision. Await full answers and sandbox scoring. No policy update.
