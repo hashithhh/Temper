@@ -1,0 +1,5 @@
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+3.12.16 2.14.0+cu130 13.0 True NVIDIA GeForce RTX 4050 Laptop GPU (5946408960, 6053232640)
+disk free 108380966912
+torch.float16 torch.float32 0.12200529128313065

@@ -81,3 +81,19 @@ The updated notebook source and tests passed in logs/v6-notebook.log. Use Temper
 [Open the start guide](START_HERE.md) and [master prompt](prompts/MASTER.md). A clean export of 045b0fa passed the 37 CPU regression tests, notebook checks and saved tally replay with the existing Python environment and verified sibling datasets. See logs/handoff-cpu.log. This verifies a clean source checkout, not a fresh dependency installation. No GPU job was launched for the handoff.
 
 The immediate priority is to inspect returned archives or run FP16 base calibration. No unrelated feature work before evidence passes. [The claim ledger](docs/evidence.md) separates present résumé claims from experiments still awaiting data. A main-project comparison remains blocked on GPU evidence.
+
+## Local iteration P • dependency audit, 2026-12-15
+
+This matrix supersedes the earlier machine-specific next steps. Recovered main at e606c0a from the bundle, identical to the extracted tree apart from .git. No returned answer or result ZIP found under the home directory. Original export and history preserved.
+
+| Phase | Verified here | Next dependency |
+|---|---|---|
+| 00 audit | python verify_live_scores.py matched logs/v6-verify.json byte for byte. python passk.py matched logs/pilot-passk.json. Nine tests in logs/local/partial-tests.log passed on Python 3.12.16. | Fresh CPU install, verify_pending.sh and validate_notebook.py pending full downloads in sibling audit checkout |
+| 01 hardware | logs/local/device.log records nvidia-smi and a disposable 128×128 autocast matrix product with finite backward gradient, seed 42. Cached Torch 2.14.0+cu130 in a separate probe environment. | Pinned 2.8 environment, FP16 checkpoint determinism and adapter recovery still unverified |
+| 02 calibration | fetch.py matched train.parquet, h.gz and m.gz hashes before connection reset. EvalPlus source at 26d6d00bb1fd0fa37f39c99d5290da67891d1c5e. Qwen report page 21 checked against gate.py. | Complete controls and raw outputs needed. FP16 scores not run |
+| 03 learning | Found prospective overlap. Seed 42 first 32 of logs/split.json IDs include 636 and 857 in the seed 12345 first 24 validation IDs. CPU diagnostic IDs 679 and 651 are outside validation. | Exclude holdout before learning. Require a verified gate and inspect dynamics |
+| 04–05 comparison | Historical arithmetic results are separate. stages.py uses held-out sampling, live_eval.py greedy only. | Learning evidence, locked budget and external evaluation plan. Not run |
+| 06–08 follow-ups | No new evidence | Require matched comparison. Reward study, scale and profiling not run |
+| 09–12 release | Existing CPU evidence only | Reproduction, claims and final audit open |
+
+Flow reviewed: fetch → live_dates and prepare → calibrate → gate → learn and recovery → ingest and stages → passk. live_eval scores an independent cohort. prepare uses the historical eight LiveCodeBench tasks, so the full dated overlap check in live_dates is independently necessary. gate.require currently trusts a score list without verifying references or raw answers. Fix before use. No experimental updates authorized by this audit.
