@@ -1,0 +1,14 @@
+{
+  "hidden": {
+    "attempts": 546,
+    "credited": 121,
+    "checked_assertions": 377,
+    "failures": []
+  },
+  "weak": {
+    "attempts": 554,
+    "credited": 136,
+    "checked_assertions": 406,
+    "failures": []
+  }
+}

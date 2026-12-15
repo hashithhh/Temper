@@ -260,3 +260,7 @@ Replaced the landing page with the measured result, task counts, uncertainty, hi
 ## Local iteration AU • packaging rehearsal
 
 Added a release builder for the filtered checkout and a standalone start guide. The first rehearsal failed because the export lacked the new documentation test. After synchronizing it, both the extracted ZIP and a fresh clone of the Git bundle passed eight documentation tests, the offline demo and independent comparison verification. All 660 rehearsal files matched and the three distribution hashes verified. This was a packaging rehearsal while reward and profile measurements continued.
+
+## Local iteration AV • order-sensitive assertion
+
+The first assertion-level audit replay stopped at hidden step 10, answer index 3. On task 712, list(set(...)) has unstable order for the middle assertion's strings. The answer failed the first assertion, so the training reward stays zero even when the middle test changes. The third assertion uses integers. A separate 16-guest diagnostic recorded five middle passes for that answer. Preserve the recorded outcome. replay_reward.py checks every policy reward, first assertion, withheld outcome and validation score. It records 16 fresh evaluations of the set-based answers on the affected middle test and stops for any unexpected difference. A further fresh confirmation checked 377 and 406 positive assertions with no failures in that pass, which does not make the middle output deterministic. See study/reward. Await both treatment summaries and blinded classification.

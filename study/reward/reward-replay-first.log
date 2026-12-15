@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/hashithhh/projects/Temper-Codex/Temper-work/replay_reward.py", line 83, in <module>
+    result = verify_arm(root)
+             ^^^^^^^^^^^^^^^^
+  File "/home/hashithhh/projects/Temper-Codex/Temper-work/replay_reward.py", line 43, in verify_arm
+    require(verdicts == list(zip(row["outcomes"][j],row["statuses"][j],strict=True)),(i,j))
+  File "/home/hashithhh/projects/Temper-Codex/Temper-work/replay_reward.py", line 19, in require
+    raise ValueError(key)
+ValueError: (9, 3)
