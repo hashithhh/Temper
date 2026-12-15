@@ -117,3 +117,7 @@ partition.py now gives learn.py and stages.py the same 183 eligible training and
 ## Local iteration T • interrupted download recovery
 
 Initial fetch.py stopped after m.gz on a reset. Concurrent installation also timed out waiting for the tree-sitter wheel lock. Recovered the sandbox in an isolated Python 3.12 environment with pinned EvalPlus source and explicit tqdm. fetch.py now retries failed transfers, validates resumed ranges and checks SHA-256 before publication. logs/local/fetch.log verifies a simulated short read, ignored range, corrupt payload, wrong range, three genuine source hashes and regenerated notebook parity. Remaining downloads and full validation in progress. Model generation not run.
+
+## Local iteration U • isolated calibration launcher
+
+bash local_calibration.sh uses a clean Git export, sibling cpu/ and cuda/ environments with the pinned EvalPlus installation, verified sibling data/ and the pinned Hugging Face cache in ../hub. It replays the original tally, preparation, controls, CPU regression and notebook checks before cuda_check.py and notebook 02's gpu_run.py calibrate stage. It writes a new ../runs/calibration-*/ folder and bundles GPU results even on failure. No training invocation. bash -n and temporary fixture ZIP creation, checksum and readback passed. End-to-end run pending downloads.

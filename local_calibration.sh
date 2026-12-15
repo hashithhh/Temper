@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Run from a clean checkout with sibling cpu/ and cuda/ environments and data/.
+# Only the calibration stage of notebook 02 is executed. No learning.
+set -euo pipefail
+export PYTHONHASHSEED=0 TOKENIZERS_PARALLELISM=false USE_TF=0 USE_FLAX=0
+unset PYTHONOPTIMIZE
+test -z "$(git status --porcelain)" || { echo "Use a clean checkout"; exit 1; }
+repo=$PWD
+mkdir -p ../runs
+work=$(mktemp -d ../calibration-src-XXXXXXXX)
+job=$(mktemp -d ../runs/calibration-XXXXXXXX)
+job=$(realpath "$job")
+out="$job/Temper-results"
+mkdir "$out"
+echo "$job"
+git rev-parse HEAD > "$out/revision.txt"
+git archive HEAD | tar -x -C "$work"
+cd "$work"
+exec > >(tee -a "$job/audit.log") 2>&1
+source ../cpu/bin/activate
+python verify_live_scores.py | cmp - logs/v6-verify.json
+python fetch.py
+python live_dates.py | cmp - logs/live-select.log
+python verify_release.py
+python prepare.py
+python reward.py
+cmp logs/split.json "$repo"/logs/split.json
+cmp logs/oracles.jsonl "$repo"/logs/oracles.jsonl
+python check_live_controls.py | tee "$job/controls.log"
+cmp "$job/controls.log" logs/v6-controls.log
+bash verify_pending.sh
+python validate_notebook.py
+deactivate
+source ../cuda/bin/activate
+export TEMPER_NONCE=$(python -c 'import uuid; print(uuid.uuid4().hex)')
+export HF_HUB_OFFLINE=1
+export HF_HUB_CACHE=${HF_HUB_CACHE:-$(realpath ../hub)}
+function bundle_results() {
+    python - "$job" <<'PY'
+import hashlib, shutil, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+archive = Path(shutil.make_archive(str(root / "Temper-results"), "zip", root, "Temper-results"))
+with archive.open("rb") as f:
+    (root / "sha256.txt").write_text(hashlib.file_digest(f, "sha256").hexdigest() + "\n")
+PY
+}
+trap bundle_results EXIT
+(
+    echo 'python cuda_check.py && python -u gpu_run.py calibrate Temper-results'
+    python -c 'from importlib.metadata import distributions; print("\n".join(sorted(d.name+"=="+d.version for d in distributions())))'
+    python cuda_check.py || exit 1
+    python -u gpu_run.py calibrate "$out" || exit 1
+    python -c 'import gate, os, sys, pathlib; gate.require(pathlib.Path(sys.argv[1]), os.environ["TEMPER_NONCE"])' "$out/calibration"
+) 2>&1 | tee "$out/run.log"
+bundle_results
+trap - EXIT
+python -c 'import ingest,sys; print(ingest.read(sys.argv[1])[0])' "$job/Temper-results.zip"
