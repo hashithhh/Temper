@@ -234,3 +234,7 @@ All three frozen runs replayed independently. SFT seed 17 reached exactly 24,576
 ## Local iteration AO • verified restart and offline evidence tour
 
 After restoring SFT seed 17 at group 40, the final two groups reproduced the interrupted save. All 42 groups agreed except runtime and memory fields. Adapter bytes matched. There were 15 optimizer updates and 4,055 optimized tokens from 24,576 generated. Evaluation and independent replay are still required. All three base seeds passed replay. The offline tour now recounts the bundled FP16 scores, both dated base results and all three pilots with python3 -I -S demo.py. See logs/local/ci/demo.log. The demo prints a missing-result notice until matched evidence is bundled.
+
+## Local iteration AP • portable comparison evidence
+
+Added pack_matched.py to collect the nine arms and seeds, run plans, verification records, answers, learning curves and environment metadata. It excludes adapters and optimizer state. Run python pack_matched.py ../runs/matched ../runs/matched-analysis after all replays. A temporary full-shape fixture passed archive round-trip verification with a dummy checkpoint excluded. See logs/local/ci/fixture.log. The fixture file count is a software check only. The measured comparison has not finished.
