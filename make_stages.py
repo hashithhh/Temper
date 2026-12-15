@@ -39,7 +39,7 @@ stages = {
     ),
     "compare": (
         "03_Compare",
-        "Three seeds, 8192 generated training tokens per method and seed, counting EOS and excluding padding. Frozen base rollouts for rejection SFT. GRPO samples on policy. An incomplete last group is counted but receives no gradient. The base has no training budget. Evaluate 16 samples on each of 24 held-out MBPP train problems using all original tests. This is validation for selecting the setup, separate from public benchmark scores.",
+        "Three seeds, 24576 generated training tokens per method and seed, counting EOS and excluding padding. Frozen base rollouts for rejection SFT. GRPO samples on policy. An incomplete last group is counted but receives no gradient. The base has no training budget. Evaluate 16 samples on each of 24 held-out MBPP train problems using all original tests. This is internal validation with a locked setup, separate from public benchmark scores.",
     ),
 }
 for mode, (name, desc) in stages.items():

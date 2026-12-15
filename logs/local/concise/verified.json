@@ -1,0 +1,11 @@
+{
+  "groups": 32,
+  "replayed_answers": 128,
+  "held_out_overlap": 0,
+  "checkpoint8_exact": true,
+  "updates": 11,
+  "overflows": 0,
+  "tokens": 17963,
+  "peak_allocated": 1799478784,
+  "peak_reserved": 1992294400
+}

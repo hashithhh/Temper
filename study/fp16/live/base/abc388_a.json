@@ -1,1 +1,0 @@
-{"id": "abc388_a", "raw": "S = input()\nprint(S[0] + S[1])\n```", "code": "S = input()\nprint(S[0] + S[1])", "tokens": 15}

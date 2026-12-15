@@ -1,1 +1,0 @@
-{"id": "3697", "raw": "class Solution:\n    def minOperations(self, nums: List[int], target: List[int]) -> int:\n        return sum(abs(x - y) for x, y in zip(nums, target))\n```", "code": "class Solution:\n    def minOperations(self, nums: List[int], target: List[int]) -> int:\n        return sum(abs(x - y) for x, y in zip(nums, target))", "tokens": 41}

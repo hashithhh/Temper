@@ -1,1 +1,0 @@
-{"id": "abc387_a", "raw": "A, B = map(int, input().split())\nprint(A**2 + B**2)\n```", "code": "A, B = map(int, input().split())\nprint(A**2 + B**2)", "tokens": 21}

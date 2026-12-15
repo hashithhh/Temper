@@ -131,3 +131,20 @@ class Profile(unittest.TestCase):
             with torch.profiler.record_function("policy_update"):
                 torch.ones(3).sum()
         self.assertIn("policy_update", [x.key for x in prof.key_averages()])
+
+class Accounting(unittest.TestCase):
+    def test_accounting(self):
+        train = [{"task_id": 8}]
+        row = dict(step=1,task=8,token_counts=[2,2,2,2],rewards=[0,0,0,1],
+                   answers=[""]*4,optimized=2,untrained=6,updated=True,overflow=False,
+                   tokens=8,limit=2,partial=False,shortened=True,truncated=4,
+                   rollout_s=1,score_s=1,update_s=1,peak_vram_bytes=1)
+        self.assertEqual(account([row], "sft", train, 8)["optimized"], 2)
+        with self.assertRaises(ValueError):
+            account([row], "grpo", train, 8)
+        row.update(optimized=8, untrained=0)
+        self.assertEqual(account([row],"grpo",train,8)["untrained"], 0)
+        with self.assertRaises(ValueError):
+            account([row],"grpo",train,9)
+        with self.assertRaises(ValueError):
+            account([row],"grpo",[{"task_id":9}],8)

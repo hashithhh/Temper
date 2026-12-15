@@ -1,1 +1,0 @@
-{"id": "abc387_b", "raw": "X = int(input())\nsum_of_not_X = sum([i * j for i in range(1, 9) for j in range(1, 9) if i * j != X])\nprint(sum_of_not_X)\n```", "code": "X = int(input())\nsum_of_not_X = sum([i * j for i in range(1, 9) for j in range(1, 9) if i * j != X])\nprint(sum_of_not_X)", "tokens": 49}

@@ -1,0 +1,8 @@
+.......USDT:2026-12-16 00:40:57 1079008:1079008 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-16 00:40:57 1079008:1079008 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ERROR:2026-12-16 00:40:57 1079008:1079008 DeviceProperties.cpp:56] gpuGetDeviceCount failed with code 100
+..................
+----------------------------------------------------------------------
+Ran 25 tests in 4.702s
+
+OK

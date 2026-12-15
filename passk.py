@@ -52,6 +52,53 @@ def stats(samples):
     return result
 
 
+def paired(samples):
+    arms, seeds, ks, n_tasks, n_tries = ("base", "sft", "grpo"), (17, 42, 91), (1, 4, 8, 16), 24, 16
+    if not isinstance(samples, dict) or set(samples) != set(arms):
+        raise ValueError("need exactly keys base, sft, grpo")
+    tasks = None
+    for arm in arms:
+        by_seed = samples[arm]
+        if not isinstance(by_seed, dict) or set(by_seed) != set(seeds) or any(type(s) is not int for s in by_seed):
+            raise ValueError(f"{arm}: need integer seeds exactly 17, 42, 91")
+        for s in seeds:
+            rows = by_seed[s]
+            if not isinstance(rows, dict) or len(rows) != n_tasks or any(type(t) is not str for t in rows):
+                raise ValueError(f"{arm}/{s}: need {n_tasks} string task IDs")
+            if tasks is None:
+                tasks = sorted(rows)
+            elif set(rows) != set(tasks):
+                raise ValueError(f"{arm}/{s}: mismatched task IDs")
+            for t in tasks:
+                a = rows[t]
+                if (
+                    not isinstance(a, (list, tuple))
+                    or len(a) != n_tries
+                    or any(not isinstance(v, (bool, int, np.bool_, np.integer)) or v not in (0, 1) for v in a)
+                ):
+                    raise ValueError(f"{arm}/{s}/{t}: need {n_tries} binary outcomes")
+    est = {
+        arm: {
+            k: np.array([[estimate(n_tries, int(sum(samples[arm][s][t])), k) for t in tasks] for s in seeds])
+            for k in ks
+        }
+        for arm in arms
+    }
+    out = {}
+    for a, b in (("grpo", "sft"), ("grpo", "base"), ("sft", "base")):
+        res = out[f"{a}-{b}"] = {}
+        for k in ks:
+            d = est[a][k] - est[b][k]
+            delta = d.mean(axis=0)
+            r = interval(delta)
+            r["per_seed"] = {str(s): float(m) for s, m in zip(seeds, d.mean(axis=1))}
+            r["improved"] = [t for t, x in zip(tasks, delta) if x > 1e-12]
+            r["regressed"] = [t for t, x in zip(tasks, delta) if x < -1e-12]
+            r["tied"] = [t for t, x in zip(tasks, delta) if abs(x) <= 1e-12]
+            res[str(k)] = r
+    return out
+
+
 if __name__ == "__main__":
     data = defaultdict(lambda: {"pilot": {}})
     for r in json.loads(Path("study/scores.json").read_text()):

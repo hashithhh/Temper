@@ -1,1 +1,0 @@
-{"id": "abc389_a", "raw": "S = input()\nproduct = int(S[0]) * int(S[2])\nprint(product)\n```", "code": "S = input()\nproduct = int(S[0]) * int(S[2])\nprint(product)", "tokens": 21}

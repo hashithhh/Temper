@@ -40,7 +40,6 @@ def generate(model, tok, rows, dest, identity, batch=4, limit=512):
     pending = [
         (r["question_id"], prompt(tok, r))
         for r in rows
-        if not (dest / (r["question_id"] + ".json")).exists()
     ]
     pending.sort(key=lambda p: len(p[1]))
     tok.padding_side = "left"
@@ -54,6 +53,8 @@ def generate(model, tok, rows, dest, identity, batch=4, limit=512):
     with torch.inference_mode():
         for i in range(0, len(pending), batch):
             chunk = pending[i : i + batch]
+            if all((dest / (k + ".json")).is_file() for k, _ in chunk):
+                continue
             start = time.monotonic()
             x = tok(
                 [q for k, q in chunk],
@@ -67,6 +68,10 @@ def generate(model, tok, rows, dest, identity, batch=4, limit=512):
             for (k, _), y in zip(chunk, gen):
                 raw = tok.decode(y, skip_special_tokens=True)
                 p = dest / (k + ".json")
+                if p.exists():
+                    if json.loads(p.read_text())["raw"] != raw:
+                        raise ValueError("partial batch replay changed")
+                    continue
                 tmp = p.with_suffix(".tmp")
                 tmp.write_text(
                     json.dumps(

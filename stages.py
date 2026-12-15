@@ -10,11 +10,11 @@ from learn import forward, diagnose, write
 from temper import MODEL, REV, advantages, grpo_loss
 from prepare import eligible
 from reward import messages, check_train
-from passk import stats
+from passk import stats, paired
 from ingest import read
 from gate import tokenizer_source
 SEEDS = (17, 42, 91)
-BUDGET = 8192
+BUDGET = 24576
 CAP = 192
 
 
@@ -307,7 +307,8 @@ def update(model, opt, scaler, ids, prefix, mask, scores, method):
 
 def rewards(r, texts, method):
     if method not in ("weak", "hidden"):
-        return [check_train(r, t)[0] for t in texts], {}
+        verdicts = [check_train(r, t) for t in texts]
+        return [v[0] for v in verdicts], dict(reasons=[v[1] for v in verdicts])
     tests = r["test_list"]
     # The last assertion is withheld from *both* training policies.
     training = tests[:1] if method == "weak" else tests[:-1]
@@ -396,12 +397,23 @@ def step(model, tok, opt, scaler, r, method, left, i, profile=False):
     torch.cuda.synchronize()
     end = time.perf_counter()
     tokens = int(mask.sum())
+    counts = [int(v) for v in mask.sum(1).tolist()]
+    optimized = sum(v for v, ok in zip(counts, scores)
+                    if details["updated"] and (method != "sft" or ok))
     return dict(
         step=i + 1,
         task=r["task_id"],
         answers=texts,
         rewards=scores,
         tokens=tokens,
+        token_counts=counts,
+        limit=limit,
+        optimized=optimized,
+        untrained=tokens - optimized,
+        partial=n < 4,
+        shortened=limit < CAP,
+        loss_scale=scaler.get_scale(),
+        peak_reserved_bytes=torch.cuda.max_memory_reserved(),
         truncated=truncated,
         length=tokens / n,
         rollout_s=generated - start,
@@ -414,33 +426,63 @@ def step(model, tok, opt, scaler, r, method, left, i, profile=False):
     )
 
 
-def evaluate(model, tok, held, out, seed):
-    # Independent deterministic RNG for each problem and batch, including after restart.
+def fingerprint(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def evaluate(model, tok, held, out, seed, identity):
     results = {}
     for i, r in enumerate(held):
         f = out / f"eval-{r['task_id']}.json"
+        key = dict(id=r["task_id"], identity=identity, rng=seed * 10000 + i)
         if not f.exists():
-            answers = []
-            tokens = 0
-            for b in range(4):
-                torch.manual_seed(seed * 10000 + i * 4 + b)
-                _, _, mask, texts, _ = sample(model, tok, r, 4, CAP)
-                answers.extend(texts)
-                tokens += int(mask.sum())
-            write(
-                f,
-                dict(
-                    id=r["task_id"],
-                    answers=answers,
-                    tokens=tokens,
-                    passed=[check_train(r, t)[0] for t in answers],
-                ),
-            )
+            torch.manual_seed(key["rng"])
+            _, _, mask, answers, truncated = sample(model, tok, r, 16, CAP)
+            verdicts = [check_train(r, t) for t in answers]
+            write(f, dict(**key, answers=answers, truncated=truncated,
+                          tokens=int(mask.sum()), token_counts=mask.sum(1).int().tolist(),
+                          passed=[v[0] for v in verdicts], reasons=[v[1] for v in verdicts]))
         obj = load(f)
-        if obj["id"] != r["task_id"] or len(obj["passed"]) != 16:
+        if (any(obj[k] != v for k, v in key.items())
+                or any(len(obj[k]) != 16 for k in ("answers","passed","reasons","token_counts"))
+                or obj["tokens"] != sum(obj["token_counts"])
+                or any(v not in (0, 1) or v != (why == "pass")
+                       for v, why in zip(obj["passed"], obj["reasons"]))):
             raise ValueError("invalid evaluation")
         results[str(r["task_id"])] = obj["passed"]
+        print("sampled", i + 1, flush=True)
     return results
+
+
+def account(rows, method, train, target):
+    used = 0
+    for i, row in enumerate(rows):
+        n, limit = quota(target - used)
+        counts, scores = row["token_counts"], row["rewards"]
+        expected = n == 4 and not row["overflow"] and (
+            any(scores) if method == "sft" else len(set(scores)) > 1)
+        optimized = sum(v for v, ok in zip(counts, scores)
+                        if expected and (method != "sft" or ok))
+        if (row["step"] != i + 1 or row["task"] != train[i % len(train)]["task_id"]
+                or not len(counts) == len(scores) == len(row["answers"]) == n
+                or any(x not in (0, 1) for x in scores)
+                or row["updated"] != expected or row["limit"] != limit
+                or any(type(v) != int or not 1 <= v <= limit for v in counts)
+                or row["tokens"] != sum(counts) or row["optimized"] != optimized
+                or row["untrained"] != sum(counts) - optimized):
+            raise ValueError("rollout mismatch")
+        used += row["tokens"]
+    if used != target:
+        raise ValueError("budget drift")
+    totals = {k: sum(r[k] for r in rows) for k in (
+        "optimized", "untrained", "updated", "overflow", "truncated",
+        "partial", "shortened", "rollout_s", "score_s", "update_s")}
+    attempts = sum(len(r["answers"]) for r in rows)
+    seconds = sum(totals[k] for k in ("rollout_s", "score_s", "update_s"))
+    return dict(**totals, attempts=attempts, step_gpu_hours=seconds / 3600,
+                reward_rate=sum(sum(r["rewards"]) for r in rows)/attempts if attempts else None,
+                peak_allocated=max((r["peak_vram_bytes"] for r in rows), default=0))
 
 
 def timing(row):
@@ -505,6 +547,11 @@ def profile_step(root, digest):
 
 
 def experiment(root, method, seed, digest, scale=False, profile=False):
+    import subprocess, shutil
+    from reward import SYSTEM
+    from lcb_generate import generate, prompts
+    from live_report import aggregate
+    start = time.monotonic()
     out = root / f"{method}-{seed}"
     out.mkdir(parents=True, exist_ok=True)
     train, held = split(seed)
@@ -515,6 +562,13 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         cap=CAP,
         scale=scale,
         profile=profile,
+        revision=BIGREV if scale else REV,
+        system_prompt=SYSTEM, temperature=1.0, top_k=0, top_p=1.0,
+        eval_samples=16, eval_batch=16, lr=5e-5, beta=0.04,
+        torch=str(torch.__version__), device=torch.cuda.get_device_name(),
+        sources={p: fingerprint(Path(p)) for p in (
+            "stages.py","reward.py","learn.py","temper.py","partition.py",
+            "recovery.py","lcb_generate.py","live_eval.py","score.py","wasm_runner.py")},
         calibration=digest,
         train=[r["task_id"] for r in train],
         held=[r["task_id"] for r in held],
@@ -522,12 +576,11 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     if (out / "plan.json").exists() and load(out / "plan.json") != cfg:
         raise ValueError("Resume plan mismatch")
     write(out / "plan.json", cfg)
-    if (
-        (out / "done.json").exists()
-        and (out / "live/summary.json").exists()
-        and "live" in load(out / "done.json")
-    ):
-        return load(out / "done.json")
+    prior = load(out / "done.json") if (out / "done.json").exists() else None
+    target = 0 if method == "base" else BUDGET
+    if prior:
+        validate_run(out, cfg, prior, train, target)
+        return prior
     torch.manual_seed(seed)
     random.seed(seed)
     tok, model = setup(scale)
@@ -538,8 +591,10 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         probe(tok, model, train, held, out, method)
     opt = torch.optim.AdamW(params, lr=5e-5, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda", init_scale=256)
+    if opt.state or any(torch.count_nonzero(p) for k,p in model.named_parameters()
+                        if "lora_B" in k) or (not scale and sum(p.numel() for p in params) != 540672):
+        raise ValueError("adapter initialization")
     rows = recovery.restore(out, model, opt, scaler, cfg, True)
-    target = 0 if method == "base" else BUDGET
     used = sum(x["tokens"] for x in rows)
     while used < target:
         i = len(rows)
@@ -553,33 +608,85 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
             write(out / "gap-progress.json", gap_report(rows))
         if len(rows) % 4 == 0 or used == target:
             recovery.save(out, model, opt, scaler, rows, diagnose(rows), cfg, True)
-    if used != target:
-        raise ValueError("budget drift")
+    if rows:
+        checkpoint = out / f"checkpoint-{len(rows)}"
+        for name in ("metrics.jsonl", "summary.json"):
+            shutil.copyfile(checkpoint / name, out / name)
+    accounting = account(rows, method, train, target)
     if rows and (
         not any(x["updated"] for x in rows)
         or len(set(sum(x["rewards"]) for x in rows)) == 1
     ):
         write(out / "diagnosis.json", diagnose(rows))
         raise RuntimeError("No signal. Review diagnosis before continuing.")
-    ev = evaluate(model, tok, held, out, seed)
-    import subprocess
-    from lcb_generate import generate, prompts
-
+    adapter = fingerprint(checkpoint / "adapter_model.safetensors") if rows else "frozen"
+    identity = fingerprint(out / "plan.json") + "/" + adapter
+    ev = evaluate(model, tok, held, out, seed, identity)
     live = out / "live"
-    identity = f"{BIGREV if scale else REV}/{method}/{seed}/{digest}"
-    generate(model, tok, prompts(), live, identity, batch=2 if scale else 4)
-    subprocess.run([sys.executable, "live_eval.py", str(live)], check=True)
+    frozen = Path("study/fp16/live")
+    if method == "base" and frozen.exists():
+        if load(frozen/"plan.json") != dict(identity=REV+"-fp16", limit=512, batch=4, greedy=True):
+            raise ValueError("unexpected frozen evaluation")
+        live.mkdir(exist_ok=True)
+        for p in frozen.glob("*.json"):
+            shutil.copyfile(p, live/p.name)
+    else:
+        generate(model, tok, prompts(), live, identity, batch=2 if scale else 4)
+        subprocess.run([sys.executable, "live_eval.py", str(live)], check=True)
     result = dict(
-        live=load(live / "summary.json"),
-        training_tokens=used,
+        identity=identity, accounting=accounting, session_wall_s=time.monotonic()-start,
+        live=load(live / "summary.json"), training_tokens=used,
+        live_tokens=sum(load(live / (r["question_id"]+".json"))["tokens"] for r in prompts()),
         evaluation_tokens=sum(load(p)["tokens"] for p in out.glob("eval-*.json")),
-        outcomes=ev,
+        outcomes=ev, hashes=records(out),
     )
+    validate_run(out, cfg, result, train, target)
     write(out / "done.json", result)
     return result
 
 
+def records(out):
+    return {str(p.relative_to(out)): fingerprint(p)
+            for pattern in ("plan.json","metrics.jsonl","eval-*.json","live/*.json")
+            for p in out.glob(pattern)}
+
+
+def validate_run(out, cfg, result, train, target):
+    from live_report import aggregate
+    from ingest import finite
+    finite(result)
+    rows = list(map(json.loads,(out/"metrics.jsonl").read_text().splitlines())) if target else []
+    finite(rows)
+    adapter = fingerprint(out/f"checkpoint-{len(rows)}"/"adapter_model.safetensors") if rows else "frozen"
+    identity = fingerprint(out/"plan.json") + "/" + adapter
+    ev = {str(t):load(out/f"eval-{t}.json") for t in cfg["held"]}
+    live = out/"live"
+    scores = load(live/"scores.json")
+    if (load(out/"plan.json") != cfg or result["hashes"] != records(out)
+            or result["training_tokens"] != target or result["identity"] != identity
+            or result["accounting"] != account(rows, cfg["method"], train, target)
+            or len(ev) != 24 or len(list(out.glob("eval-*.json"))) != 24
+            or any(str(v["id"]) != k or v["identity"] != identity or len(v["passed"]) != 16
+                   for k,v in ev.items())
+            or result["outcomes"] != {k:v["passed"] for k,v in ev.items()}
+            or result["evaluation_tokens"] != sum(v["tokens"] for v in ev.values())
+            or result["live_tokens"] != sum(load(live/(r["id"]+".json"))["tokens"] for r in scores)
+            or load(live/"plan.json")["identity"] not in (
+                (identity, REV+"-fp16") if cfg["method"] == "base" else (identity,))
+            or result["live"] != load(live/"summary.json")
+            or result["live"] != aggregate(scores, load(Path("../data/v6/manifest.json")))):
+        raise ValueError("inconsistent stage artifacts")
+
+
 def compare(root, digest):
+    manifest = {str(s): [[r["task_id"] for r in part] for part in split(s)] for s in SEEDS}
+    if len({tuple(held) for train,held in manifest.values()}) != 1 or any(
+            set(train) & set(held) for train,held in manifest.values()):
+        raise ValueError("split leakage")
+    locked = root/"manifest.json"
+    if locked.exists() and load(locked) != manifest:
+        raise ValueError("split changed")
+    write(locked, manifest)
     samples = {}
     for method in ["base", "sft", "grpo"]:
         samples[method] = {}
@@ -593,7 +700,7 @@ def compare(root, digest):
     report = stats(samples)
     write(
         root / "comparison.json",
-        dict(calibration=digest, results=report, seeds=SEEDS, budget=BUDGET),
+        dict(calibration=digest, results=report, seeds=SEEDS, budget=BUDGET, paired=paired(samples)),
     )
     import matplotlib.pyplot as plt
 
