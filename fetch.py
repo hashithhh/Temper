@@ -1,5 +1,5 @@
 from pathlib import Path
-import hashlib, urllib.request, shutil
+import hashlib, urllib.request, shutil, time, http.client
 
 files = {
     "train.parquet": (
@@ -31,16 +31,56 @@ for shard, checksum in SHARDS.items():
         f"https://huggingface.co/datasets/{REPO}/resolve/{REVISION}/{shard}",
         checksum,
     )
-for name, (url, h) in files.items():
-    p = Path("../data") / name
-    p.parent.mkdir(exist_ok=True)
-    if not p.exists():
-        tmp = p.with_suffix(".part")
-        with urllib.request.urlopen(url, timeout=600) as rd, tmp.open("wb") as wr:
-            shutil.copyfileobj(rd, wr)
+
+def checksum(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def fetch(p, url, expected, attempts=8):
+    """Resume partial downloads. Only publish verified files."""
+    p.parent.mkdir(exist_ok=True, parents=True)
+    if p.exists():
+        if checksum(p) != expected:
+            raise RuntimeError("Checksum failed " + p.name)
+        return
+    tmp = p.with_suffix(".partial")
+    for attempt in range(attempts):
+        offset = tmp.stat().st_size if tmp.exists() else 0
+        if offset and checksum(tmp) == expected:
+            tmp.replace(p)
+            return
+        req = urllib.request.Request(url)
+        if offset:
+            req.add_header("Range", f"bytes={offset}-")
+        try:
+            with urllib.request.urlopen(req, timeout=120) as rd:
+                if rd.status == 206:
+                    if not rd.headers.get("Content-Range", "").startswith(f"bytes {offset}-"):
+                        raise ValueError("Unexpected range for " + p.name)
+                elif rd.status == 200:
+                    offset = 0
+                else:
+                    raise RuntimeError("Unexpected response for " + p.name)
+                with tmp.open("ab" if offset else "wb") as wr:
+                    shutil.copyfileobj(rd, wr, 1024 * 256)
+                length = rd.headers.get("Content-Length")
+                if length and tmp.stat().st_size != offset + int(length):
+                    raise OSError("Incomplete transfer")
+        except (OSError, http.client.HTTPException) as exc:
+            if attempt + 1 == attempts:
+                raise
+            print("Retry", p.name, attempt + 1, type(exc).__name__, flush=True)
+            time.sleep(min(60, 2**attempt))
+            continue
+        if checksum(tmp) != expected:
+            raise RuntimeError("Checksum failed " + p.name)
         tmp.replace(p)
-    with p.open("rb") as f:
-        actual = hashlib.file_digest(f, "sha256").hexdigest()
-    if actual != h:
-        raise RuntimeError("Checksum failed " + name)
-    print(name, h)
+        return
+    raise RuntimeError("Download unavailable " + p.name)
+
+
+if __name__ == "__main__":
+    for name, (url, h) in files.items():
+        fetch(Path("../data") / name, url, h)
+        print(name, h, flush=True)

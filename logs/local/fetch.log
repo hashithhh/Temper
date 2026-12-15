@@ -1,0 +1,19 @@
+test_integrity (test_fetch.Download.test_integrity) ... Retry data.gz 1 OSError
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+06_Profile schema, Python syntax and source assembly OK
+05_Scale schema, Python syntax and source assembly OK
+04_Reward_Audit schema, Python syntax and source assembly OK
+03_Compare schema, Python syntax and source assembly OK
+notebooks/02_Temper_Calibrate.ipynb 34 sources identical
+notebooks/03_Compare.ipynb 38 sources identical
+notebooks/04_Reward_Audit.ipynb 38 sources identical
+notebooks/05_Scale.ipynb 38 sources identical
+notebooks/06_Profile.ipynb 38 sources identical
+train.parquet 09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae
+h.gz 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101
+m.gz af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63

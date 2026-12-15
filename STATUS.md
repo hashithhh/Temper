@@ -113,3 +113,7 @@ This is an isolated hardware check. PEFT, the production recovery path on CUDA a
 ## Local iteration S • prevent pilot leakage
 
 partition.py now gives learn.py and stages.py the same 183 eligible training and 24 validation IDs. The pilot records held-out IDs in config.json. The change preserves the comparison ordering for seeds 17, 42 and 91 and removes 636 and 857 from prospective pilot exposure. Historical logs unchanged. logs/local/partition.log checks the saved split, duplicate rejection, prior diagnostic separation, documentation references and all five regenerated notebooks. Fresh split replay pending complete data. No training run.
+
+## Local iteration T • interrupted download recovery
+
+Initial fetch.py stopped after m.gz on a reset. Concurrent installation also timed out waiting for the tree-sitter wheel lock. Recovered the sandbox in an isolated Python 3.12 environment with pinned EvalPlus source and explicit tqdm. fetch.py now retries failed transfers, validates resumed ranges and checks SHA-256 before publication. logs/local/fetch.log verifies a simulated short read, ignored range, corrupt payload, wrong range, three genuine source hashes and regenerated notebook parity. Remaining downloads and full validation in progress. Model generation not run.
