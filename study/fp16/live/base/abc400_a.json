@@ -1,0 +1,1 @@
+{"id": "abc400_a", "raw": "A = int(input())\nB = 1\nwhile A % B != 0:\n    B += 1\nprint(B)\n```", "code": "A = int(input())\nB = 1\nwhile A % B != 0:\n    B += 1\nprint(B)", "tokens": 28}

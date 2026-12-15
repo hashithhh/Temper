@@ -1,0 +1,1 @@
+{"id": "abc394_a", "raw": "S = input()\nresult = \"\"\nfor char in S:\n    if char != '0' and char != '5':\n        result += char\nprint(result)\n```", "code": "S = input()\nresult = \"\"\nfor char in S:\n    if char != '0' and char != '5':\n        result += char\nprint(result)", "tokens": 34}

@@ -2,7 +2,11 @@
 
 [Start here](START_HERE.md) · [Claim ledger](docs/evidence.md) · [Offline demo](docs/demo.md) · [Current résumé wording](docs/resume.md)
 
-Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its GPU run has **not run**. See [STATUS.md](STATUS.md) before quoting results.
+Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its first GPU calibration passed on an RTX 4050. See [calibration and CPU comparison](docs/fp16.md) and [STATUS.md](STATUS.md) before quoting results.
+
+## FP16 base calibration
+
+On the pinned 0.5B checkpoint, greedy FP16 reached 92/164 HumanEval+ and 162/378 MBPP+, clearing both prespecified gates. The same dated LiveCodeBench release_v6 cohort scored 7/182, including 6/45 easy. These are base-model outcomes, not a training effect. See [raw calibration, uncertainty and failure analysis](docs/fp16.md).
 
 ## LiveCodeBench release_v6 • CPU INT8 base model
 
@@ -17,7 +21,7 @@ Do small GRPO updates help a coding model solve more tasks? The first CPU pilot 
 
 A second scoring pass reproduced every verdict. The [summary](logs/v6-scores.log) records 102 wrong outputs, 47 runtime errors, 29 syntax errors, 3 import failures and 1 timeout. Of the 182 generated answers, 40 reached the token cap and 13 were empty or exactly the placeholder comment. Of 70 LeetCode submissions, 40 omitted the literal class declaration prefix `class Solution`. These flags can overlap. They do not establish the cause of the zero score.
 
-The base model used dynamic INT8 CPU inference with a 256-token cap. The [sandbox controls](logs/v6-controls.log) are separate from model outcomes. Laptop FP16 scores and trained-arm results are **not run**. The older pilot below used a different protocol and different data.
+The base model used dynamic INT8 CPU inference with a 256-token cap. The [sandbox controls](logs/v6-controls.log) are separate from model outcomes. The CPU and GPU settings differ, so the cause of the score difference is unknown. Trained-arm results are **not run**. The older pilot below used a different protocol and different data.
 
 ## 24-problem pilot sanity check, not evidence
 

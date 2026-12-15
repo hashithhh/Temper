@@ -1,0 +1,1 @@
+{"id": "abc397_a", "raw": "X = float(input())\nif X >= 38.0:\n    print(1)\nelif X >= 37.5:\n    print(2)\nelse:\n    print(3)\n```", "code": "X = float(input())\nif X >= 38.0:\n    print(1)\nelif X >= 37.5:\n    print(2)\nelse:\n    print(3)", "tokens": 41}

@@ -1,0 +1,16 @@
+{
+  "groups": 32,
+  "answers": 128,
+  "tokens": 14353,
+  "updates": 9,
+  "mixed": 9,
+  "mixed_fraction": 0.28125,
+  "truncated": 85,
+  "mean_reward": 0.1484375,
+  "second_minus_first": -0.140625,
+  "diagnostics": [
+    "Frequent truncation. Review the generation cap.",
+    "Compare KL and gradient norms. Test a lower LR if drift is high or higher LR if drift is negligible. No LR effect inferred."
+  ],
+  "gate": "pause for diagnosis"
+}

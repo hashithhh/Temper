@@ -1,0 +1,50 @@
+{
+  "all": {
+    "n": 182,
+    "solved": 7,
+    "pass_at_1": 0.038461538461538464,
+    "verdicts": {
+      "runtime": 65,
+      "wrong": 101,
+      "syntax": 3,
+      "pass": 7,
+      "timeout": 4,
+      "import": 1,
+      "memory": 1
+    }
+  },
+  "easy": {
+    "n": 45,
+    "solved": 6,
+    "pass_at_1": 0.13333333333333333,
+    "verdicts": {
+      "runtime": 11,
+      "wrong": 27,
+      "syntax": 1,
+      "pass": 6
+    }
+  },
+  "medium": {
+    "n": 55,
+    "solved": 1,
+    "pass_at_1": 0.01818181818181818,
+    "verdicts": {
+      "wrong": 39,
+      "runtime": 15,
+      "pass": 1
+    }
+  },
+  "hard": {
+    "n": 82,
+    "solved": 0,
+    "pass_at_1": 0.0,
+    "verdicts": {
+      "wrong": 35,
+      "runtime": 39,
+      "timeout": 4,
+      "syntax": 2,
+      "import": 1,
+      "memory": 1
+    }
+  }
+}
