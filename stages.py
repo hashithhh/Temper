@@ -38,10 +38,10 @@ def split(seed):
     rows, manifest = eligible()
     if manifest != load(Path("logs/split.json")):
         raise ValueError("split drift")
-    from partition import partition
+    from partition import comparison_partition
 
     # The pilot and comparison must exclude exactly the same tasks.
-    return partition(rows, seed)
+    return comparison_partition(rows, seed)
 
 
 def quota(left):

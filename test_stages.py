@@ -13,6 +13,8 @@ class Stages(unittest.TestCase):
         held = []
         for s in SEEDS:
             a, b = split(s)
+            self.assertEqual(len(a), 177)
+            self.assertFalse({r["name"] for r in a} & {r["name"] for r in b})
             self.assertFalse({r["task_id"] for r in a} & {r["task_id"] for r in b})
             held.append([r["task_id"] for r in b])
         self.assertEqual(held[0], held[-1])
