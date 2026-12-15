@@ -220,3 +220,9 @@ Fresh CPU setup from the filtered GitHub tree initially failed the synthetic arc
 ## Local iteration AL • comparison reporting checks
 
 Base seed 17 passed independent replay on 384 sampled answers and 182 greedy tasks. The new matched_report.py rechecks saved hashes, recomputes task-paired comparisons, separates greedy transfer by difficulty, reports optimized versus generated tokens, and plots within-seed results. The clean fixture suite now passes twelve tests including the report and corrupt-plan rejection. Only temporary synthetic inputs exercised the full plot so far. After all nine replays, run python matched_report.py ../runs/matched ../runs/matched-analysis. No comparison estimate available yet.
+
+## Local iteration AM • clean checkout verification and profiling preparation
+
+From the filtered private tree at 5ded5c7, verify_pending.sh passed 9 isolation/calibration checks and 34 additional tests, and both historical replays matched. validate_notebook.py then checked the embedded sources and reran 3 and 15 tests in isolation. Repeated tests do not add unique coverage. See logs/local/ci/full-cpu.log. The first mock profile test rejected a missing constructor option in the fake event. The corrected test passed, including the plotting code.
+
+After the matched comparison and reward experiment, run python profile_training.py ARCHIVE NEW_FOLDER. The existing cold profiler captures the first successful update. A separately initialized sequence repeats its outputs, rewards and gradient before measuring up to three subsequent successful updates. Stream events time forward passes, backward and optimizer work. They include launch gaps. CUDA timing results remain unmeasured. See test_profile_training.py and logs/local/ci/profile-fixture.log.
