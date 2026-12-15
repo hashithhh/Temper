@@ -131,3 +131,22 @@ class Workflow(unittest.TestCase):
             rows[0]["status"] = False
             with self.assertRaises(ValueError):
                 gate.summarize(rows, set(keys))
+
+    def test_pilot_partition(self):
+        from partition import partition
+
+        ids = json.loads(Path("logs/split.json").read_text())["ids"]
+        rows = [{"task_id": i} for i in ids]
+        expected = ids.copy()
+        random.Random(12345).shuffle(expected)
+        self.assertTrue({636, 857}.issubset(expected[:24]))
+        self.assertFalse({679, 651}.intersection(expected[:24]))
+        for seed in (17, 42, 91):
+            train, held = partition(rows, seed)
+            order = expected[24:]
+            random.Random(seed).shuffle(order)
+            self.assertEqual([r["task_id"] for r in held], expected[:24])
+            self.assertEqual([r["task_id"] for r in train], order)
+            self.assertFalse(set(order).intersection(expected[:24]))
+        with self.assertRaises(ValueError):
+            partition(rows[:-1] + rows[:1], 42)

@@ -98,7 +98,8 @@ def main(a):
         if json.loads(l)["ok"]
     ]
     assert [r["task_id"] for r in rows] == verified
-    random.Random(a.seed).shuffle(rows)
+    from partition import partition
+    rows, held = partition(rows, a.seed)
     if a.groups > len(rows):
         raise ValueError("Too many groups")
     out = Path(a.out)
@@ -112,6 +113,7 @@ def main(a):
             precision="fp16" if cuda else "fp32",
             torch=torch.__version__,
             python=platform.python_version(),
+            held_out=[x["task_id"] for x in held],
             order=[x["task_id"] for x in rows[: a.groups]],
         ),
     )

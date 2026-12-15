@@ -109,3 +109,7 @@ Rebuilt notebooks 02–06. logs/local/gate.log covers embedded source equality, 
 Ran python cuda_check.py --synthetic-only twice with cached Torch 2.14.0+cu130 on the RTX 4050. Both runs reproduced the final two lines of logs/local/synthetic.log. Seed 42, frozen FP16 projection, FP32 rank-four residual, nonzero finite gradient, AdamW and GradScaler. Saved and restored both trainable tensors, both moments, steps, scale state and Python/CPU/CUDA random draws including next synthetic ID 31. No benchmark prompts or policy updates involved.
 
 This is an isolated hardware check. PEFT, the production recovery path on CUDA and deterministic pinned checkpoint generation remain unverified. Run python cuda_check.py in the pinned environment once downloads complete. No gate or model score exists.
+
+## Local iteration S • prevent pilot leakage
+
+partition.py now gives learn.py and stages.py the same 183 eligible training and 24 validation IDs. The pilot records held-out IDs in config.json. The change preserves the comparison ordering for seeds 17, 42 and 91 and removes 636 and 857 from prospective pilot exposure. Historical logs unchanged. logs/local/partition.log checks the saved split, duplicate rejection, prior diagnostic separation, documentation references and all five regenerated notebooks. Fresh split replay pending complete data. No training run.

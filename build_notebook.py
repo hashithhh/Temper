@@ -5,6 +5,7 @@ paths = [
     "temper.py",
     "tasks.py",
     "learn.py",
+    "partition.py",
     "curves.py",
     "fetch.py",
     "logs/lcb-shards.json",

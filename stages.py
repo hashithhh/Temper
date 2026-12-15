@@ -38,10 +38,10 @@ def split(seed):
     rows, manifest = eligible()
     if manifest != load(Path("logs/split.json")):
         raise ValueError("split drift")
-    random.Random(12345).shuffle(rows)
-    train = rows[24:]
-    random.Random(seed).shuffle(train)
-    return train, rows[:24]
+    from partition import partition
+
+    # The pilot and comparison must exclude exactly the same tasks.
+    return partition(rows, seed)
 
 
 def quota(left):

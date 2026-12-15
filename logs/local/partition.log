@@ -1,0 +1,16 @@
+06_Profile schema, Python syntax and source assembly OK
+05_Scale schema, Python syntax and source assembly OK
+04_Reward_Audit schema, Python syntax and source assembly OK
+03_Compare schema, Python syntax and source assembly OK
+notebooks/02_Temper_Calibrate.ipynb 34 sources identical
+notebooks/03_Compare.ipynb 38 sources identical
+notebooks/04_Reward_Audit.ipynb 38 sources identical
+notebooks/05_Scale.ipynb 38 sources identical
+notebooks/06_Profile.ipynb 38 sources identical
+test_pilot_partition (test_workflow.Workflow.test_pilot_partition) ... ok
+test_map (test_docs.Documentation.test_map) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
