@@ -1,0 +1,56 @@
+test_integrity (test_fetch.Download.test_integrity) ... Retry data.gz 1 OSError
+ok
+test_archive (test_ingest.Archive.test_archive) ... {
+  "groups": 1,
+  "tokens": 4,
+  "updates": 1,
+  "mean_reward": 0.5
+}
+ok
+test_counts (test_passk.Hand.test_counts) ... ok
+test_paired_contrasts (test_passk.Hand.test_paired_contrasts) ... ok
+test_problems (test_passk.Hand.test_problems) ... ok
+test_map (test_docs.Documentation.test_map) ... ok
+test_boundary (test_dates.Dates.test_boundary) ... ok
+test_complete (test_live_eval.Live.test_complete) ... ok
+test_stdio (test_live_eval.Live.test_stdio) ... ok
+test_function (test_live_eval.Live.test_function) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.472s
+
+OK
+{
+  "all": {
+    "n": 182,
+    "solved": 0,
+    "tests_available": 7279,
+    "hit_token_cap": 40,
+    "empty_or_placeholder": 13,
+    "missing_solution_class": 40
+  },
+  "easy": {
+    "n": 45,
+    "solved": 0,
+    "tests_available": 1751,
+    "hit_token_cap": 8,
+    "empty_or_placeholder": 5,
+    "missing_solution_class": 12
+  },
+  "medium": {
+    "n": 55,
+    "solved": 0,
+    "tests_available": 2310,
+    "hit_token_cap": 12,
+    "empty_or_placeholder": 3,
+    "missing_solution_class": 22
+  },
+  "hard": {
+    "n": 82,
+    "solved": 0,
+    "tests_available": 3218,
+    "hit_token_cap": 20,
+    "empty_or_placeholder": 5,
+    "missing_solution_class": 6
+  }
+}

@@ -1,0 +1,43 @@
+name: CPU checks
+on:
+  workflow_dispatch:
+    inputs:
+      datasets:
+        description: Fetch pinned public inputs and replay dataset checks
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '**.py'
+      - '.github/workflows/cpu.yml'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 matplotlib==3.11.2
+      - run: bash check_fixtures.sh
+  dataset-replay:
+    if: github.event_name == 'workflow_dispatch' && inputs.datasets
+    needs: fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==26.0.1 wasmtime==51.0.0
+      - run: python fetch.py
+      - run: python live_dates.py
+      - run: python -m unittest -v test_dates test_live_eval test_public

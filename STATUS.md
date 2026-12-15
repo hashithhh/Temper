@@ -5,15 +5,15 @@
 | 1 Correctness | done | logs/tests.log, test_temper.py and docs/grpo_explained.md. Fixed-input TRL loss and gradient checks pass. |
 | 2 Data | done | logs/split.json, logs/dedup.json, logs/oracles.jsonl and logs/live-dates.json replayed. |
 | 3 Evaluation | in progress | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
-| 4 GPU learning | pilot complete, diagnosis required | One seed, 32 groups, 9 updates. Reward declined and 85/128 completions truncated. See logs/local/pilot-verify.json. No generalization result. |
-| 5 Matched comparison | blocked pending pilot diagnosis | Three-seed SFT versus GRPO not run. |
-| 6 Pass at k | blocked | 16 attempts per internal held-out task planned. External sampled suites deferred. Greedy transfer remains required. |
+| 4 GPU learning | pilot and diagnosis complete | Three pilots, including a stopped run. The concise pilot produced 11 updates and 55/128 truncations. See logs/local/concise. No generalization result. |
+| 5 Matched comparison | in progress | Three-seed comparison started at 74c2b85. |
+| 6 Pass at k | in progress | 16 attempts per internal held-out task planned. External sampled suites deferred. Greedy transfer remains required. |
 | 7 Reward shortcuts | blocked | New reward audit not run. |
 | 8 Scale | deferred | Both 1.5B arms are outside the core release. |
 | 9 Efficiency | in progress | Local CUDA calibration measured. Profiling required and unrun. Optimization deferred. |
 | 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
-Next: inspect the 85 truncated pilot completions, token lengths and task difficulties using only training records. Preregister one justified cap or prompt adjustment and run a small diagnostic. Keep the original pilot and checkpoint immutable. Continue downstream comparisons only after the pilot shows usable mixed groups and no unexplained truncation pressure.
+Next, replay all nine completed runs independently and reconcile costs and paired intervals. Continue with reward review and profiling after the comparison.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -210,3 +210,9 @@ After review, proceed with the fixed 192 cap and [locked plan](docs/comparison-p
 ## Local iteration AJ • internal split safeguard
 
 The first launcher stopped before generation because the environment lacks pip. Record versions using importlib.metadata. A subsequent review identified internal overlap after the first frozen batch. Stopped before training, preserved the partial directory in ../runs/aborted-overlap and did not inspect scores. The stricter comparison partition excludes six tasks across all arms. The historical pilot partition remains reproducible. See docs/comparison-plan.md. Resume in a fresh matched directory.
+
+## Local iteration AK • overnight comparison and CPU checks
+
+The comparison at 74c2b85 uses the concise archive verified by logs/local/concise/archive.sha256. Two base sampling seeds finished generation. Keep all nine done.json files separate from independent replay results. Run CUDA_VISIBLE_DEVICES='' python replay_matched.py ../runs/matched/base-17 for one arm, then repeat for each arm and seed. The replay process checks hashes, prompts and split configuration, recalculates rewards in WASI and separately regrades saved greedy programs with live_eval.py. Run python replay_matched.py ../runs/matched --summary only after all nine replays.
+
+Fresh CPU setup from the filtered GitHub tree initially failed the synthetic archive check without matplotlib. After adding it, ten fixtures passed, followed by eight dataset tests with cached hash-verified inputs and a freshly built selection. See logs/local/ci. Remote Actions execution remains unverified. The comparison and replay services are separate. No performance claim yet.

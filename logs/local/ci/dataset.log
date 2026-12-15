@@ -1,0 +1,15 @@
+test_boundary (test_dates.Dates.test_boundary) ... ok
+test_full (test_dates.Dates.test_full) ... ok
+test_complete (test_live_eval.Live.test_complete) ... ok
+test_function (test_live_eval.Live.test_function) ... /home/hashithhh/projects/Temper-Codex/runs/clean-ci-iAqb/source/live_eval.py:98: DeprecationWarning: This process (pid=1092462) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+ok
+test_stdio (test_live_eval.Live.test_stdio) ... ok
+test_testcases (test_live_eval.Live.test_testcases) ... ok
+test_capabilities (test_public.Public.test_capabilities) ... ok
+test_splits (test_public.Public.test_splits) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.279s
+
+OK

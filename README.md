@@ -4,7 +4,7 @@ Follow the [revised placement scope](SCOPE.md) for current requirements and defe
 
 [Start here](START_HERE.md) · [Claim ledger](docs/evidence.md) · [Offline demo](docs/demo.md) · [Current résumé wording](docs/resume.md)
 
-Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its first GPU calibration passed on an RTX 4050. See [calibration and CPU comparison](docs/fp16.md) and [STATUS.md](STATUS.md) before quoting results.
+Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The current study compares GRPO and rejection SFT on a screened MBPP split under a [locked training budget](docs/comparison-plan.md). GPU calibration passed on an RTX 4050. See [calibration and CPU comparison](docs/fp16.md) and [STATUS.md](STATUS.md) before quoting results.
 
 ## FP16 base calibration
 
@@ -76,9 +76,13 @@ CUDA_VISIBLE_DEVICES='' python public_run.py ../model grpo base sft
 
 To reproduce the original adapters, run `OUTPUT=replica bash run.sh` with the model available, then point public_run.py at the replica folder in place of results. See [pilot notes](docs/legacy.md). The original arithmetic interpreter is retained only for reproducibility.
 
-## Next experiment
+## Local study and alternative notebook route
 
-Open [the self-contained GPU notebook](notebooks/02_Temper_Calibrate.ipynb) on a free T4 with Internet and run all cells. Download Temper-results.zip. This stage measures reward, entropy, KL, completion lengths, gradient norms, step timings and peak allocated VRAM. A flat curve triggers review before any comparison or scale-up. A rising training curve alone cannot establish a held-out gain. GPU, matched multi-seed, large-model and vLLM results are **not run**.
+The 128-token pilot produced nine updates and 85 capped answers out of 128. A 192-token replication stopped after eight uniform-reward groups. The [concise prompt pilot](logs/local/concise/summary.json) then produced eleven updates and 55 capped answers in 128 attempts. The second half scored lower on different prompts. These observations motivated the budget and do not establish generalization. See the [comparison protocol](docs/comparison-plan.md) for exclusions, seeds and the primary contrast.
+
+For CPU checks without model weights, run `bash check_fixtures.sh` on Linux with libseccomp, NumPy and Matplotlib. The [workflow](.github/workflows/cpu.yml) also has an optional manual dataset replay. [Local fixture log](logs/local/ci/fixture.log) and [dataset checks](logs/local/ci/dataset.log) record local runs.
+
+Open [the self-contained GPU notebook](notebooks/02_Temper_Calibrate.ipynb) on a free T4 with Internet and run all cells. Download Temper-results.zip. This stage measures reward, entropy, KL, completion lengths, gradient norms, step timings and peak allocated VRAM. A flat curve triggers review before any comparison or scale-up. A rising training curve alone cannot establish a held-out gain. Local CUDA calibration and [pilot recovery](logs/local/concise/verified.json) passed. The matched comparison is in progress. Larger models and speedup experiments are deferred.
 
 The data audit retained 207 of 374 MBPP training prompts after screening and filtering. Every retained reference passed. See [split](logs/split.json), [reference checks](logs/oracles.jsonl) and [unit tests](logs/full-tests.log). A reference check confirms the supplied examples work, not that they catch every wrong answer.
 
@@ -125,9 +129,9 @@ The importer regenerates the current report at the top of README.md and STATUS.m
 
 | Notebook | Requires | Output to inspect | GPU result |
 |---|---|---|---|
-| [Compare](notebooks/03_Compare.ipynb) | Passed calibration ZIP | comparison.json, passk.png, per-arm metrics and done.json | not run |
+| [Compare](notebooks/03_Compare.ipynb) | Passed calibration ZIP | comparison.json, passk.png, per-arm metrics and done.json | local run in progress |
 | [Reward audit](notebooks/04_Reward_Audit.ipynb) | Passed calibration ZIP | gaps.json and both suspects files | not run |
-| [Scale](notebooks/05_Scale.ipynb) | Same ZIP and comparison.json | selection.json, probe.json, scaled.json or aborted.json | not run |
+| [Scale](notebooks/05_Scale.ipynb) | Same ZIP and comparison.json | selection.json, probe.json, scaled.json or aborted.json | deferred |
 | [Profile](notebooks/06_Profile.ipynb) | Passed calibration ZIP | timing.json, raw.json, step.json and operators.txt | not run |
 
 Attach the original ZIP as a private Kaggle input and choose a free T4 with Internet enabled. Save Version → Save & Run All. To resume attach the prior stage output folder as well. Use only your own saved outputs. Check run.log, error.txt and aborted.json before relying on a completed notebook version. A failed calibration or flat initial reward blocks the later stages.
