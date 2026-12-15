@@ -5,3 +5,12 @@ runs/
 .ruff_cache/
 core
 *.tmp
+
+# Keep new local training artifacts and credentials out of Git.
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+.env
+.env.*
