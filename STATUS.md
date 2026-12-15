@@ -103,3 +103,9 @@ Flow reviewed: fetch → live_dates and prepare → calibrate → gate → learn
 gate.py now checks reference coverage, raw record identity and schema, diagnostics, integer verdicts and a SHA-256 digest over all controls, scores and answers before learning. calibrate.py writes the digest. ingest.py verifies it on archive replay. Legacy archives without it require fresh isolated scoring, never retroactive approval. This detects inconsistencies, not a coordinated forgery. Use only locally scored evidence for training.
 
 Rebuilt notebooks 02–06. logs/local/gate.log covers embedded source equality, syntax and schema, three CPU tests including changed evidence and the synthetic archive reader. Full plotting and dataset-dependent validation pending. Downloads still incomplete. No GPU model scores or training.
+
+## Local iteration R • disposable CUDA recovery
+
+Ran python cuda_check.py --synthetic-only twice with cached Torch 2.14.0+cu130 on the RTX 4050. Both runs reproduced the final two lines of logs/local/synthetic.log. Seed 42, frozen FP16 projection, FP32 rank-four residual, nonzero finite gradient, AdamW and GradScaler. Saved and restored both trainable tensors, both moments, steps, scale state and Python/CPU/CUDA random draws including next synthetic ID 31. No benchmark prompts or policy updates involved.
+
+This is an isolated hardware check. PEFT, the production recovery path on CUDA and deterministic pinned checkpoint generation remain unverified. Run python cuda_check.py in the pinned environment once downloads complete. No gate or model score exists.

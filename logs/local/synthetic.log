@@ -1,0 +1,12 @@
+3.12.16 2.14.0+cu130 13.0
+transformers unavailable
+peft unavailable
+accelerate unavailable
+trl unavailable
+bitsandbytes unavailable
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+NVIDIA GeForce RTX 4050 Laptop GPU free/total (5946408960, 6053232640)
+disk bytes free 108283883520
+synthetic seed 42, FP16 autocast, FP32 weights and moments gradient norm 6.241744518280029 scale 256.0 checkpoint bytes 15781 next synthetic ID 31
+weights, optimizer, scaler, Python/CPU/CUDA RNG replay passed
