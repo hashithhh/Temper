@@ -1,0 +1,39 @@
+test_accounting (test_stages.Accounting.test_accounting) ... ok
+test_gap (test_stages.Audit.test_gap) ... ok
+test_timing (test_stages.Profile.test_timing) ... ok
+test_trace (test_stages.Profile.test_trace) ... USDT:2026-12-16 00:56:46 1110931:1110931 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-16 00:56:46 1110931:1110931 SyncActivityProfilerHandler.cpp:46] profiler_stop
+ERROR:2026-12-16 00:56:46 1110931:1110931 DeviceProperties.cpp:56] gpuGetDeviceCount failed with code 100
+ok
+test_policy (test_stages.Scale.test_policy) ... ok
+test_blocked (test_stages.Stages.test_blocked) ... ok
+test_budget (test_stages.Stages.test_budget) ... ok
+test_embedded (test_stages.Stages.test_embedded) ... ok
+test_gradients (test_stages.Stages.test_gradients) ... ok
+test_split (test_stages.Stages.test_split) ... ok
+test_gate (test_reward_audit.Gate.test_gate) ... ok
+test_flags (test_reward_audit.Rewards.test_flags) ... ok
+test_per_assertion (test_reward_audit.Rewards.test_per_assertion) ... ok
+test_rng (test_reward_audit.Rewards.test_rng) ... ok
+test_drift (test_reward_audit.Screen.test_drift) ... ok
+test_pool (test_reward_audit.Screen.test_pool) ... ok
+test_reasons (test_reward_audit.Screen.test_reasons) ... ok
+test_hacking (test_reward_audit.Stage.test_hacking)
+Audit stage plumbing with a stubbed experiment; no model or GPU. ... ok
+test_estimates (test_reward_audit.Summary.test_estimates) ... ok
+test_plot (test_reward_audit.Summary.test_plot) ... ok
+test_review (test_reward_audit.Summary.test_review) ... ok
+test_validate (test_reward_audit.Summary.test_validate) ... ok
+test_map (test_docs.Documentation.test_map) ... ok
+test_counts (test_passk.Hand.test_counts) ... ok
+test_paired_contrasts (test_passk.Hand.test_paired_contrasts) ... ok
+test_problems (test_passk.Hand.test_problems) ... ok
+test_measure (test_profile_training.Profile.test_measure) ... ok
+test_overlap (test_matched_report.Reporting.test_overlap) ... ok
+test_whole_report (test_matched_report.Reporting.test_whole_report) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 52.957s
+
+OK
+1930 verified files 250302 bytes

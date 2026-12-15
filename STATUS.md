@@ -238,3 +238,7 @@ After restoring SFT seed 17 at group 40, the final two groups reproduced the int
 ## Local iteration AP • portable comparison evidence
 
 Added pack_matched.py to collect the nine arms and seeds, run plans, verification records, answers, learning curves and environment metadata. It excludes adapters and optimizer state. Run python pack_matched.py ../runs/matched ../runs/matched-analysis after all replays. A temporary full-shape fixture passed archive round-trip verification with a dummy checkpoint excluded. See logs/local/ci/fixture.log. The fixture file count is a software check only. The measured comparison has not finished.
+
+## Local iteration AQ • secondary credit checks
+
+The existing reward grader relies on guest-produced output. Added an independent confirmation step for each credited assertion using a fresh WASI instance per test with a run-specific completion marker. This checks recorded credit for this study, with no claim of general resistance to adversarial programs. Run python verify_successes.py RUN_FOLDER on each complete arm. Hold any discrepancy for diagnosis. An isolated positive, negative and error fixture passed. The separate reward implementation at 3135e06 plus the profile and analysis scripts passed 29 CPU tests, including synthetic orchestration. Real reward audit and profiling remain pending.
