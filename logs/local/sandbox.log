@@ -1,0 +1,8 @@
+test_execution (test_calibration.Sandbox.test_execution) ... ok
+test_extraction (test_calibration.Sandbox.test_extraction) ... ok
+test_fail_closed (test_calibration.Sandbox.test_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.219s
+
+OK
