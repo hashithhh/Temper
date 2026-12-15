@@ -22,7 +22,7 @@ python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/
 python -m pip install -r requirements.txt
 git clone https://github.com/evalplus/evalplus.git ../evalplus-source
 git -C ../evalplus-source checkout 26d6d00bb1fd0fa37f39c99d5290da67891d1c5e
-python -m pip install --no-deps ../evalplus-source
+python -m pip install ../evalplus-source
 bash check_fixtures.sh
 python fetch.py
 python live_dates.py
@@ -32,7 +32,7 @@ python validate_notebook.py
 deactivate
 ```
 
-Run setup in a disposable clone if inspecting an existing study. Notebook builds regenerate tracked files. Confirm a clean Git tree before calibration. The [fixtures](../check_fixtures.sh) only require NumPy and Matplotlib in addition to the Linux system dependency. Running the full suite needs the pinned inputs in [fetch.py](../fetch.py).
+Run setup in a disposable clone if inspecting an existing study. Notebook builds regenerate tracked files. Confirm a clean Git tree before calibration. The [tested CPU environment](../logs/local/ci/cpu-packages.txt) records the versions used alongside the explicitly pinned EvalPlus checkout. Its optional provider libraries are installed to satisfy dependency metadata. No hosted inference or API credentials are used. The [fixtures](../check_fixtures.sh) only require NumPy and Matplotlib in addition to the Linux system dependency. Running the full suite needs the pinned inputs in [fetch.py](../fetch.py).
 
 ## CUDA setup
 
@@ -44,13 +44,12 @@ source ../probe/bin/activate
 python -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
 grep -v '^torch==' requirements.txt > ../probe/dependencies.txt
 python -m pip install -r ../probe/dependencies.txt
-python -m pip install --no-deps ../evalplus-source
+python -m pip install ../evalplus-source
 export HF_HUB_CACHE="$(realpath -m ../hub)"
 python - <<'PY'
 from pathlib import Path
 from huggingface_hub import snapshot_download
 from gate import REV
-from hashlib import sha256
 expected = dict(line.split() for line in Path("logs/local/model.sha256").read_text().splitlines())
 root = Path(snapshot_download("Qwen/Qwen2.5-Coder-0.5B-Instruct",revision=REV,allow_patterns=list(expected)))
 for name,digest in expected.items():
@@ -86,7 +85,7 @@ For a new run, retain the revision and environment alongside the outputs. Comple
 
 ## Historical result replay
 
-The measured comparison is distributed as a [compact archive](../study/matched/comparison.zip). From the repository root, verify it against the recorded checksum before extracting into a fresh directory. The following commands require the CPU setup and a checkout of the exact measured sources for hash validation.
+The measured comparison is distributed as a [compact archive](../study/matched/comparison.zip). From the repository root, verify it against the recorded checksum before extracting into a fresh directory. The following commands require the CPU setup. The release retains the [measured stage source](../study/matched/stages.py.txt) for the historical replay hash. New runs must retain their own source revision and archive hash.
 
 ```bash
 (cd study/matched && sha256sum -c comparison.sha256)
