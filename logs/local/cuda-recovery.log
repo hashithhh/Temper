@@ -1,0 +1,43 @@
+In file included from .local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from probe/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:
+.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from probe/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from probe/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:1:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+{
+  "groups": 4,
+  "answers": 8,
+  "tokens": 16,
+  "updates": 4,
+  "mixed": 4,
+  "truncated": 0,
+  "mean_reward": 0.5,
+  "second_minus_first": 0.0,
+  "diagnostics": [
+    "Compare KL and gradient norms. Test a lower LR if drift is high or higher LR if drift is negligible. No LR effect inferred."
+  ],
+  "gate": "pause for diagnosis"
+}
+probe/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+3.12.16 2.14.0+cu130 13.0
+transformers 4.57.3
+peft 0.18.0
+accelerate 1.12.0
+trl 0.24.0
+bitsandbytes unavailable
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+NVIDIA GeForce RTX 4050 Laptop GPU free/total (5946277888, 6053232640)
+disk bytes free 104485355520
+Restored group 4
+Random tiny Qwen, seed 42, adapter parameters 1792
+Restored scale 1024.0 next synthetic prompt [[9, 14, 18, 28]]
+Step 5 loss 3.36328125 gradient norm 1.537703275680542
+Exact checkpoint and next-step replay passed

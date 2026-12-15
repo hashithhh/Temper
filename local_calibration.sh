@@ -49,6 +49,7 @@ trap bundle_results EXIT
 (
     echo 'python cuda_check.py && python -u gpu_run.py calibrate Temper-results'
     python -c 'from importlib.metadata import distributions; print("\n".join(sorted(d.name+"=="+d.version for d in distributions())))'
+    python cuda_recovery.py || exit 1
     python cuda_check.py || exit 1
     python -u gpu_run.py calibrate "$out" || exit 1
     python -c 'import gate, os, sys, pathlib; gate.require(pathlib.Path(sys.argv[1]), os.environ["TEMPER_NONCE"])' "$out/calibration"
