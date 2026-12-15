@@ -1,0 +1,16 @@
+{
+  "groups": 8,
+  "answers": 32,
+  "tokens": 4384,
+  "updates": 0,
+  "mixed": 0,
+  "mixed_fraction": 0.0,
+  "truncated": 10,
+  "mean_reward": 0.125,
+  "second_minus_first": -0.25,
+  "diagnostics": [
+    "Few mixed groups. Check task difficulty and try larger groups under a fixed budget.",
+    "Frequent truncation. Review the generation cap."
+  ],
+  "gate": "pause for diagnosis"
+}

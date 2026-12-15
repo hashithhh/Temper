@@ -8,7 +8,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, GenerationConfig
 from peft import LoraConfig, get_peft_model
 from temper import MODEL, REV, advantages, grpo_loss
 from prepare import eligible
-from reward import messages, check_train
+from reward import messages, check_train, SYSTEM
 from contextlib import nullcontext
 
 
@@ -117,6 +117,7 @@ def main(a):
         held_out=[x["task_id"] for x in held],
         order=[x["task_id"] for x in rows[: a.groups]],
         calibration=gate["evidence_sha256"],
+        system_prompt=SYSTEM,
     )
     from importlib.metadata import distributions
 
@@ -170,6 +171,7 @@ def main(a):
     config = dict(
         revision=REV,
         calibration=gate["evidence_sha256"],
+        system_prompt=SYSTEM,
         options={k: v for k, v in vars(a).items() if k != "out"},
         order=[r["task_id"] for r in rows[: a.groups]],
     )

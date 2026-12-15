@@ -38,11 +38,14 @@ print(json.dumps(ok))"""
         return 0, "limit"
 
 
+SYSTEM = "Write a concise Python solution. Return only executable code. No docstrings, comments, examples or explanations."
+
+
 def messages(r):
     return [
         {
             "role": "system",
-            "content": "Only output the Python function, no prose or examples.",
+            "content": SYSTEM,
         },
         {
             "role": "user",
