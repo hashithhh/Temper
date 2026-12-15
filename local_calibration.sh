@@ -7,6 +7,12 @@ unset PYTHONOPTIMIZE
 test -z "$(git status --porcelain)" || { echo "Use a clean checkout"; exit 1; }
 repo=$PWD
 mkdir -p ../runs
+# Avoid duplicate GPU work when the original installer finishes after a fallback.
+TEMPER_RUN_KEY=${TEMPER_RUN_KEY:-$(git rev-parse HEAD)}
+if [[ -n $TEMPER_RUN_KEY ]]; then
+    [[ "$TEMPER_RUN_KEY" =~ ^[A-Za-z0-9_-]+$ ]] || exit 1
+    mkdir "../runs/claim-$TEMPER_RUN_KEY" || { echo "Run already claimed. Check prior logs before using a fresh TEMPER_RUN_KEY."; exit 1; }
+fi
 work=$(mktemp -d ../calibration-src-XXXXXXXX)
 job=$(mktemp -d ../runs/calibration-XXXXXXXX)
 job=$(realpath "$job")
@@ -31,7 +37,11 @@ cmp "$job/controls.log" logs/v6-controls.log
 bash verify_pending.sh
 python validate_notebook.py
 deactivate
-source ../cuda/bin/activate
+case "${1:-cu128}" in
+    cu128) source ../cuda/bin/activate; build=2.8.0+cu128 ;;
+    cu130) source ../probe/bin/activate; build=2.14.0+cu130 ;;
+    *) exit 1 ;;
+esac
 export TEMPER_NONCE=$(python -c 'import uuid; print(uuid.uuid4().hex)')
 export HF_HUB_OFFLINE=1
 export HF_HUB_CACHE=${HF_HUB_CACHE:-$(realpath ../hub)}
@@ -47,10 +57,10 @@ PY
 }
 trap bundle_results EXIT
 (
-    echo 'python cuda_check.py && python -u gpu_run.py calibrate Temper-results'
+    echo "python cuda_recovery.py && python cuda_check.py --torch-build $build && python -u gpu_run.py calibrate Temper-results"
     python -c 'from importlib.metadata import distributions; print("\n".join(sorted(d.name+"=="+d.version for d in distributions())))'
     python cuda_recovery.py || exit 1
-    python cuda_check.py || exit 1
+    python cuda_check.py --torch-build "$build" || exit 1
     python -u gpu_run.py calibrate "$out" || exit 1
     python -c 'import gate, os, sys, pathlib; gate.require(pathlib.Path(sys.argv[1]), os.environ["TEMPER_NONCE"])' "$out/calibration"
 ) 2>&1 | tee "$out/run.log"

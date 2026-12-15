@@ -95,11 +95,11 @@ def synthetic():
 
 
 @torch.inference_mode()
-def pinned():
+def pinned(runtime_version):
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from generate_cal import MODEL, REV as generator_revision
 
-    assert REV == generator_revision and torch.__version__.split("+")[0] == "2.8.0"
+    assert REV == generator_revision and torch.__version__ == runtime_version
     tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, revision=REV, dtype=torch.float16
@@ -121,8 +121,10 @@ if __name__ == "__main__":
         raise RuntimeError("Run with assertions enabled")
     parser = argparse.ArgumentParser()
     parser.add_argument("--synthetic-only", action="store_true")
+    parser.add_argument("--torch-build", default="2.8.0+cu128",
+                        choices=["2.8.0+cu128", "2.14.0+cu130"])
     args = parser.parse_args()
     runtime()
     synthetic()
     if not args.synthetic_only:
-        pinned()
+        pinned(args.torch_build)
