@@ -75,3 +75,9 @@ The native launcher writes answers only. pack_laptop.py builds the prompt bundle
 The 0.5B dynamic INT8 CPU run completed all 182 tasks. study/lcb-cpu/ contains raw answers, extracted programs, plan and verdicts. logs/lcb-cpu.log covers seven completed batches across the restart. Full 0/182, easy 0/45, medium 0/55, hard 0/82. logs/v6-scores.log and logs/v6-replay.log agree. python verify_live_scores.py reproduces logs/v6-verify.json from the dated manifest and raw outputs. No answer was dropped. Six known-correct programs passed in the separate control run. Logs also show truncation and interface problems. The CPU result cannot validate the FP16 training pipeline.
 
 The updated notebook source and tests passed in logs/v6-notebook.log. Use Temper-Laptop.zip on a CUDA computer and return Temper-GPU-answers.zip for scoring. No laptop connection was available from this workspace. GPU calibration and post-training are not run.
+
+## Codex handoff — calibration first
+
+[Open the start guide](START_HERE.md) and [master prompt](prompts/MASTER.md). A clean export of 045b0fa passed the 37 CPU regression tests, notebook checks and saved tally replay with the existing Python environment and verified sibling datasets. See logs/handoff-cpu.log. This verifies a clean source checkout, not a fresh dependency installation. No GPU job was launched for the handoff.
+
+The immediate priority is to inspect returned archives or run FP16 base calibration. No unrelated feature work before evidence passes. [The claim ledger](docs/evidence.md) separates present résumé claims from experiments still awaiting data. A main-project comparison remains blocked on GPU evidence.

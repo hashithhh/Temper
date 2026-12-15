@@ -1,5 +1,7 @@
 # Temper · code-model post-training
 
+[Start here](START_HERE.md) · [Claim ledger](docs/evidence.md) · [Offline demo](docs/demo.md) · [Current résumé wording](docs/resume.md)
+
 Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its GPU run has **not run**. See [STATUS.md](STATUS.md) before quoting results.
 
 ## LiveCodeBench release_v6 • CPU INT8 base model
