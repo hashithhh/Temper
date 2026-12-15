@@ -230,3 +230,7 @@ After the matched comparison and reward experiment, run python profile_training.
 ## Local iteration AN • checkpoint plot fix
 
 All three frozen runs replayed independently. SFT seed 17 reached exactly 24,576 tokens but plotting rejected the three-answer final group before checkpoint publication. The reported diagnostic averages per-group means, whereas curves.py checked the pooled answer mean. Reconciled the plot check with the actual group-based diagnostic and tested the original saved metrics in an isolated directory. Attempt-level acceptance remains pooled in accounting. Preserved the failed save in the run directory. Restore from group 40 and verify both final groups. No change to the locked training or evaluation sources.
+
+## Local iteration AO • verified restart and offline evidence tour
+
+After restoring SFT seed 17 at group 40, the final two groups reproduced the interrupted save. All 42 groups agreed except runtime and memory fields. Adapter bytes matched. There were 15 optimizer updates and 4,055 optimized tokens from 24,576 generated. Evaluation and independent replay are still required. All three base seeds passed replay. The offline tour now recounts the bundled FP16 scores, both dated base results and all three pilots with python3 -I -S demo.py. See logs/local/ci/demo.log. The demo prints a missing-result notice until matched evidence is bundled.

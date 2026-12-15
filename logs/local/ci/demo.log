@@ -1,0 +1,12 @@
+Frozen model   |   greedy decoding
+HumanEval+        92/164    gate 86
+MBPP+            162/378    gate 147
+INT8 · 256         0/182    LiveCodeBench
+FP16 · 512         7/182    LiveCodeBench
+
+Training-only GRPO pilots   |   seed 42
+Original 128      9 mixed groups   9 updates  85/128 capped
+Original 192      0 mixed groups   0 updates  10/32 capped
+Concise 192      11 mixed groups  11 updates  55/128 capped
+
+Matched comparison unavailable in this snapshot.
