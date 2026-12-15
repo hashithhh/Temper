@@ -1,0 +1,48 @@
+{
+  "template": "prefill",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "evidence_sha256": "b47e0ea0665596430f0d9b70dfd3fa195b89aa4e0715ec0c5ed26f14f90a9298",
+  "passed": true,
+  "scores": {
+    "HumanEval": {
+      "correct": 92,
+      "total": 164,
+      "percent": 56.098,
+      "wilson95_percent": [
+        48.449,
+        63.467
+      ],
+      "required": 86,
+      "passed": true,
+      "statuses": {
+        "0": 92,
+        "1": 72
+      },
+      "truncated": 5,
+      "failed_truncated": 3,
+      "extraction_failures": 0,
+      "failed_with_flagged_imports": 0
+    },
+    "Mbpp": {
+      "correct": 162,
+      "total": 378,
+      "percent": 42.857,
+      "wilson95_percent": [
+        37.965,
+        47.893
+      ],
+      "required": 147,
+      "passed": true,
+      "statuses": {
+        "-24": 2,
+        "0": 162,
+        "1": 210,
+        "2": 4
+      },
+      "truncated": 11,
+      "failed_truncated": 5,
+      "extraction_failures": 4,
+      "failed_with_flagged_imports": 0
+    }
+  }
+}

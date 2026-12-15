@@ -157,3 +157,14 @@ The cu130 launcher reached gpu_run.py calibrate with the verified FP16 revision.
 Before any official GPU LiveCodeBench outcomes, fixed three complete length-sorted batches (starts 0, 88 and 176) for a diagnostic rerun changing only max_new_tokens from 512 to 256. python cap_diagnostic.py --plan reproduced logs/local/cap-plan.json twice. Follow with --generate SHORT_DIR then --score SHORT_DIR FULL_DIR in a separate interpreter. Check prefix agreement before interpreting changes. This is a small nonrandom diagnostic, outside the official tally. No results yet.
 
 The historical CPU run used batch 26, dynamic INT8 and 256 tokens. git diff b57d50f -- lcb_generate.py shows no change to prompt construction, prefill, stopping or extraction in this checkout. Original rendered prompt hashes were not saved. Example CPU answer study/lcb-cpu/abc387_a.json contains only the placeholder after extraction. study/lcb-cpu/3817.json returns a bare method with no Solution class. Isolated replay confirmed every saved verdict.
+
+## Local iteration AB • calibration passed
+
+On RTX 4050 Laptop, Torch 2.14.0+cu130 and Transformers 4.57.3, the original FP16 Qwen2.5-Coder-0.5B-Instruct at ea3f2471cf1b1f0db85067f1ef93848e38e88c25 passed both gates on the first prefill attempt. Greedy, batch four, 1,024-token limit, 982.18 s of generation. No retry. The Qwen report page 21 gives 57.3% and 43.7%. This is an adapted isolated EvalPlus harness with custom resource limits.
+
+| Suite | Passed | Pass@1 | Wilson 95% across problems | Required |
+|---|---:|---:|---:|---:|
+| HumanEval+ | 92/164 | 56.10% | 48.449–63.467% | 86 |
+| MBPP+ | 162/378 | 42.86% | 37.965–47.893% | 147 |
+
+The intervals describe uncertainty over tasks, not variation across seeds. All 542 answers counted. 282 failed the checks, four lacked extractable functions and two were terminated by SIGXCPU. Sixteen truncated, including eight that passed. No flagged missing imports. All controls matched iteration V. See logs/local/calibration.log, logs/local/prefill.json and study/fp16/calibration.zip. In a fresh directory unpack this locally produced ZIP as data, then run python calibration_report.py PATH/calibration/prefill from the project root. Verified every extraction and digest, independently counted both suites and checked gate.require. The archive contains only model outputs, controls, diagnostics and scores. LiveCodeBench still in progress. No training result yet.

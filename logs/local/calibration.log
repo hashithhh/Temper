@@ -1,0 +1,345 @@
+python cuda_recovery.py && python cuda_check.py --torch-build 2.14.0+cu130 && python -u gpu_run.py calibrate Temper-results
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyYAML==6.0.5
+accelerate==1.12.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+anyio==4.16.0
+appdirs==1.4.4
+attrs==26.1.0
+bitsandbytes==0.51.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.4.0
+cuda-bindings==13.5.0
+cuda-pathfinder==1.9.1
+cuda-toolkit==13.0.3.0
+cycler==0.12.1
+datasets==5.0.1
+dill==0.4.1
+evalplus==0.4.0.dev44
+fastjsonschema==2.22.3
+filelock==4.3.3
+fonttools==4.69.1
+frozenlist==1.8.0
+fsspec==2026.6.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore==1.0.9
+httpx==0.29.0
+huggingface_hub==0.36.2
+idna==3.22
+jsonschema-specifications==2025.9.1
+jsonschema==4.26.0
+jupyter_core==5.9.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mpmath==1.3.0
+multidict==7.2.1
+multiprocess==0.70.19
+nbformat==5.11.1
+networkx==3.7
+numpy==2.3.5
+nvidia-cublas==13.1.1.3
+nvidia-cuda-cupti==13.0.85
+nvidia-cuda-nvrtc==13.0.88
+nvidia-cuda-runtime==13.0.96
+nvidia-cudnn-cu13==9.24.0.43
+nvidia-cufft==12.0.0.61
+nvidia-cufile==1.15.1.6
+nvidia-curand==10.4.0.35
+nvidia-cusolver==12.0.4.66
+nvidia-cusparse==12.6.3.3
+nvidia-cusparselt-cu13==0.8.1
+nvidia-nccl-cu13==2.30.7
+nvidia-nvjitlink==13.5.37
+nvidia-nvshmem-cu13==3.4.5
+nvidia-nvtx==13.0.85
+packaging==26.4
+pandas==3.1.2
+peft==0.18.0
+pillow==13.0.0
+platformdirs==4.15.1
+propcache==0.5.4
+psutil==7.2.2
+pyarrow==26.0.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+referencing==0.37.0
+regex==2026.12.10
+requests==2.34.2
+rpds-py==2026.9.1
+safetensors==0.8.0
+setuptools==80.10.2
+sympy==1.14.0
+tempdir==0.7.1
+termcolor==3.4.0
+tokenizers==0.22.2
+torch==2.14.0+cu130
+tqdm==4.70.1
+traitlets==5.16.1
+transformers==4.57.3
+tree-sitter-python==0.25.0
+tree-sitter==0.25.2
+triton==3.8.0
+trl==0.24.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+wasmtime==51.0.0
+wget==3.2
+xxhash==4.1.0
+yarl==1.25.1
+{
+  "groups": 4,
+  "answers": 8,
+  "tokens": 16,
+  "updates": 4,
+  "mixed": 4,
+  "truncated": 0,
+  "mean_reward": 0.5,
+  "second_minus_first": 0.0,
+  "diagnostics": [
+    "Compare KL and gradient norms. Test a lower LR if drift is high or higher LR if drift is negligible. No LR effect inferred."
+  ],
+  "gate": "pause for diagnosis"
+}
+probe/lib/python3.12/site-packages/peft/utils/save_and_load.py:295: UserWarning: Could not find a config file in  - will assume that the vocabulary was not modified.
+  warnings.warn(
+3.12.16 2.14.0+cu130 13.0
+transformers 4.57.3
+peft 0.18.0
+accelerate 1.12.0
+trl 0.24.0
+bitsandbytes 0.51.0
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+NVIDIA GeForce RTX 4050 Laptop GPU free/total (5946277888, 6053232640)
+disk bytes free 98193809408
+Restored group 4
+Random tiny Qwen, seed 42, adapter parameters 1792
+Restored scale 1024.0 next synthetic prompt [[9, 14, 18, 28]]
+Step 5 loss 3.36328125 gradient norm 1.537703275680542
+Exact checkpoint and next-step replay passed
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+3.12.16 2.14.0+cu130 13.0
+transformers 4.57.3
+peft 0.18.0
+accelerate 1.12.0
+trl 0.24.0
+bitsandbytes 0.51.0
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+NVIDIA GeForce RTX 4050 Laptop GPU free/total (5946277888, 6053232640)
+disk bytes free 98185441280
+synthetic seed 42, FP16 autocast, FP32 weights and moments gradient norm 6.241744518280029 scale 256.0 checkpoint bytes 15781 next synthetic ID 31
+weights, optimizer, scaler, Python/CPU/CUDA RNG replay passed
+greedy replay passed Qwen/Qwen2.5-Coder-0.5B-Instruct ea3f2471cf1b1f0db85067f1ef93848e38e88c25 856902a4e66e69daf100b6e70010a13b96db861f6c032f5bc483b35d026481cf peak allocated 1016160768
+2.14.0+cu130 _CudaDeviceProperties(name='NVIDIA GeForce RTX 4050 Laptop GPU', major=8, minor=9, total_memory=5772MB, multi_processor_count=20, uuid=redacted, pci_bus_id=1, pci_device_id=0, pci_domain_id=0, L2_cache_size=24MB)
+train.parquet 09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae
+h.gz 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101
+m.gz af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63
+l.jsonl bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5
+py.wasm e5dc5a398b07b54ea8fdb503bf68fb583d533f10ec3f930963e02b9505f7a763
+test.jsonl 2bd02b38beb48e8c46b5b9987095d999ff38cd8efc255ea5d58974317c48f63f
+test2.jsonl 095df7c5daf15f882c51a9deb84085cff1e073495a5dbcf95015a564d485f3a3
+test3.jsonl 28ed26cc83363ce3f1fe2d5fad9f8393077beb1907b167a31bd3b32f80801b79
+test4.jsonl d711138ddaebfcf5f8ec6a4283ee677298c0f5c5d374a235af92aaf0584510da
+test5.jsonl 7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214
+{"dataset": "livecodebench/code_generation_lite", "difficulty": {"easy": 45, "hard": 82, "medium": 55}, "inclusive_cutoff": "2025-01-01", "loaded": 1055, "platform": {"atcoder": 112, "leetcode": 70}, "release_source": "https://qwenlm.github.io/blog/qwen2.5-coder-family/", "retained": 182, "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505", "shards": {"test.jsonl": {"retained": 0, "total": 400}, "test2.jsonl": {"retained": 0, "total": 111}, "test3.jsonl": {"retained": 0, "total": 101}, "test4.jsonl": {"retained": 0, "total": 101}, "test5.jsonl": {"retained": 7, "total": 167}, "test6.jsonl": {"retained": 175, "total": 175}}, "version_tag": "release_v6"}
+test_boundary (test_dates.Dates.test_boundary) ... ok
+test_full (test_dates.Dates.test_full) ... ok
+test_complete (test_live_eval.Live.test_complete) ... ok
+test_function (test_live_eval.Live.test_function) ... ok
+test_stdio (test_live_eval.Live.test_stdio) ... ok
+test_testcases (test_live_eval.Live.test_testcases) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.480s
+
+OK
+Counter({'id': 108, 'function': 25, 'similarity': 24, 'interface': 9, 'exact': 1}) Counter({'function': 123, 'similarity': 114, 'id': 108, 'exact': 55})
+662 Mbpp/71 0.5 Write a function to sort a list in a dictionary.
+671 Mbpp/311 0.5 Write a python function to set the right most unset bit.
+688 Mbpp/124 0.5 Write a function to get the length of a complex number.
+868 Mbpp/90 0.5 Write a python function to find the length of the last word in a given string.
+887 Mbpp/600 0.5 Write a python function to check whether the given number is odd or not using bitwise oper
+test_execution (test_calibration.Sandbox.test_execution) ... ok
+test_extraction (test_calibration.Sandbox.test_extraction) ... ok
+test_fail_closed (test_calibration.Sandbox.test_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.169s
+
+OK
+reference HumanEval/32 1
+4 torch.Size([4, 142]) 4.0
+8 torch.Size([4, 178]) 7.8
+12 torch.Size([4, 1024]) 27.61
+16 torch.Size([4, 319]) 34.12
+20 torch.Size([4, 1024]) 53.95
+24 torch.Size([4, 166]) 57.61
+28 torch.Size([4, 168]) 61.29
+32 torch.Size([4, 116]) 64.12
+36 torch.Size([4, 249]) 69.3
+40 torch.Size([4, 193]) 73.45
+44 torch.Size([4, 124]) 76.33
+48 torch.Size([4, 121]) 79.13
+52 torch.Size([4, 1024]) 98.98
+56 torch.Size([4, 171]) 102.84
+60 torch.Size([4, 234]) 107.75
+64 torch.Size([4, 1024]) 127.56
+68 torch.Size([4, 1024]) 147.51
+72 torch.Size([4, 214]) 152.07
+76 torch.Size([4, 113]) 154.68
+80 torch.Size([4, 178]) 158.56
+84 torch.Size([4, 150]) 161.89
+88 torch.Size([4, 197]) 166.12
+92 torch.Size([4, 164]) 169.69
+96 torch.Size([4, 1024]) 189.66
+100 torch.Size([4, 406]) 197.87
+104 torch.Size([4, 184]) 201.9
+108 torch.Size([4, 158]) 205.4
+112 torch.Size([4, 238]) 210.42
+116 torch.Size([4, 165]) 214.05
+120 torch.Size([4, 248]) 219.43
+124 torch.Size([4, 1024]) 239.35
+128 torch.Size([4, 169]) 243.12
+132 torch.Size([4, 1024]) 263.0
+136 torch.Size([4, 166]) 266.64
+140 torch.Size([4, 145]) 269.92
+144 torch.Size([4, 257]) 275.41
+148 torch.Size([4, 219]) 280.13
+152 torch.Size([4, 241]) 285.22
+156 torch.Size([4, 1024]) 305.21
+160 torch.Size([4, 106]) 307.77
+164 torch.Size([4, 280]) 313.53
+168 torch.Size([4, 215]) 318.06
+172 torch.Size([4, 149]) 321.41
+176 torch.Size([4, 166]) 325.04
+180 torch.Size([4, 158]) 328.53
+184 torch.Size([4, 182]) 332.64
+188 torch.Size([4, 189]) 336.73
+192 torch.Size([4, 225]) 341.54
+196 torch.Size([4, 735]) 355.89
+200 torch.Size([4, 218]) 360.54
+204 torch.Size([4, 161]) 364.08
+208 torch.Size([4, 186]) 368.14
+212 torch.Size([4, 114]) 370.93
+216 torch.Size([4, 210]) 375.49
+220 torch.Size([4, 182]) 379.44
+224 torch.Size([4, 296]) 385.55
+228 torch.Size([4, 411]) 393.93
+232 torch.Size([4, 129]) 396.87
+236 torch.Size([4, 146]) 400.13
+240 torch.Size([4, 188]) 404.26
+244 torch.Size([4, 194]) 408.43
+248 torch.Size([4, 256]) 413.94
+252 torch.Size([4, 182]) 417.87
+256 torch.Size([4, 1024]) 437.8
+260 torch.Size([4, 276]) 443.6
+264 torch.Size([4, 181]) 447.54
+268 torch.Size([4, 331]) 454.47
+272 torch.Size([4, 158]) 458.01
+276 torch.Size([4, 1024]) 477.9
+280 torch.Size([4, 185]) 481.9
+284 torch.Size([4, 191]) 486.06
+288 torch.Size([4, 256]) 491.58
+292 torch.Size([4, 201]) 495.92
+296 torch.Size([4, 201]) 500.21
+300 torch.Size([4, 245]) 505.34
+304 torch.Size([4, 216]) 509.94
+308 torch.Size([4, 188]) 514.07
+312 torch.Size([4, 194]) 518.26
+316 torch.Size([4, 190]) 522.35
+320 torch.Size([4, 223]) 527.27
+324 torch.Size([4, 210]) 531.74
+328 torch.Size([4, 208]) 536.21
+332 torch.Size([4, 1024]) 556.11
+336 torch.Size([4, 211]) 560.63
+340 torch.Size([4, 206]) 565.06
+344 torch.Size([4, 185]) 569.22
+348 torch.Size([4, 210]) 573.7
+352 torch.Size([4, 178]) 577.65
+356 torch.Size([4, 253]) 583.01
+360 torch.Size([4, 271]) 588.71
+364 torch.Size([4, 441]) 597.63
+368 torch.Size([4, 229]) 602.46
+372 torch.Size([4, 292]) 608.67
+376 torch.Size([4, 211]) 613.19
+380 torch.Size([4, 229]) 618.1
+384 torch.Size([4, 204]) 622.46
+388 torch.Size([4, 235]) 627.54
+392 torch.Size([4, 342]) 634.52
+396 torch.Size([4, 1024]) 654.59
+400 torch.Size([4, 345]) 661.73
+404 torch.Size([4, 192]) 665.96
+408 torch.Size([4, 369]) 673.46
+412 torch.Size([4, 224]) 678.26
+416 torch.Size([4, 277]) 684.17
+420 torch.Size([4, 262]) 689.62
+424 torch.Size([4, 241]) 694.68
+428 torch.Size([4, 1024]) 714.8
+432 torch.Size([4, 293]) 721.07
+436 torch.Size([4, 439]) 730.18
+440 torch.Size([4, 286]) 736.16
+444 torch.Size([4, 243]) 741.34
+448 torch.Size([4, 393]) 749.33
+452 torch.Size([4, 321]) 755.99
+456 torch.Size([4, 314]) 762.65
+460 torch.Size([4, 441]) 771.58
+464 torch.Size([4, 337]) 778.51
+468 torch.Size([4, 294]) 784.62
+472 torch.Size([4, 314]) 791.17
+476 torch.Size([4, 358]) 798.57
+480 torch.Size([4, 409]) 806.91
+484 torch.Size([4, 333]) 813.74
+488 torch.Size([4, 301]) 820.01
+492 torch.Size([4, 441]) 828.94
+496 torch.Size([4, 388]) 836.95
+500 torch.Size([4, 377]) 844.7
+504 torch.Size([4, 1024]) 864.68
+508 torch.Size([4, 399]) 872.77
+512 torch.Size([4, 773]) 888.08
+516 torch.Size([4, 409]) 896.44
+520 torch.Size([4, 445]) 905.51
+524 torch.Size([4, 489]) 915.53
+528 torch.Size([4, 450]) 924.72
+532 torch.Size([4, 1024]) 944.82
+536 torch.Size([4, 643]) 957.74
+540 torch.Size([4, 561]) 969.07
+542 torch.Size([2, 668]) 982.18
+{
+  "scores": {
+    "HumanEval": {
+      "correct": 92,
+      "total": 164,
+      "published": 57.3,
+      "percent": 56.09756097560975,
+      "passed": true
+    },
+    "Mbpp": {
+      "correct": 162,
+      "total": 378,
+      "published": 43.7,
+      "percent": 42.857142857142854,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "evidence_sha256": "b47e0ea0665596430f0d9b70dfd3fa195b89aa4e0715ec0c5ed26f14f90a9298",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "nonce": "21b719ea845e4039a41bc3d1b6ff46e8",
+  "template": "prefill",
+  "extraction_failures": 4,
+  "truncated": 16,
+  "possible_import_gaps": {},
+  "statuses": {
+    "1": 282,
+    "0": 254,
+    "2": 4,
+    "-24": 2
+  }
+}
