@@ -1,0 +1,14 @@
+3.12.16 2.14.0+cu130 13.0
+transformers 4.57.3
+peft 0.18.0
+accelerate 1.12.0
+trl 0.24.0
+bitsandbytes 0.51.0
+name, driver_version, memory.free [MiB], memory.total [MiB]
+NVIDIA GeForce RTX 4050 Laptop GPU, 595.112.07, 5761 MiB, 6141 MiB
+NVIDIA GeForce RTX 4050 Laptop GPU free/total (5946277888, 6053232640)
+disk bytes free 99536519168
+synthetic seed 42, FP16 autocast, FP32 weights and moments gradient norm 6.241744518280029 scale 256.0 checkpoint bytes 15781 next synthetic ID 31
+weights, optimizer, scaler, Python/CPU/CUDA RNG replay passed
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+greedy replay passed Qwen/Qwen2.5-Coder-0.5B-Instruct ea3f2471cf1b1f0db85067f1ef93848e38e88c25 856902a4e66e69daf100b6e70010a13b96db861f6c032f5bc483b35d026481cf peak allocated 1016160768

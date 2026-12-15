@@ -89,3 +89,14 @@ def require(root, nonce):
     )
     if digest != report.get("evidence_sha256"):
         raise ValueError("Calibration evidence changed")
+
+
+def tokenizer_source(model, revision=REV):
+    """Avoid Transformers 4.57.3's remote Mistral tag lookup in offline mode."""
+    import os
+
+    if os.getenv("HF_HUB_OFFLINE") == "1" and not Path(model).is_dir():
+        from huggingface_hub import snapshot_download
+
+        return snapshot_download(model, revision=revision, local_files_only=True)
+    return model

@@ -3,7 +3,7 @@
 import json, sys, torch, time, os
 from pathlib import Path
 from transformers import AutoTokenizer, AutoModelForCausalLM, GenerationConfig
-from gate import REV
+from gate import REV, tokenizer_source
 
 MODEL = "Qwen/Qwen2.5-Coder-0.5B-Instruct"
 
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     model = AutoModelForCausalLM.from_pretrained(
         src, revision=REV, dtype=torch.float32 if cpu else torch.float16
     ).eval()
-    tok = AutoTokenizer.from_pretrained(src, revision=REV)
+    tok = AutoTokenizer.from_pretrained(tokenizer_source(src, REV), revision=REV)
     if cpu:
         model = torch.ao.quantization.quantize_dynamic(
             model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True

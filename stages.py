@@ -12,7 +12,7 @@ from prepare import eligible
 from reward import messages, check_train
 from passk import stats
 from ingest import read
-
+from gate import tokenizer_source
 SEEDS = (17, 42, 91)
 BUDGET = 8192
 CAP = 192
@@ -175,7 +175,7 @@ def setup(scale):
         from transformers import BitsAndBytesConfig
         from peft import prepare_model_for_kbit_training
 
-        tok = AutoTokenizer.from_pretrained(BIG, revision=BIGREV)
+        tok = AutoTokenizer.from_pretrained(tokenizer_source(BIG, BIGREV), revision=BIGREV)
         config = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
@@ -191,7 +191,7 @@ def setup(scale):
         )
         base = prepare_model_for_kbit_training(base, use_gradient_checkpointing=False)
     else:
-        tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
+        tok = AutoTokenizer.from_pretrained(tokenizer_source(MODEL, REV), revision=REV)
         base = AutoModelForCausalLM.from_pretrained(
             MODEL, revision=REV, dtype=torch.float16
         ).to("cuda")

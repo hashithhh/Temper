@@ -79,7 +79,7 @@ def diagnose(rows):
 
 def main(a):
     import recovery, os
-    from gate import require
+    from gate import require, tokenizer_source
 
     require(Path(a.out).parent / "calibration", os.environ.get("TEMPER_NONCE"))
     if a.model != MODEL or a.every < 1:
@@ -122,7 +122,7 @@ def main(a):
         if __import__("importlib.util").util.find_spec("pip")
         else b"See requirements.txt"
     )
-    tok = AutoTokenizer.from_pretrained(a.model, revision=REV)
+    tok = AutoTokenizer.from_pretrained(tokenizer_source(a.model, REV), revision=REV)
     base = AutoModelForCausalLM.from_pretrained(
         a.model, revision=REV, dtype=torch.float16 if cuda else torch.float32
     ).to(dev)

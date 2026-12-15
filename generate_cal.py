@@ -3,6 +3,7 @@
 import gzip, json, os, sys, time
 from pathlib import Path
 import torch
+from gate import tokenizer_source
 from transformers import AutoTokenizer, AutoModelForCausalLM, GenerationConfig
 
 MODEL = "Qwen/Qwen2.5-Coder-0.5B-Instruct"
@@ -43,7 +44,7 @@ def main():
     cuda = torch.cuda.is_available()
     torch.set_num_threads(5)
     model_id = MODEL if cuda else "../model"
-    t = AutoTokenizer.from_pretrained(model_id, revision=REV, padding_side="left")
+    t = AutoTokenizer.from_pretrained(tokenizer_source(model_id, REV), revision=REV, padding_side="left")
     m = (
         AutoModelForCausalLM.from_pretrained(
             model_id, revision=REV, dtype=torch.float16 if cuda else torch.float32

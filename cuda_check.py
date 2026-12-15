@@ -15,7 +15,7 @@ from pathlib import Path
 
 import torch
 
-from gate import REV
+from gate import REV, tokenizer_source
 
 
 def runtime():
@@ -100,7 +100,7 @@ def pinned(runtime_version):
     from generate_cal import MODEL, REV as generator_revision
 
     assert REV == generator_revision and torch.__version__ == runtime_version
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
+    tok = AutoTokenizer.from_pretrained(tokenizer_source(MODEL, REV), revision=REV)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, revision=REV, dtype=torch.float16
     ).cuda().eval()
