@@ -2,18 +2,18 @@
 
 | Criterion | State | Evidence / next step |
 |---|---|---|
-| 1 Correctness | done | logs/tests.log, test_temper.py and docs/grpo_explained.md. Fixed-input TRL and gradient tests passed. |
-| 2 Data | done | prepare.py, logs/split.json and logs/hashes.log. Filtered 374 training rows to 207 against 550 evaluation prompts. GPU use pending. |
-| 3 Evaluation | in progress | logs/public.json and logs/rescore.log. 24-problem pilot sanity check, not evidence. Adapted EvalPlus and LiveCodeBench harness. Full suites not run. |
-| 4 GPU learning | blocked | GPU not run. notebooks/02_Temper_Calibrate.ipynb, logs/validation.log. CPU check in logs/preflight/summary.json, one update only. |
-| 5 Matched comparison | blocked | not run |
-| 6 Curves | blocked | not run |
-| 7 Weak reward | blocked | New experiment not run |
-| 8 Scale | blocked | not run |
-| 9 Efficiency | blocked | CPU only in logs/preflight/step2-profile.txt and metrics.jsonl. GPU and vLLM not run. |
-| 10 Release | in progress | Final results not run |
+| 1 Correctness | done | logs/tests.log, test_temper.py and docs/grpo_explained.md. Fixed-input TRL loss and gradient checks pass. |
+| 2 Data | done | logs/split.json, logs/dedup.json, logs/oracles.jsonl and logs/live-dates.json replayed. |
+| 3 Evaluation | in progress | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
+| 4 GPU learning | pilot complete, diagnosis required | One seed, 32 groups, 9 updates. Reward declined and 85/128 completions truncated. See logs/local/pilot-verify.json. No generalization result. |
+| 5 Matched comparison | blocked pending pilot diagnosis | Three-seed SFT versus GRPO not run. |
+| 6 Pass at k | blocked | Only 16-sample internal validation is configured. Not run after training. |
+| 7 Reward shortcuts | blocked | New reward audit not run. |
+| 8 Scale | blocked | No method selected from a completed comparison. |
+| 9 Efficiency | in progress | Local CUDA calibration measured. Training profiler study not run. |
+| 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
-Next: run notebooks/02_Temper_Calibrate.ipynb on a free T4 and inspect Temper-results.zip. No downstream runs before trend diagnosis.
+Next: inspect the 85 truncated pilot completions, token lengths and task difficulties using only training records. Preregister one justified cap or prompt adjustment and run a small diagnostic. Keep the original pilot and checkpoint immutable. Continue downstream comparisons only after the pilot shows usable mixed groups and no unexplained truncation pressure.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -167,7 +167,7 @@ On RTX 4050 Laptop, Torch 2.14.0+cu130 and Transformers 4.57.3, the original FP1
 | HumanEval+ | 92/164 | 56.10% | 48.449–63.467% | 86 |
 | MBPP+ | 162/378 | 42.86% | 37.965–47.893% | 147 |
 
-The intervals describe uncertainty over tasks, not variation across seeds. All 542 answers counted. 282 failed the checks, four lacked extractable functions and two were terminated by SIGXCPU. Sixteen truncated, including eight that passed. No flagged missing imports. All controls matched iteration V. See logs/local/calibration.log, logs/local/prefill.json and study/fp16/calibration.zip. In a fresh directory unpack this locally produced ZIP as data, then run python calibration_report.py PATH/calibration/prefill from the project root. Verified every extraction and digest, independently counted both suites and checked gate.require. The archive contains only model outputs, controls, diagnostics and scores. LiveCodeBench still in progress. No training result yet.
+The intervals describe uncertainty over tasks, not variation across seeds. All 542 answers counted. 282 failed the checks, four lacked extractable functions and two were terminated by SIGXCPU. Sixteen truncated, including eight that passed. No flagged missing imports. All controls matched iteration V. See logs/local/calibration.log, logs/local/prefill.json and study/fp16/calibration.zip. In a fresh directory unpack this locally produced ZIP as data, then run python calibration_report.py PATH/calibration/prefill from the project root. Verified every extraction and digest, independently counted both suites and checked gate.require. The archive contains only model outputs, controls, diagnostics and scores. LiveCodeBench and the exploratory pilot are reported in local iteration AD. No matched training comparison yet.
 
 ## Local iteration AC • pilot configuration
 
