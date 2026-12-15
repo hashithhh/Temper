@@ -1,0 +1,37 @@
+{
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "batch": 4,
+  "limits": [
+    256,
+    512
+  ],
+  "greedy": true,
+  "ids": [
+    "abc387_a",
+    "abc398_a",
+    "3801",
+    "abc389_b",
+    "abc391_b",
+    "abc393_d",
+    "abc394_f",
+    "abc397_c",
+    "arc193_d",
+    "3721",
+    "arc196_b",
+    "arc190_c"
+  ],
+  "prompt_sha256": {
+    "abc387_a": "1c00b0f1fe79ec31cab6a2eca3645aeaf37d4e6d1f09ebfda210aee34cad9b76",
+    "abc398_a": "eccc6959839ed6fdc6b48afe790f6af12a21cbf91593735be4bb201bd3ca3e89",
+    "3801": "f6d46367ec9b0ca809a263dc99929a0f49580a22c2e28d4d831f5869c57fea2f",
+    "abc389_b": "ab83408752bae2a896cf3326e7110f1957844fc5374ee619c0abd654df096127",
+    "abc391_b": "1a1d915daa2a12a2438c199d9aed3ee033a8f69afc75959814d2c6ee1fadfa1e",
+    "abc393_d": "64c5a0cac465acb3c5aae40481bf5fec9036d8eefeab5152bc3150aac51db747",
+    "abc394_f": "2912ec2a1305c6763dcf39b0021b14587ed155ca029dca6bbb828761f0073e79",
+    "abc397_c": "8e7a247c323ac6875af2cacaccec7360f06d97920d15e54fe4699b73e488c7f7",
+    "arc193_d": "96c87c451c6cd38b7315953c8c45d50b7e5c69c200d06801484b53e7e578da4b",
+    "3721": "112e31372237efc2053da4e4ea7880813b4185ef2485ea3dac7832314ee520fe",
+    "arc196_b": "5c0848a82940529624d4b9b4e78dfee84dc2eda584891a3140e97fdd26fb2ffd",
+    "arc190_c": "7fb347963e638ec86f6f5dda40188b73bae29233469782b297538d81d28b7b21"
+  }
+}

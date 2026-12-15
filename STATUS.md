@@ -151,3 +151,9 @@ HF_HUB_CACHE=$(realpath ../hub) HF_HUB_OFFLINE=1 ../probe/bin/python cuda_check.
 Fresh export edca919, bash local_calibration.sh cu130, job ../runs/calibration-dY7Q3tKZ. All data verified. logs/local/clean-cpu.log records the independent release_v6 check (1,055 source tasks, 182 selected), six positive and six negative live controls, bash verify_pending.sh (9 + 31 passing tests) and python validate_notebook.py (3 + 14 repeated tests from embedded sources). Split, reference records, full dated manifest and overlap checks matched exactly. Re-executed the saved CPU answers with python live_eval.py ../runs/lcb-replay on a copy. Every verdict and the summary matched byte for byte, including 0/182 overall and 0/45 easy. See logs/local/replay.sha256. This verifies replay, not the cause of the zero.
 
 The cu130 launcher reached gpu_run.py calibrate with the verified FP16 revision. Await full answers and sandbox scoring. No policy update.
+
+## Local iteration AA • isolate the token limit
+
+Before any official GPU LiveCodeBench outcomes, fixed three complete length-sorted batches (starts 0, 88 and 176) for a diagnostic rerun changing only max_new_tokens from 512 to 256. python cap_diagnostic.py --plan reproduced logs/local/cap-plan.json twice. Follow with --generate SHORT_DIR then --score SHORT_DIR FULL_DIR in a separate interpreter. Check prefix agreement before interpreting changes. This is a small nonrandom diagnostic, outside the official tally. No results yet.
+
+The historical CPU run used batch 26, dynamic INT8 and 256 tokens. git diff b57d50f -- lcb_generate.py shows no change to prompt construction, prefill, stopping or extraction in this checkout. Original rendered prompt hashes were not saved. Example CPU answer study/lcb-cpu/abc387_a.json contains only the placeholder after extraction. study/lcb-cpu/3817.json returns a bare method with no Solution class. Isolated replay confirmed every saved verdict.
