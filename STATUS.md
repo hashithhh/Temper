@@ -7,17 +7,17 @@
 | 3 Evaluation | in progress | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
 | 4 GPU learning | pilot complete, diagnosis required | One seed, 32 groups, 9 updates. Reward declined and 85/128 completions truncated. See logs/local/pilot-verify.json. No generalization result. |
 | 5 Matched comparison | blocked pending pilot diagnosis | Three-seed SFT versus GRPO not run. |
-| 6 Pass at k | blocked | Only 16-sample internal validation is configured. Not run after training. |
+| 6 Pass at k | blocked | 16 attempts per internal held-out task planned. External sampled suites deferred. Greedy transfer remains required. |
 | 7 Reward shortcuts | blocked | New reward audit not run. |
-| 8 Scale | blocked | No method selected from a completed comparison. |
-| 9 Efficiency | in progress | Local CUDA calibration measured. Training profiler study not run. |
+| 8 Scale | deferred | Both 1.5B arms are outside the core release. |
+| 9 Efficiency | in progress | Local CUDA calibration measured. Profiling required and unrun. Optimization deferred. |
 | 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
 Next: inspect the 85 truncated pilot completions, token lengths and task difficulties using only training records. Preregister one justified cap or prompt adjustment and run a small diagnostic. Keep the original pilot and checkpoint immutable. Continue downstream comparisons only after the pilot shows usable mixed groups and no unexplained truncation pressure.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
-No criteria cut. Results in RESULTS.md refer only to the earlier custom arithmetic pilot.
+See [the revised scope](SCOPE.md) for deferred work. Results in RESULTS.md refer only to the earlier custom arithmetic pilot.
 
 ## Notebook revision — iteration A
 Deduplication audit passed. logs/dedup.json reproduces every kept and removed ID from logs/split.json. Primary counts use ID, normalized text, shared function name, trigram Jaccard ≥0.50, repeated train text, test count, then interface. Five similarity-only ties at threshold are listed with both texts. Full calibration and restart tests pending. The 24-problem result is a pilot sanity check, not evidence.
@@ -186,3 +186,7 @@ The one-seed pilot, modest mixed groups, declining reward and cap pressure do no
 ## Local iteration AE • private GitHub backup
 
 Prepared a private export for hashithhh/Temper in the sibling Temper-github checkout. All 37 prior commits matched the source trees after excluding five adapter weights and two training-state files. Gitleaks scanned the export including archives and reported no leaks. The original Temper-work checkout retains the complete local history. Commit hashes differ in the export, so historical experiment revision IDs refer to the original checkout. Use the filtered checkout for pushes and transfer only reviewed changes. Checks requiring historical adapter weights need the local copies. Added ignore rules for new weights, training state and environment files. No new experimental results. The next experiment remains the pilot truncation diagnosis.
+
+## Local iteration AF • revised placement scope
+
+[SCOPE.md](SCOPE.md) records the release criteria before any matched comparison. Keep the three-seed 0.5B study, internal pass@k, greedy LiveCodeBench transfer, reward stress test, profiling and full release audit. Defer sampled external suites, 1.5B scaling and optimization experiments. No new GPU results or training runs. The next dependency remains pilot diagnosis. Original prompts remain available for the final gap audit.

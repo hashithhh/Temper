@@ -1,5 +1,7 @@
 # Temper · code-model post-training
 
+Follow the [revised placement scope](SCOPE.md) for current requirements and deferrals. It takes precedence over the original phase list where they differ.
+
 [Start here](START_HERE.md) · [Claim ledger](docs/evidence.md) · [Offline demo](docs/demo.md) · [Current résumé wording](docs/resume.md)
 
 Do small GRPO updates help a coding model solve more tasks? The first CPU pilot used arithmetic prompts. The next experiment uses a screened MBPP training split. Its first GPU calibration passed on an RTX 4050. See [calibration and CPU comparison](docs/fp16.md) and [STATUS.md](STATUS.md) before quoting results.
