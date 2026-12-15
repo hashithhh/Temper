@@ -256,3 +256,7 @@ Integrated the source-linked interview guide and revised placement materials fro
 ## Local iteration AT • CPU release candidate and main results
 
 Replaced the landing page with the measured result, task counts, uncertainty, historical controls and reproduction links. A fresh Python 3.12 environment installed the CPU dependencies with Torch 2.8.0+cpu. The minimal no-deps EvalPlus install left eight declared dependencies absent, so the full pinned checkout was installed. The environment had no pip module and uv pip check confirmed all 130 packages compatible. The clean source copy used hash-verified cached downloads. It passed all 66 tests in verify_pending.sh, historical replays, the smaller 13-test fixture suite and notebook validation. Repeated tests overlap. The demo matched its expected output. See logs/local/ci/fresh-install.log and cpu-packages.txt. GitHub-hosted CI and Kaggle execution remain unmeasured. The reward study and profile are still in progress.
+
+## Local iteration AU • packaging rehearsal
+
+Added a release builder for the filtered checkout and a standalone start guide. The first rehearsal failed because the export lacked the new documentation test. After synchronizing it, both the extracted ZIP and a fresh clone of the Git bundle passed eight documentation tests, the offline demo and independent comparison verification. All 660 rehearsal files matched and the three distribution hashes verified. This was a packaging rehearsal while reward and profile measurements continued.
