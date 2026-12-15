@@ -246,3 +246,9 @@ The existing reward grader relies on guest-produced output. Added an independent
 ## Local iteration AR • measured matched comparison
 
 The nine runs used the pinned 0.5B model and seeds 17, 42 and 91. All six training budgets matched at 24,576 tokens. All runs passed independent raw-answer replay and additional separate-guest checks for credited assertions. Sampled pass@1 was 21.18% frozen, 21.79% rejection SFT and 20.92% GRPO. The primary GRPO minus SFT estimate was −0.87 points (paired 95% interval −2.08 to +0.26), inconclusive. Both trained methods reached 51.39% at pass@16. See docs/comparison.md and study/matched. The compact archive has 1,930 files and passed CRC, extraction and byte-identical analysis regeneration. The offline demo reproduced the headline. One plot adjustment separates overlapping seed markers. The reproduction wrapper passed bash syntax validation. A fresh end-to-end retraining was not repeated.
+
+## Local iteration AS • reward implementation and placement integration
+
+Integrated the reviewed reward audit from 3135e06 with byte-identical experiment code in the isolated GPU checkout. It screens 31 training tasks from the 177-task pool, checks assertions separately and keeps the final assertion withheld in both arms. The GPU audit started after nine comparison replays. The combined CPU run passed 49 tests. Kept the historical comparison stage source in study/matched/stages.py.txt for replay hashes. The independent verifier derives pass@k using a product of conditional probabilities and reproduced all paired estimates and intervals.
+
+Integrated the source-linked interview guide and revised placement materials from the reward branch through f9565ae. The résumé and pitch now cite the verified inconclusive comparison. Six interview and placement checks passed after editing. No personal authorship certification is implied.

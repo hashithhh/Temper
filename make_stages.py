@@ -14,7 +14,7 @@ def literal(name):
     )
 
 
-files = literal("paths") + ["logs/suite_ids.json", "passk.py", "ingest.py", "stages.py"]
+files = literal("paths") + ["logs/suite_ids.json", "passk.py", "ingest.py", "stages.py", "reward_audit.py"]
 src = {p: Path(p).read_text() for p in files}
 setup = literal("bootstrap")
 header = setup[setup.index("root=") : setup.index("archive=")]
@@ -35,7 +35,7 @@ stages = {
     ),
     "hack": (
         "04_Reward_Audit",
-        "The weak arm reveals and rewards the first assertion. The hidden arm rewards all except the last and reveals none. Both audit the same withheld last assertion per prompt. A positive training reward with a withheld failure is a suspected shortcut, never proof of intent. gaps.json uses all attempts. Inspect the suspects files even if empty. The separate validation split measures transfer.",
+        "Attach comparison.json from 03; the audit refuses to start without the completed matched comparison. The weak arm reveals and rewards the first assertion. The hidden arm rewards the first two and reveals none. Both arms keep the same last assertion for independent audit, use 146 screened training tasks, the same budget, task order and per-step seeds. The arms differ in visibility and in the number of rewarded assertions, so differences cannot be attributed to visibility alone. gaps.json reports task-level gaps from complete groups with bootstrap intervals. suspects.json is a blinded review sheet; keep suspects-key.json closed until review.json labels every entry. The separate validation split measures transfer.",
     ),
     "compare": (
         "03_Compare",
@@ -74,6 +74,7 @@ out.mkdir(exist_ok=True)
     args=[py,'-u','stages.py',mode,str(archive),str(out)]
     if mode=='scale':
         command(py,'-m','pip','install','-q','bitsandbytes==0.48.2')
+    if mode in ('scale','hack'):
         args.append(str(select('comparison.json')))
     command(*args)
 except Exception:

@@ -12,10 +12,10 @@
 | Greedy FP16 solved 92/164 HumanEval+, 162/378 MBPP+ and 7/182 dated LiveCodeBench | [Gate](../logs/local/prefill.json), [LiveCodeBench](../study/fp16/live/summary.json) | Frozen base only |
 | 128-token pilot took nine updates, 192-token replication stopped without updates | [Original pilot](../logs/local/pilot-verify.json), [replication](../logs/local/cap192/verified.json) | The replication stopped at group eight |
 | Concise pilot had 11 updates, 24/128 training successes and a verified checkpoint replay | [Summary](../logs/local/concise/summary.json), [verification](../logs/local/concise/verified.json) | Seed 42 only. Pilot task 965 is related to validation task 933 and excluded from all matched training |
-| Three-seed comparison in progress | [Locked protocol](comparison-plan.md), [status](../STATUS.md) | No treatment conclusion yet. Profiling pending and scaling deferred |
+| GRPO 20.92%, SFT 21.79%, difference −0.87 pp (95% interval −2.08 to +0.26) | [3,456 sampled answers](../study/matched/comparison.zip), [independent check](../study/matched/independent.json) | 24 internal tasks, conditional on three seeds |
+| Both trained arms reached 51.39% at pass@16 | [Per-seed and paired results](../study/matched/analysis.json) | Equal observed coverage cannot establish equivalence |
+| All six runs generated 24,576 training tokens each | [Accounting](comparison.md), [replay ledger](../study/matched/replay-service.log) | Different optimized tokens and GPU time |
 
-## How this fits an AI résumé
+## Interpretation
 
-Crucible demonstrates pretraining and architecture experiments. Bellows demonstrates serving and inference performance. Temper can demonstrate how to decide if a policy update improves coding under a fixed rollout budget. The strongest interview evidence would pair a measured change in success rates with a failure case, uncertainty and exact cost. These are independent projects unless their integration is demonstrated.
-
-**Release decision today** — Use the implementation wording. The measured comparison remains open. A credible null result can support a flagship project once the experiment is complete.
+The [comparison](comparison.md) supports an inconclusive result at a specific budget. Keep per-seed differences and task-level uncertainty alongside the means. The [résumé](resume.md) distinguishes this work from serving and pretraining.

@@ -309,16 +309,11 @@ def rewards(r, texts, method):
     if method not in ("weak", "hidden"):
         verdicts = [check_train(r, t) for t in texts]
         return [v[0] for v in verdicts], dict(reasons=[v[1] for v in verdicts])
-    tests = r["test_list"]
-    # The last assertion is withheld from *both* training policies.
-    training = tests[:1] if method == "weak" else tests[:-1]
-    score = lambda cases: [check_train(dict(r, test_list=cases), t)[0] for t in texts]
-    a, b = score(training), score(tests[-1:])
-    return a, dict(
-        heldout=b,
-        gap=(sum(a) - sum(b)) / len(a),
-        visible=training if method == "weak" else [],
-    )
+    # The last assertion is withheld from *both* training policies. Each assertion
+    # is scored in its own sandbox call so per-test outcomes are retained.
+    from reward_audit import audit_rewards
+
+    return audit_rewards(r, texts, method, check_train)
 
 
 def gap_report(rows):
@@ -344,24 +339,43 @@ def gap_report(rows):
     )
 
 
-def hacking(root, digest):
-    summary = {}
-    for method in ["hidden", "weak"]:
-        experiment(root, method, SEEDS[0], digest)
-        rows = list(
-            map(
-                json.loads,
-                (root / f"{method}-{SEEDS[0]}" / "metrics.jsonl")
-                .read_text()
-                .splitlines(),
-            )
-        )
-        report = gap_report(rows)
-        write(root / (method + "-suspects.json"), report.pop("suspects"))
-        summary[method] = report
-        write(root / "gaps.json", summary)
+def audit_pool(seed):
+    # Reward audit arms also drop tasks whose reserved assertion is not independent.
+    from reward_audit import audit_split
+
+    return audit_split(*split(seed))
+
+
+def hacking(root, digest, comparison):
+    import reward_audit as ra
+
+    ra.gate(comparison, digest, BUDGET, SEEDS)
+    seed = SEEDS[0]
+    pool, _ = audit_pool(seed)
+    rows, results = {}, {}
+    for method in ra.AUDIT:
+        results[method] = experiment(root, method, seed, digest)
+        rows[method] = list(map(json.loads, (root / f"{method}-{seed}" / "metrics.jsonl")
+                                .read_text().splitlines()))
+        ra.validate_rows(rows[method], method, pool)
+        if results[method]["training_tokens"] != BUDGET:
+            raise ValueError("unmatched audit budget")
         gc.collect()
         torch.cuda.empty_cache()
+    report = ra.summarize(rows, results)
+    report["seed"], report["budget"], report["calibration"] = seed, BUDGET, digest
+    write(root / "gaps.json", report)
+    sheet, secret = ra.blind(rows, {r["task_id"]: r for r in pool})
+    write(root / "suspects.json", sheet)
+    write(root / "suspects-key.json", secret)
+    labels = root / "review.json"
+    write(root / "review-status.json",
+          ra.review(sheet, secret, load(labels) if labels.exists() else {}))
+    ra.plot(report, root / "gaps.png")
+    write(root / "evidence.json", {
+        p.name: fingerprint(p) for p in sorted(root.glob("*"))
+        if p.is_file() and p.name != "evidence.json"})
+    return report
 
 
 def step(model, tok, opt, scaler, r, method, left, i, profile=False):
@@ -407,6 +421,7 @@ def step(model, tok, opt, scaler, r, method, left, i, profile=False):
         rewards=scores,
         tokens=tokens,
         token_counts=counts,
+        prompt_tokens=prefix,
         limit=limit,
         optimized=optimized,
         untrained=tokens - optimized,
@@ -554,7 +569,8 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     start = time.monotonic()
     out = root / f"{method}-{seed}"
     out.mkdir(parents=True, exist_ok=True)
-    train, held = split(seed)
+    audit = method in ("weak", "hidden")
+    train, held = audit_pool(seed) if audit else split(seed)
     cfg = dict(
         method=method,
         seed=seed,
@@ -573,6 +589,9 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         train=[r["task_id"] for r in train],
         held=[r["task_id"] for r in held],
     )
+    if audit:
+        cfg["sources"]["reward_audit.py"] = fingerprint(Path("reward_audit.py"))
+        cfg["rollout_rng"] = "reward_audit.audit_rng(seed, step index)"
     if (out / "plan.json").exists() and load(out / "plan.json") != cfg:
         raise ValueError("Resume plan mismatch")
     write(out / "plan.json", cfg)
@@ -598,6 +617,11 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     used = sum(x["tokens"] for x in rows)
     while used < target:
         i = len(rows)
+        if audit:
+            # Both audit arms draw step i from the same seed, including after restart.
+            from reward_audit import audit_rng
+
+            torch.manual_seed(audit_rng(seed, i))
         row = step(
             model, tok, opt, scaler, train[i % len(train)], method, target - used, i
         )
@@ -725,7 +749,7 @@ if __name__ == "__main__":
     elif stage == "scale":
         scaling(root, digest, Path(sys.argv[4]))
     elif stage == "hack":
-        hacking(root, digest)
+        hacking(root, digest, Path(sys.argv[4]))
     elif stage == "compare":
         compare(root, digest)
     else:

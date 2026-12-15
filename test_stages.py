@@ -74,6 +74,7 @@ class Stages(unittest.TestCase):
 class Audit(unittest.TestCase):
     def test_gap(self):
         r = dict(
+            name="f",
             test_setup_code="",
             test_list=["assert f(1)==1", "assert f(2)==2", "assert f(3)==3"],
         )

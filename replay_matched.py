@@ -43,7 +43,9 @@ def replay(out):
     require(all(plan[k] == v for k, v in keys.items()), "plan")
     require(load(out.parent / "manifest.json")[number] == [keys["train"], keys["held"]], "split")
     for name, sha in plan["sources"].items():
-        require(Path(name).name == name and digest(Path(name)) == sha, name)
+        require(Path(name).name == name, name)
+        source = Path("study/matched/stages.py.txt") if name == "stages.py" else Path(name)
+        require(digest(source) == sha, name)
     files = {str(f.relative_to(out)): digest(f)
              for pattern in ("plan.json", "eval-*.json", "metrics.jsonl", "live/*.json")
              for f in out.glob(pattern)}
