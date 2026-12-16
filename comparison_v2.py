@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 SEEDS = (17, 42, 91)
 ARMS = ("base", "sft", "grpo")
@@ -176,6 +177,53 @@ def grade(root, tasks, verdict):
     save(root / "comparison.json", dict(results=stats(samples), paired=paired(samples, n_tasks=len(tasks), n_tries=ATTEMPTS, ks=(1, 4, 8))))
 
 
+def _grade_batch(payload):
+    key, row, answers = payload
+    from calibrate import extract
+    from judge import run
+
+    statuses = []
+    for answer in answers:
+        src, _ = extract(answer, row["entry_point"], "chat")
+        status = run(row, src) if src else 2
+        require(status not in (81, 82, 83, 85), f"grader failed {key} {status}")
+        statuses.append(status)
+    return key, statuses
+
+
+def grade_parallel(root, tasks, refs, workers=4):
+    samples = {}
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for arm in ARMS:
+            samples[arm] = {}
+            for seed in SEEDS:
+                out = root / f"{arm}-{seed}"
+                rows = samples[arm][seed] = {}
+                pending = {}
+                for i, key in enumerate(tasks):
+                    path = out / f"answers-{i}.json"
+                    raw = read(path)
+                    require(raw["id"] == key and len(raw["answers"]) == ATTEMPTS, str(path))
+                    score = out / f"score-{i}.json"
+                    if not score.exists():
+                        pending[pool.submit(_grade_batch, (key, refs[key], raw["answers"]))] = (i, path, score)
+                for future, (i, path, score) in pending.items():
+                    key, statuses = future.result()
+                    require(key == tasks[i], f"grader task mismatch {key}")
+                    save(score, dict(source=digest(path), statuses=statuses))
+                for i, key in enumerate(tasks):
+                    path = out / f"answers-{i}.json"
+                    score = out / f"score-{i}.json"
+                    obj = read(score)
+                    require(obj["source"] == digest(path) and len(obj["statuses"]) == ATTEMPTS,
+                            f"stale or incomplete score {score}")
+                    rows[key] = [int(status == 0) for status in obj["statuses"]]
+                print("Graded", arm, seed, len(rows), flush=True)
+    from passk import paired, stats
+    save(root / "comparison.json", dict(results=stats(samples), paired=paired(
+        samples, n_tasks=len(tasks), n_tries=ATTEMPTS, ks=(1, 4, 8))))
+
+
 def isolated_grade(root):
     from calibrate import extract
     from judge import run, suite
@@ -191,14 +239,7 @@ def isolated_grade(root):
                 break
         require(verdict == 0, f"reference failed {key} after three attempts")
 
-    def verdict(key, answer):
-        row = refs[key]
-        src, _ = extract(answer, row["entry_point"], "chat")
-        status = run(row, src) if src else 2
-        require(status not in (81, 82, 83, 85), f"grader failed {key} {status}")
-        return status
-
-    grade(root, tasks, verdict)
+    grade_parallel(root, tasks, refs)
 
 
 def fixture(root, phase):
