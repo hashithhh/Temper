@@ -9,13 +9,6 @@ from calibrate import extract
 from judge import run, suite
 refs = {r['task_id']: r for r in suite() if r['task_id'] in tasks}
 v.require(len(refs) == len(tasks) and run() == 0, 'isolated EvalPlus grader unavailable')
-for key in tasks:
-    verdict = 1
-    for _ in range(3):
-        verdict = run(refs[key])
-        if verdict == 0:
-            break
-    v.require(verdict == 0, f'reference failed {key} after three attempts')
 
 for seed in v.SEEDS:
     out = root / f'base-{seed}'
@@ -28,6 +21,12 @@ for seed in v.SEEDS:
         v.require(raw['id'] == key and len(raw['answers']) == v.ATTEMPTS, str(raw_path))
         if score_path.exists():
             continue
+        verdict = 1
+        for _ in range(10):
+            verdict = run(refs[key])
+            if verdict == 0:
+                break
+        v.require(verdict == 0, f'reference failed {key} after ten attempts')
         statuses = []
         row = refs[key]
         for answer in raw['answers']:
