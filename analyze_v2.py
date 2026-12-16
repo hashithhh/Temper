@@ -1,6 +1,8 @@
 """Build the amended v2 report from completed answer and grader records."""
 import json
 from pathlib import Path
+import csv
+import subprocess
 
 ROOT = Path('logs/v2/study')
 ARMS = ('base', 'sft', 'grpo')
@@ -46,6 +48,19 @@ def main():
         outcome = 'null under the preregistered interval rule, inconclusive'
     pp = primary['mean'] * 100
     title = f'GRPO minus rejection SFT sampled pass@1 was {pp:+.2f} percentage points (95% CI {lo*100:+.2f} to {hi*100:+.2f}), {outcome}.'
+    training_lock = json.loads((ROOT / 'lock.json').read_text())
+    evaluation_lock = json.loads((ROOT / 'evaluation-lock.json').read_text())
+    adapter_commit = subprocess.check_output(
+        ['git', 'log', '-1', '--format=%H', '--', 'logs/v2/adapter-manifest.sha256'], text=True
+    ).strip()
+    gpu_rows = []
+    for name in ('gpu-night1.csv', 'gpu-night2.csv'):
+        p = Path('logs/v2') / name
+        if p.exists():
+            gpu_rows.extend(list(csv.reader(p.open()))[1:])
+    max_temp = max(float(r[1]) for r in gpu_rows)
+    thermal_minutes = sum(bool(int(r[5], 16) & (0x20 | 0x40)) for r in gpu_rows)
+    gpu_hours = len(gpu_rows) / 60
     lines = [
         '# Temper v2 results', '', title, '',
         'This is the owner-approved amended evaluation. The locked protocol specified 16 attempts. The dated amendment reduced sampling to eight attempts per task after all six training runs finished and before evaluation. We retained all 200 tasks, three arms, and seeds 17, 42, and 91. The original plan was not edited.', '',
@@ -73,7 +88,12 @@ def main():
               '- pass@16 is not estimable under the amendment.',
               '- Training adapter and night-one log hashes: `logs/v2/adapter-manifest.sha256`.',
               '- Amendment: `docs/v2-amendment-2026-12-16.md`.',
-              '- Commit hashes, GPU-hours, maximum temperature, and thermal-throttle time are appended after evaluation completes.', '',
+              f'- Protocol commit: `{training_lock["commit"]}`.',
+              f'- Evaluation code commit: `{evaluation_lock["evaluation_commit"]}`.',
+              f'- Adapter and training-log manifest commit: `{adapter_commit}`.',
+              f'- GPU time: approximately {gpu_hours:.2f} GPU-hours from one-minute health samples.',
+              f'- Maximum recorded GPU temperature: {max_temp:.0f} °C.',
+              f'- Thermal slowdown flags: {thermal_minutes} one-minute samples across training and evaluation. Sampling is intermittent, so this is an approximate bound.', '',
               '## Limits', '',
               'Eight attempts reduce precision relative to the locked 16-attempt design. The confidence interval measures task-sampling uncertainty conditional on these seeds. Secondary results do not override the primary contrast.']
     Path('docs/v2-results.md').write_text('\n'.join(lines) + '\n')
