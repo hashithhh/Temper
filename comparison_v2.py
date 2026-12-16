@@ -177,18 +177,15 @@ def grade(root, tasks, verdict):
     save(root / "comparison.json", dict(results=stats(samples), paired=paired(samples, n_tasks=len(tasks), n_tries=ATTEMPTS, ks=(1, 4, 8))))
 
 
-def _grade_batch(payload):
-    key, row, answers = payload
+def _grade_candidate(payload):
+    task_index, key, row, answer_index, answer = payload
     from calibrate import extract
     from judge import run
 
-    statuses = []
-    for answer in answers:
-        src, _ = extract(answer, row["entry_point"], "chat")
-        status = run(row, src) if src else 2
-        require(status not in (81, 82, 83, 85), f"grader failed {key} {status}")
-        statuses.append(status)
-    return key, statuses
+    src, _ = extract(answer, row["entry_point"], "chat")
+    status = run(row, src) if src else 2
+    require(status not in (81, 82, 83, 85), f"grader failed {key} {status}")
+    return task_index, key, answer_index, status
 
 
 def grade_parallel(root, tasks, refs, workers=8):
@@ -200,18 +197,24 @@ def grade_parallel(root, tasks, refs, workers=8):
                 out = root / f"{arm}-{seed}"
                 rows = samples[arm][seed] = {}
                 pending = {}
+                partial = {}
                 for i, key in enumerate(tasks):
                     path = out / f"answers-{i}.json"
                     raw = read(path)
                     require(raw["id"] == key and len(raw["answers"]) == ATTEMPTS, str(path))
                     score = out / f"score-{i}.json"
                     if not score.exists():
-                        pending[pool.submit(_grade_batch, (key, refs[key], raw["answers"]))] = (i, path, score)
+                        partial[i] = [None] * ATTEMPTS
+                        for j, answer in enumerate(raw["answers"]):
+                            future = pool.submit(_grade_candidate, (i, key, refs[key], j, answer))
+                            pending[future] = (path, score)
                 for future in as_completed(pending):
-                    i, path, score = pending[future]
-                    key, statuses = future.result()
+                    path, score = pending[future]
+                    i, key, j, status = future.result()
                     require(key == tasks[i], f"grader task mismatch {key}")
-                    save(score, dict(source=digest(path), statuses=statuses))
+                    partial[i][j] = status
+                    if all(value is not None for value in partial[i]):
+                        save(score, dict(source=digest(path), statuses=partial[i]))
                 for i, key in enumerate(tasks):
                     path = out / f"answers-{i}.json"
                     score = out / f"score-{i}.json"
