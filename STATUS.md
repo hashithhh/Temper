@@ -11,9 +11,9 @@
 | 7 Reward shortcuts | verified with assisted review | Both treatments replayed. See docs/reward-audit.md. |
 | 8 Scale | deferred | Both 1.5B arms are outside the core release. |
 | 9 Efficiency | verified for revised scope | See docs/profile.md. Optimization deferred. |
-| 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
+| 10 Release | audited | See FINAL_AUDIT.md, START_HERE.md and docs/interview.md. |
 
-Next, finish the release audit.
+Revised core complete. Start with FINAL_AUDIT.md for the verdict and remaining limits. Earlier entries record the state at each iteration.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -270,3 +270,6 @@ Verified two 24,576-token runs, 433 archived records, 783 credited assertions an
 
 ## AX — GPU profile
 Recomputed the summary from 12 measurements and checked cold replay fields and raw trace digest. Three warm updates had a median 5.538 s total time. Generation accounted for 82.83% by median share. The trace stays local. Compact evidence is in study/profile/.
+
+## AY — private release audit
+Clean filtered source passed check_fixtures.sh (13), verify_pending.sh (9 + 57), notebook validation (3 + 15) and byte comparison of the offline demo. Counts overlap. Rebuilt the audit archive using the adjacent plot and documented that requirement. All eight documentation checks passed after the final edits. The revised scope covers twelve active phases. Original external sampled evaluation, scaling and a measured optimization remain deferred. See FINAL_AUDIT.md.

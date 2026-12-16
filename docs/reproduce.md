@@ -96,3 +96,19 @@ cmp "$REPLAY/analysis/analysis.json" study/matched/analysis.json
 ```
 
 The report checks inputs and recomputes statistics. Full fresh-guest rescoring uses replay_matched.py for each model-seed directory, then its --summary mode on the parent. verify_successes.py separately checks each credited assertion. These are adapted local evaluation protocols. No official leaderboard result is claimed.
+
+### Rebuild the reward evidence
+
+Use the study Python environment. The plot ships alongside the ZIP. Supply both to the packager, which checks each arm's manifest and recomputes the paired summary and review counts.
+
+```bash
+(cd study/reward && sha256sum -c audit.sha256)
+AUDIT=$(mktemp -d)
+python -m zipfile -e study/reward/audit.zip "$AUDIT/in"
+cp study/reward/gaps.png "$AUDIT/in/"
+python pack_reward.py "$AUDIT/in" "$AUDIT/out"
+cmp study/reward/audit.zip "$AUDIT/out/audit.zip"
+cmp study/reward/review-status.json "$AUDIT/out/review-status.json"
+```
+
+The ZIP byte comparison assumes the same Python and compression library. For a different compressor compare the extracted file contents.

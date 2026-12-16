@@ -8,7 +8,7 @@
 | INT8 base solved 0/182, including 0/45 easy | [Raw answers](../study/lcb-cpu/), [scores](../study/lcb-cpu/scores.json), [replay](../logs/v6-replay.log), [diagnostics](../logs/v6-verify.json) | One greedy attempt, 256-token limit, custom grader |
 | Six correct controls passed and six negative controls failed | [Control log](../logs/v6-controls.log) | Controls are separate from generated results |
 | Earlier arithmetic adapters and base each solved 7/24 | [Pilot](../logs/pilot-passk.json) | Pilot sanity check, not evidence of a treatment effect |
-| CPU recovery and synthetic tests passed | [Regression log](../logs/v6-regression.log), [test source](../test_workflow.py) | No verification of CUDA recovery or Kaggle VM persistence |
+| CPU recovery and synthetic tests passed | [Regression log](../logs/v6-regression.log), [test source](../test_workflow.py) | [CUDA recovery](../logs/local/cuda-recovery.log) checked separately. Kaggle VM persistence untested |
 | Greedy FP16 solved 92/164 HumanEval+, 162/378 MBPP+ and 7/182 dated LiveCodeBench | [Gate](../logs/local/prefill.json), [LiveCodeBench](../study/fp16/live/summary.json) | Frozen base only |
 | 128-token pilot took nine updates, 192-token replication stopped without updates | [Original pilot](../logs/local/pilot-verify.json), [replication](../logs/local/cap192/verified.json) | The replication stopped at group eight |
 | Concise pilot had 11 updates, 24/128 training successes and a verified checkpoint replay | [Summary](../logs/local/concise/summary.json), [verification](../logs/local/concise/verified.json) | Seed 42 only. Pilot task 965 is related to validation task 933 and excluded from all matched training |

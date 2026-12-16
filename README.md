@@ -81,7 +81,7 @@ In a separate [single-seed audit](docs/reward-audit.md), the weak treatment wide
 | Inspect GPU timing | [Measured profile](docs/profile.md), [operator table](study/profile/operators.txt) |
 | Understand a training step | [Loss](docs/grpo_explained.md), [profiler](profile_training.py) |
 | Prepare for interviews | [40 questions](docs/interview.md), [pitches](docs/project_pitch.md), [résumé drafts](docs/resume.md) |
-| Check remaining limits | [Scope decisions](SCOPE.md), [status](STATUS.md) |
+| Check remaining limits | [Final audit](FINAL_AUDIT.md), [Scope decisions](SCOPE.md), [status](STATUS.md) |
 
 The [revised scope](SCOPE.md) defers external sampled suites, 1.5B scaling and speedup experiments. The observed results describe one model and training budget. A larger locked evaluation pool would improve precision.
 
