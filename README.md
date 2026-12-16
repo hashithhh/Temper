@@ -6,13 +6,21 @@ Designed and built by Hashith Alakunta.
 
 **Does GRPO beat rejection-sampling SFT when both get the same number of generated training tokens?**
 
-On Qwen2.5-Coder-0.5B-Instruct, **the experiment found no clear advantage for GRPO**. Across three seeds, sampled pass@1 was 20.92% for GRPO and 21.79% for rejection SFT. The paired difference was −0.87 percentage points (95% interval −2.08 to +0.26). At 16 attempts both methods reached 51.39%. Equal observed averages leave room for differences in either direction.
+## v2 amended result
 
-Limits: 24 held-out tasks and about 45 updates per method across seeds, so this comparison cannot detect small effects. Neither trained arm moved from the frozen base (21.18% vs 21.79% vs 20.92%). A powered v2 rerun is planned ([docs/comparison-plan-v2.md](docs/comparison-plan-v2.md)).
+**GRPO exceeded rejection SFT by 1.69 percentage points at sampled pass@1 (paired 95% CI +0.77 to +2.67) in the owner-approved eight-attempt evaluation.** The interval favors GRPO for these 200 tasks and three fixed seeds. The locked plan specified 16 attempts. The dated amendment retained all tasks, arms and seeds while halving attempts, so pass@16 is not estimated. [Full analysis, intervals, run hashes and limits](docs/v2-results.md) · [Amendment](docs/v2-amendment-2026-12-16.md)
 
-[Reproduce](docs/reproduce.md) · [Raw comparison archive](study/matched/comparison.zip) · [Independent calculation](study/matched/independent.json) · [Five-minute demo](docs/demo.md) · [Evidence ledger](docs/evidence.md)
+| v2 arm | Sampled pass@1 | pass@4 | pass@8 |
+|---|---:|---:|---:|
+| Frozen | 32.25% | 51.81% | 59.17% |
+| Rejection SFT | 32.85% | 52.59% | 59.33% |
+| GRPO | 34.54% | 53.91% | 60.17% |
 
-## The comparison
+The v2 comparison sampled 8 attempts per task across 200 held-out tasks, 3 arms and 3 seeds. The primary interval is conditional on seeds 17, 42 and 91. pass@4 and pass@8 are descriptive.
+
+[Reproduce](docs/reproduce.md) · [Full v2 results](docs/v2-results.md) · [v1 analysis](docs/comparison.md) · [Five-minute demo](docs/demo.md) · [Evidence ledger](docs/evidence.md)
+
+## v1 comparison
 
 | Model | Sampled pass@1 | pass@4 | pass@8 | pass@16 | Greedy LiveCodeBench solves |
 |---|---:|---:|---:|---:|---:|

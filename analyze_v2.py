@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import csv
 import subprocess
+from datetime import datetime
+import math
+from safetensors.torch import load_file
 
 ROOT = Path('logs/v2/study')
 ARMS = ('base', 'sft', 'grpo')
@@ -56,14 +59,21 @@ def main():
     grader_commit = subprocess.check_output(
         ['git', 'log', '-1', '--format=%H', '--', 'comparison_v2.py'], text=True
     ).strip()
-    gpu_rows = []
+    retry_commit = subprocess.check_output(
+        ['git', 'log', '-1', '--format=%H', '-S', 'after three attempts', '--', 'comparison_v2.py'], text=True
+    ).strip()
+    gpu_rows = {}
     for name in ('gpu-night1.csv', 'gpu-night2.csv'):
         p = Path('logs/v2') / name
         if p.exists():
-            gpu_rows.extend(list(csv.reader(p.open()))[1:])
-    max_temp = max(float(r[1]) for r in gpu_rows)
-    thermal_minutes = sum(bool(int(r[5], 16) & (0x20 | 0x40)) for r in gpu_rows)
-    gpu_hours = len(gpu_rows) / 60
+            for row in list(csv.reader(p.open()))[1:]:
+                gpu_rows[row[0]] = row
+    ordered = [gpu_rows[key] for key in sorted(gpu_rows)]
+    times = [datetime.strptime(r[0], '%Y/%m/%d%H:%M:%S.%f') for r in ordered]
+    seconds = sum(min(60.0, (b-a).total_seconds()) for a,b in zip(times, times[1:]))
+    max_temp = max(float(r[1]) for r in ordered)
+    thermal_minutes = sum(bool(int(r[5], 16) & (0x20 | 0x40)) for r in ordered)
+    gpu_hours = seconds / 3600
     lines = [
         '# Temper v2 results', '', title, '',
         'This is the owner-approved amended evaluation. The locked protocol specified 16 attempts. The dated amendment reduced sampling to eight attempts per task after all six training runs finished and before evaluation. We retained all 200 tasks, three arms, and seeds 17, 42, and 91. The original plan was not edited.', '',
@@ -89,15 +99,30 @@ def main():
               f'- Attempts: {len(TASKS)} × 3 arms × 3 seeds × {ATTEMPTS} = {len(TASKS)*3*3*ATTEMPTS:,}.',
               '- Seeds: 17, 42, 91. Temperature 1.0. Maximum generation 192 tokens.',
               '- pass@16 is not estimable under the amendment.',
+              f"- Primary pass@1 differences by seed (GRPO − SFT): {', '.join(f'{s} {primary['per_seed'][s]*100:+.2f} pp' for s in ('17','42','91'))}.",
               '- Training adapter and night-one log hashes: `logs/v2/adapter-manifest.sha256`.',
               '- Amendment: `docs/v2-amendment-2026-12-16.md`.',
               f'- Protocol commit: `{training_lock["commit"]}`.',
               f'- Evaluation code commit: `{evaluation_lock["evaluation_commit"]}`.',
-              f'- Grader resilience commit: `{grader_commit}` (up to three retries on reference checks; persistent failures stop evaluation).',
+              f'- Final evaluator/grader code commit: `{grader_commit}`.',
+              f'- Reference retry commit: `{retry_commit}` (up to three retries on reference checks; persistent failures stop evaluation).',
               f'- Adapter and training-log manifest commit: `{adapter_commit}`.',
               f'- GPU time: approximately {gpu_hours:.2f} GPU-hours from one-minute health samples.',
               f'- Maximum recorded GPU temperature: {max_temp:.0f} °C.',
               f'- Thermal slowdown flags: {thermal_minutes} one-minute samples across training and evaluation. Sampling is intermittent, so this is an approximate bound.', '',
+              'Training runs', '',
+              '| Arm | Seed | Generated tokens | Updates | LoRA-B delta norm |',
+              '|---|---:|---:|---:|---:|']
+    for arm in ('sft', 'grpo'):
+        for seed in SEEDS:
+            out = ROOT / f'{arm}-{seed}'
+            trained = json.loads((out / 'trained.json').read_text())
+            weights = load_file(out / trained['checkpoint'] / 'adapter_model.safetensors')
+            delta = math.sqrt(sum(float((tensor.float() ** 2).sum())
+                                  for name, tensor in weights.items() if 'lora_B' in name))
+            lines.append(f"| {arm} | {seed} | {trained['training_tokens']:,} | {trained['accounting']['updated']} | {delta:.4f} |")
+    lines += ['', '## Deviations and stop rules', '',
+              'The owner-approved amendment reduced attempts from 16 to 8 before any held-out answers were generated. The original comparison plan remains unchanged. The laptop stayed in balanced power mode because its Acer ACPI interface rejected performance mode; the owner explicitly authorized proceeding. The official reference checks and complete isolated grading pass succeeded after a transient pre-grading reference failure. All six runs met the full token budget, had at least one update and non-flat group reward totals, and had finite losses. No OOM or traceback occurred.', '',
               '## Limits', '',
               'Eight attempts reduce precision relative to the locked 16-attempt design. The confidence interval measures task-sampling uncertainty conditional on these seeds. Secondary results do not override the primary contrast.']
     Path('docs/v2-results.md').write_text('\n'.join(lines) + '\n')
