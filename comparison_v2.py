@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 SEEDS = (17, 42, 91)
 ARMS = ("base", "sft", "grpo")
@@ -207,7 +207,8 @@ def grade_parallel(root, tasks, refs, workers=4):
                     score = out / f"score-{i}.json"
                     if not score.exists():
                         pending[pool.submit(_grade_batch, (key, refs[key], raw["answers"]))] = (i, path, score)
-                for future, (i, path, score) in pending.items():
+                for future in as_completed(pending):
+                    i, path, score = pending[future]
                     key, statuses = future.result()
                     require(key == tasks[i], f"grader task mismatch {key}")
                     save(score, dict(source=digest(path), statuses=statuses))
