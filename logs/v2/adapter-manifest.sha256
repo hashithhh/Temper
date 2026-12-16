@@ -1,0 +1,8 @@
+c640ca964f4759ada0ba7c787a1710cb98704e7e9b7d097f82afa3a56ec1b97d  logs/v2/study/sft-17/checkpoint-404/adapter_model.safetensors
+00ea26732e941a43f496d28036ee3029daf0ab6dc8e89295029585c615d5b261  logs/v2/study/sft-42/checkpoint-406/adapter_model.safetensors
+ddca224168e594efa42bfcb87dac30797a3488b8379a9a9c36693e3887200168  logs/v2/study/sft-91/checkpoint-414/adapter_model.safetensors
+6357c4900aad1d98d0e091ce99cbd36ba0235c2ac03d5ab0c23b35e805ea43a1  logs/v2/study/grpo-17/checkpoint-404/adapter_model.safetensors
+c63a9769369767bd355ad5ed7bf2218a5f1baec214f6e69d727aab43ba64f6d8  logs/v2/study/grpo-42/checkpoint-417/adapter_model.safetensors
+84c995b8f5369638f7e735d65f803ef1656806d619a5c8372f7fa31ce84fa4b7  logs/v2/study/grpo-91/checkpoint-421/adapter_model.safetensors
+ecb4d577bd602a51af0a471af681d908918bec4be7d453127cefcc4edea1fabe  logs/v2/night1.log
+e28ed7a079261ae0aebf9a69785b634fbf1bba28a864da10ead9026a4dd88225  logs/v2/gpu-night1.csv

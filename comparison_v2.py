@@ -10,6 +10,7 @@ import sys
 SEEDS = (17, 42, 91)
 ARMS = ("base", "sft", "grpo")
 BUDGET = 245760
+ATTEMPTS = 8
 
 
 def read(path):
@@ -86,7 +87,7 @@ def generate(root, tasks, budget, train, sampler, phase="all"):
                         draw = sampler(out, trained, seed)
                     save(path, dict(**meta, **draw(task, meta["rng"])))
                 obj = read(path)
-                require(all(obj[k] == v for k, v in meta.items()) and len(obj["answers"]) == 16,
+                require(all(obj[k] == v for k, v in meta.items()) and len(obj["answers"]) == ATTEMPTS,
                         f"stale or incomplete {path}")
             del draw
             gc.collect()
@@ -112,7 +113,20 @@ def production(root, archive, phase):
                 tasks=list(tasks), budget=BUDGET, revision=stages.REV)
     path = root / "lock.json"
     if path.exists():
-        require(read(path) == plan, "resume configuration changed")
+        locked = read(path)
+        if phase == "eval":
+            expected = dict(plan)
+            expected["commit"] = locked["commit"]
+            require(locked == expected, "training lock differs from the amended evaluation inputs")
+            amendment = Path("docs/v2-amendment-2026-12-16.md")
+            save(root / "evaluation-lock.json", dict(
+                training_lock=locked,
+                evaluation_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                amendment_sha256=digest(amendment), attempts_per_task=ATTEMPTS,
+            ))
+            plan = locked
+        else:
+            require(locked == plan, "resume configuration changed")
     else:
         save(path, plan)
 
@@ -132,7 +146,7 @@ def production(root, archive, phase):
 
         def draw(task, rng):
             torch.manual_seed(rng)
-            _, _, mask, answers, truncated = stages.sample(model, tok, task, 16, stages.CAP)
+            _, _, mask, answers, truncated = stages.sample(model, tok, task, ATTEMPTS, stages.CAP)
             return dict(answers=answers, truncated=truncated, token_counts=mask.sum(1).int().tolist())
         return draw
 
@@ -149,7 +163,7 @@ def grade(root, tasks, verdict):
             for i, key in enumerate(tasks):
                 path = out / f"answers-{i}.json"
                 raw = read(path)
-                require(raw["id"] == key and len(raw["answers"]) == 16, str(path))
+                require(raw["id"] == key and len(raw["answers"]) == ATTEMPTS, str(path))
                 score = out / f"score-{i}.json"
                 if not score.exists():
                     statuses = [verdict(key, answer) for answer in raw["answers"]]
@@ -159,7 +173,7 @@ def grade(root, tasks, verdict):
                 rows[key] = [int(status == 0) for status in obj["statuses"]]
             print("Graded", arm, seed, len(rows))
     from passk import paired, stats
-    save(root / "comparison.json", dict(results=stats(samples), paired=paired(samples, n_tasks=len(tasks))))
+    save(root / "comparison.json", dict(results=stats(samples), paired=paired(samples, n_tasks=len(tasks), n_tries=ATTEMPTS, ks=(1, 4, 8))))
 
 
 def isolated_grade(root):
@@ -204,7 +218,7 @@ def fixture(root, phase):
             if task == 1 and not (root / "interrupted").exists():
                 (root / "interrupted").touch()
                 raise InterruptedError
-            return dict(answers=[(rng + j) % 2 for j in range(16)])
+            return dict(answers=[(rng + j) % 2 for j in range(ATTEMPTS)])
         return draw
 
     if phase == "eval":
@@ -241,7 +255,7 @@ def fixture(root, phase):
         return
     grade(root, tasks, lambda key, answer: answer)
     require(read(root / "comparison.json")["paired"]["grpo-sft"]["1"]["mean"] == 0, "fixture")
-    print("CPU fixture passed, 8 tokens per simulated run, 288 synthetic attempts, resume verified")
+    print("CPU fixture passed, 8 tokens per simulated run, 144 synthetic attempts, resume verified")
 
 
 if __name__ == "__main__":
