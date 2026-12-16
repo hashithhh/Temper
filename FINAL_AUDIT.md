@@ -42,4 +42,4 @@ To create a new release, run `python build_release.py ../Temper-release` with a 
 **Temper — PyTorch, LoRA, GRPO, CUDA**  
 Compared GRPO and rejection-sampling SFT on a 0.5B code model across three seeds and 147,456 generated training tokens on a 6 GB GPU. Evaluated 3,456 held-out completions and measured a −0.87 percentage-point pass@1 difference (paired 95% interval −2.08 to +0.26).
 
-Use this entry only for work you can personally explain and accurately claim. The project records establish experimental outcomes, not individual authorship.
+Designed and built by Hashith Alakunta.

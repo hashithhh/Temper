@@ -52,8 +52,8 @@ def stats(samples):
     return result
 
 
-def paired(samples):
-    arms, seeds, ks, n_tasks, n_tries = ("base", "sft", "grpo"), (17, 42, 91), (1, 4, 8, 16), 24, 16
+def paired(samples, *, n_tasks=24):
+    arms, seeds, ks, n_tries = ("base", "sft", "grpo"), (17, 42, 91), (1, 4, 8, 16), 16
     if not isinstance(samples, dict) or set(samples) != set(arms):
         raise ValueError("need exactly keys base, sft, grpo")
     tasks = None

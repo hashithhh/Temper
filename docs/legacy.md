@@ -10,7 +10,7 @@ Open [the interactive report](../results/Temper-Report.html) in a browser. Expan
 
     python report.py results
 
-This command regrades every candidate, checks scores against the training logs and rebuilds the report. It does not download the model. [Results](../RESULTS.md) gives a short summary.
+This command regrades every candidate, checks scores against the training logs and rebuilds the report. It does not download the model. [Results](pilot-results.md) gives a short summary.
 
 ## Run the pilot again
 

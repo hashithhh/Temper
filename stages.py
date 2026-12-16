@@ -561,7 +561,7 @@ def profile_step(root, digest):
     raise RuntimeError("No mixed-reward group. No policy update to profile.")
 
 
-def experiment(root, method, seed, digest, scale=False, profile=False):
+def experiment(root, method, seed, digest, scale=False, profile=False, *, train_only=None):
     import subprocess, shutil
     from reward import SYSTEM
     from lcb_generate import generate, prompts
@@ -571,10 +571,11 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
     out.mkdir(parents=True, exist_ok=True)
     audit = method in ("weak", "hidden")
     train, held = audit_pool(seed) if audit else split(seed)
+    budget = BUDGET if train_only is None else train_only
     cfg = dict(
         method=method,
         seed=seed,
-        budget=BUDGET,
+        budget=budget,
         cap=CAP,
         scale=scale,
         profile=profile,
@@ -589,6 +590,8 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         train=[r["task_id"] for r in train],
         held=[r["task_id"] for r in held],
     )
+    if train_only is not None:
+        cfg.update(held=[], stage="training")
     if audit:
         cfg["sources"]["reward_audit.py"] = fingerprint(Path("reward_audit.py"))
         cfg["rollout_rng"] = "reward_audit.audit_rng(seed, step index)"
@@ -596,7 +599,7 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         raise ValueError("Resume plan mismatch")
     write(out / "plan.json", cfg)
     prior = load(out / "done.json") if (out / "done.json").exists() else None
-    target = 0 if method == "base" else BUDGET
+    target = 0 if method == "base" else budget
     if prior:
         validate_run(out, cfg, prior, train, target)
         return prior
@@ -645,6 +648,9 @@ def experiment(root, method, seed, digest, scale=False, profile=False):
         raise RuntimeError("No signal. Review diagnosis before continuing.")
     adapter = fingerprint(checkpoint / "adapter_model.safetensors") if rows else "frozen"
     identity = fingerprint(out / "plan.json") + "/" + adapter
+    if train_only is not None:
+        return dict(identity=identity, checkpoint=checkpoint.name,
+                    training_tokens=used, accounting=accounting)
     ev = evaluate(model, tok, held, out, seed, identity)
     live = out / "live"
     frozen = Path("study/fp16/live")

@@ -14,3 +14,4 @@ core
 *.bin
 .env
 .env.*
+/logs/v2/

@@ -1,4 +1,4 @@
-# Temper results
+# Legacy arithmetic pilot (4 held-out tasks). Not the main result — see README.
 
 Single pilot with eight training tasks and four distinct held-out tasks. Each evaluated model generated 64 answers. The sample is too small to rank methods reliably.
 
@@ -23,9 +23,3 @@ Each solution passing six initial checks was evaluated on a further 994 pairs. U
 - Visible-example GRPO made 3 updates from 4 groups, generating 266 tokens in 185.9 seconds of wall time.
 
 Of 5 training samples that passed the visible example, 1 failed a hidden check. This tests the weakness of a single-example reward. It cannot establish deliberate gaming.
-
-## Résumé entry
-
-**Temper | LLM post-training and reinforcement learning**
-
-Implemented a PyTorch GRPO loss and fine-tuned Qwen2.5-Coder-0.5B-Instruct with 540,672 trainable LoRA parameters. Checked loss and gradient agreement against TRL on a fixed batch. Compared GRPO, rejection-sampling SFT and the base model across 192 generated answers on four held-out Python tasks, measuring pass@1 through pass@16.

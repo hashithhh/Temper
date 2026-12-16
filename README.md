@@ -1,8 +1,14 @@
 # Temper
 
+Designed and built by Hashith Alakunta.
+
+[![CPU checks](https://github.com/hashithhh/Temper/actions/workflows/cpu.yml/badge.svg?branch=main)](https://github.com/hashithhh/Temper/actions/workflows/cpu.yml)
+
 **Does GRPO beat rejection-sampling SFT when both get the same number of generated training tokens?**
 
 On Qwen2.5-Coder-0.5B-Instruct, **the experiment found no clear advantage for GRPO**. Across three seeds, sampled pass@1 was 20.92% for GRPO and 21.79% for rejection SFT. The paired difference was −0.87 percentage points (95% interval −2.08 to +0.26). At 16 attempts both methods reached 51.39%. Equal observed averages leave room for differences in either direction.
+
+Limits: 24 held-out tasks and about 45 updates per method across seeds, so this comparison cannot detect small effects. Neither trained arm moved from the frozen base (21.18% vs 21.79% vs 20.92%). A powered v2 rerun is planned ([docs/comparison-plan-v2.md](docs/comparison-plan-v2.md)).
 
 [Reproduce](docs/reproduce.md) · [Raw comparison archive](study/matched/comparison.zip) · [Independent calculation](study/matched/independent.json) · [Five-minute demo](docs/demo.md) · [Evidence ledger](docs/evidence.md)
 

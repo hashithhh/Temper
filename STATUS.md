@@ -17,7 +17,7 @@ Revised core complete. Start with FINAL_AUDIT.md for the verdict and remaining l
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
-See [the revised scope](SCOPE.md) for deferred work. Results in RESULTS.md refer only to the earlier custom arithmetic pilot.
+See [the revised scope](SCOPE.md) for deferred work. Results in [the pilot report](docs/pilot-results.md) refer only to the earlier custom arithmetic pilot.
 
 ## Notebook revision — iteration A
 Deduplication audit passed. logs/dedup.json reproduces every kept and removed ID from logs/split.json. Primary counts use ID, normalized text, shared function name, trigram Jaccard ≥0.50, repeated train text, test count, then interface. Five similarity-only ties at threshold are listed with both texts. Full calibration and restart tests pending. The 24-problem result is a pilot sanity check, not evidence.
@@ -273,3 +273,7 @@ Recomputed the summary from 12 measurements and checked cold replay fields and r
 
 ## AY — private release audit
 Clean filtered source passed check_fixtures.sh (13), verify_pending.sh (9 + 57), notebook validation (3 + 15) and byte comparison of the offline demo. Counts overlap. Rebuilt the audit archive using the adjacent plot and documented that requirement. All eight documentation checks passed after the final edits. The revised scope covers twelve active phases. Original external sampled evaluation, scaling and a measured optimization remain deferred. See FINAL_AUDIT.md.
+
+## 2026-12-16 · v2 preparation
+
+Locked the [v2 protocol](docs/comparison-plan-v2.md) and checked the 200 IDs against the pinned data and 177-task training pool. CPU fixtures covered interrupted training and sampling, all nine arm/seed combinations and paired analysis. The separate CPU recovery test restored optimizer, adapter, scaler and RNG state. The CPU checks passed. GPU training and evaluation for v2 are **not run**. The next step is the separately authorized overnight run.

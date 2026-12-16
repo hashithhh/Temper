@@ -1,0 +1,235 @@
+"""Locked v2 matrix. Keep the fork-based grader in a separate CPU process."""
+import gc
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+SEEDS = (17, 42, 91)
+ARMS = ("base", "sft", "grpo")
+BUDGET = 245760
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def save(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False))
+    tmp.replace(path)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def pool():
+    from fetch import files
+    from prepare import D, eligible
+    from partition import comparison_partition
+
+    lock = read(Path("docs/v2-pool.json"))
+    for name in ("train.parquet", "m.gz", "h.gz", "l.jsonl", "py.wasm"):
+        require(digest(D / name) == files[name][1], name)
+    rows, manifest = eligible()  # Screens against every MBPP+ ID, name, prompt and trigram set.
+    train, _ = comparison_partition(rows, 17)
+    require(manifest == read(Path("logs/split.json")) and len(train) == 177, "split drift")
+    with gzip.open(D / "m.gz") as f:
+        tasks = {r["task_id"]: r for r in map(json.loads, f)}
+    prior = {r["id"] for r in read(Path("study/scores.json")) if r["id"].startswith("Mbpp/")}
+    order = sorted(tasks.keys() - prior, key=lambda k: hashlib.sha256(("Temper-v2/" + k).encode()).digest())
+    require(len(tasks) == 378 and lock == dict(
+        sha256=files["m.gz"][1], included=order[:200],
+        excluded=dict(training_overlap=[], prior_pilot=sorted(prior), outside_first_200=order[200:])),
+        "held-out manifest drift")
+    return {k: dict(text=tasks[k]["prompt"], name=tasks[k]["entry_point"]) for k in order[:200]}
+
+
+def generate(root, tasks, budget, train, sampler):
+    for arm in ARMS[1:]:
+        for seed in SEEDS:
+            out = root / f"{arm}-{seed}"
+            out.mkdir(exist_ok=True)
+            marker = out / "trained.json"
+            if not marker.exists():
+                result = train(arm, seed, budget)
+                require(result["training_tokens"] == budget, "budget drift")
+                save(marker, result)
+            require(read(marker)["training_tokens"] == budget, "stale training")
+            gc.collect()
+
+    for arm in ARMS:
+        for seed in SEEDS:
+            out = root / f"{arm}-{seed}"
+            out.mkdir(exist_ok=True)
+            trained = read(out / "trained.json") if arm != "base" else None
+            identity = trained["identity"] if trained else "frozen"
+            draw = None
+            for i, (key, task) in enumerate(tasks.items()):
+                path = out / f"answers-{i}.json"
+                meta = dict(id=key, identity=identity, rng=seed * 10000 + i)
+                if not path.exists():
+                    if draw is None:
+                        draw = sampler(out, trained, seed)
+                    save(path, dict(**meta, **draw(task, meta["rng"])))
+                obj = read(path)
+                require(all(obj[k] == v for k, v in meta.items()) and len(obj["answers"]) == 16,
+                        f"stale or incomplete {path}")
+            del draw
+            gc.collect()
+            print("Sampled", arm, seed, len(tasks))
+
+
+def production(root, archive):
+    tasks = pool()
+    import stages
+    import torch
+    from peft import set_peft_model_state_dict, get_peft_model_state_dict
+    from safetensors.torch import load_file
+
+    require(torch.cuda.is_available(), "CUDA required for real runs")
+    calibration = stages.calibration(archive)
+    require(calibration == Path("logs/local/concise/archive.sha256").read_text().split()[0],
+            "wrong calibration archive")
+    root.mkdir(exist_ok=True)
+    plan = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                calibration=calibration, torch=str(torch.__version__), gpu=torch.cuda.get_device_name(),
+                tasks=list(tasks), budget=BUDGET, revision=stages.REV)
+    path = root / "lock.json"
+    if path.exists():
+        require(read(path) == plan, "resume configuration changed")
+    else:
+        save(path, plan)
+
+    def train(arm, seed, budget):
+        return stages.experiment(root, arm, seed, calibration, train_only=budget)
+
+    def sampler(out, trained, seed):
+        torch.manual_seed(seed)
+        tok, model = stages.setup(False)
+        if trained:
+            weights = out / trained["checkpoint"] / "adapter_model.safetensors"
+            require(digest(out / "plan.json") + "/" + digest(weights) == trained["identity"],
+                    "checkpoint changed")
+            state = load_file(weights)
+            require(state.keys() == get_peft_model_state_dict(model).keys(), "adapter keys")
+            set_peft_model_state_dict(model, state)
+
+        def draw(task, rng):
+            torch.manual_seed(rng)
+            _, _, mask, answers, truncated = stages.sample(model, tok, task, 16, stages.CAP)
+            return dict(answers=answers, truncated=truncated, token_counts=mask.sum(1).int().tolist())
+        return draw
+
+    generate(root, tasks, BUDGET, train, sampler)
+
+
+def grade(root, tasks, verdict):
+    samples = {}
+    for arm in ARMS:
+        samples[arm] = {}
+        for seed in SEEDS:
+            out = root / f"{arm}-{seed}"
+            rows = samples[arm][seed] = {}
+            for i, key in enumerate(tasks):
+                path = out / f"answers-{i}.json"
+                raw = read(path)
+                require(raw["id"] == key and len(raw["answers"]) == 16, str(path))
+                score = out / f"score-{i}.json"
+                if not score.exists():
+                    statuses = [verdict(key, answer) for answer in raw["answers"]]
+                    save(score, dict(source=digest(path), statuses=statuses))
+                obj = read(score)
+                require(obj["source"] == digest(path), f"answers changed {path}")
+                rows[key] = [int(status == 0) for status in obj["statuses"]]
+            print("Graded", arm, seed, len(rows))
+    from passk import paired, stats
+    save(root / "comparison.json", dict(results=stats(samples), paired=paired(samples, n_tasks=len(tasks))))
+
+
+def isolated_grade(root):
+    from calibrate import extract
+    from judge import run, suite
+
+    require(run() == 0, "sandbox unavailable")
+    tasks = read(root / "lock.json")["tasks"]
+    refs = {r["task_id"]: r for r in suite() if r["task_id"] in tasks}
+    for key in tasks:
+        require(run(refs[key]) == 0, f"reference failed {key}")
+
+    def verdict(key, answer):
+        row = refs[key]
+        src, _ = extract(answer, row["entry_point"], "chat")
+        status = run(row, src) if src else 2
+        require(status not in (81, 82, 83, 85), f"grader failed {key} {status}")
+        return status
+
+    grade(root, tasks, verdict)
+
+
+def fixture(root):
+    tasks = {"fixture/0": 0, "fixture/1": 1}
+    calls = []
+    steps = []
+
+    def train(arm, seed, budget):
+        checkpoint = root / f"{arm}-{seed}" / "fixture-checkpoint.json"
+        used = read(checkpoint)["tokens"] if checkpoint.exists() else 0
+        while used < budget:
+            steps.append((arm, seed, used))
+            used += 4
+            save(checkpoint, dict(tokens=used))
+            if len(steps) == 1:
+                raise InterruptedError
+        calls.append((arm, seed))
+        return dict(training_tokens=used, identity=f"fixture-{arm}-{seed}")
+
+    def sampler(out, trained, seed):
+        def draw(task, rng):
+            if task == 1 and not (root / "interrupted").exists():
+                (root / "interrupted").touch()
+                raise InterruptedError
+            return dict(answers=[(rng + j) % 2 for j in range(16)])
+        return draw
+
+    try:
+        generate(root, tasks, 8, train, sampler)
+    except InterruptedError:
+        require(len(steps) == 1, "expected a mid-training interruption")
+    else:
+        raise AssertionError("missing training interruption")
+    try:
+        generate(root, tasks, 8, train, sampler)
+    except InterruptedError:
+        first = root / "base-17/answers-0.json"
+        before = first.stat().st_mtime_ns
+        generate(root, tasks, 8, train, sampler)
+        require(len(set(steps)) == len(steps) == 12, "training checkpoint replayed")
+        require(first.stat().st_mtime_ns == before and len(set(calls)) == len(calls) == 6,
+                "resume repeated completed work")
+    else:
+        raise AssertionError("missing interruption")
+    grade(root, tasks, lambda key, answer: answer)
+    require(read(root / "comparison.json")["paired"]["grpo-sft"]["1"]["mean"] == 0, "fixture")
+    print("CPU fixture passed, 8 tokens per simulated run, 288 synthetic attempts, resume verified")
+
+
+if __name__ == "__main__":
+    mode, folder = sys.argv[1:3]
+    if mode == "fixture":
+        fixture(Path(folder))
+    elif mode == "generate":
+        production(Path(folder), Path(sys.argv[3]))
+    elif mode == "grade":
+        isolated_grade(Path(folder))
+    else:
+        raise ValueError(mode)
