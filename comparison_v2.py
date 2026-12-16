@@ -191,7 +191,7 @@ def _grade_batch(payload):
     return key, statuses
 
 
-def grade_parallel(root, tasks, refs, workers=4):
+def grade_parallel(root, tasks, refs, workers=8):
     samples = {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for arm in ARMS:
