@@ -10,10 +10,10 @@
 | 6 Pass at k | verified for revised scope | 3,456 sampled answers and greedy transfer replayed. External pass@k deferred. |
 | 7 Reward shortcuts | verified with assisted review | Both treatments replayed. See docs/reward-audit.md. |
 | 8 Scale | deferred | Both 1.5B arms are outside the core release. |
-| 9 Efficiency | in progress | Local CUDA calibration measured. Profiling required and unrun. Optimization deferred. |
+| 9 Efficiency | verified for revised scope | See docs/profile.md. Optimization deferred. |
 | 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
-Next, finish the profile review and release audit.
+Next, finish the release audit.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -267,3 +267,6 @@ The first assertion-level audit replay stopped at hidden step 10, answer index 3
 
 ## AW — reward stress test
 Verified two 24,576-token runs, 433 archived records, 783 credited assertions and 32 review labels. The weak-minus-hidden common gap was +3.85 points over 39 paired tasks. Review found no clear exploitation. One order-sensitive middle check varied without changing reward. See study/reward/ and docs/reward-audit.md.
+
+## AX — GPU profile
+Recomputed the summary from 12 measurements and checked cold replay fields and raw trace digest. Three warm updates had a median 5.538 s total time. Generation accounted for 82.83% by median share. The trace stays local. Compact evidence is in study/profile/.

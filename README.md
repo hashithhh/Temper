@@ -59,6 +59,12 @@ The 128-token training pilot capped 85/128 answers. Raising the cap to 192 produ
 
 The first SFT run stopped during plotting after a partial final group exposed an averaging mismatch. Correcting the plot check and restoring group 40 reproduced the last two groups and identical adapter bytes. [Run history](STATUS.md)
 
+## Reward quality and runtime
+
+In a separate [single-seed audit](docs/reward-audit.md), the weak treatment widened the first-versus-reserved assertion gap by 3.85 percentage points across 39 paired tasks. Review of 32 flagged answers found no clear exploitation. The treatments changed both example visibility and test count.
+
+[GPU profiling](docs/profile.md) put generation at 82.83% of step time across three successful warm updates (median share). The full step processed a median 131.6 generated tokens/s.
+
 ## Distinct baselines and earlier work
 
 - **FP16 calibration.** Greedy decoding solved 92/164 HumanEval+ and 162/378 MBPP+, above the gates of 86 and 147. One canonical HumanEval/32 control missed its original tolerance. [Calibration, thresholds and exceptions](docs/fp16.md)
@@ -72,6 +78,7 @@ The first SFT run stopped during plotting after a partial final group exposed an
 | Reproduce the comparison | [Setup and commands](docs/reproduce.md), [checks](verify_pending.sh), [notebooks](notebooks/) |
 | Audit the results | [Plans and raw records](study/matched/comparison.zip), [CPU replay](replay_matched.py), [analysis](matched_report.py) |
 | Inspect the reward treatments | [Protocol](docs/reward-audit.md), [implementation](reward_audit.py) |
+| Inspect GPU timing | [Measured profile](docs/profile.md), [operator table](study/profile/operators.txt) |
 | Understand a training step | [Loss](docs/grpo_explained.md), [profiler](profile_training.py) |
 | Prepare for interviews | [40 questions](docs/interview.md), [pitches](docs/project_pitch.md), [résumé drafts](docs/resume.md) |
 | Check remaining limits | [Scope decisions](SCOPE.md), [status](STATUS.md) |

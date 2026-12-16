@@ -15,6 +15,8 @@
 | GRPO 20.92%, SFT 21.79%, difference −0.87 pp (95% interval −2.08 to +0.26) | [3,456 sampled answers](../study/matched/comparison.zip), [independent check](../study/matched/independent.json) | 24 internal tasks, conditional on three seeds |
 | Both trained arms reached 51.39% at pass@16 | [Per-seed and paired results](../study/matched/analysis.json) | Equal observed coverage cannot establish equivalence |
 | All six runs generated 24,576 training tokens each | [Accounting](comparison.md), [replay ledger](../study/matched/replay-service.log) | Different optimized tokens and GPU time |
+| 39 paired reward tasks | [Review](reward-audit.md), [estimates](../study/reward/gaps.json) | One seed and two simultaneous treatment changes |
+| 82.83% median generation share | [Profile](profile.md), [measurements](../study/profile/measurements.json) | Three successful warm steps |
 
 ## Interpretation
 

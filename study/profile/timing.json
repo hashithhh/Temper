@@ -1,0 +1,11 @@
+{
+  "rollout_s": 7.318675070004247,
+  "update_s": 0.8994893249982852,
+  "verification_s": 0.24634614500246244,
+  "rollout_fraction": 0.8646306287191331,
+  "update_fraction": 0.10626595840918575,
+  "verification_fraction": 0.029103412871681188,
+  "peak_allocated_bytes": 1772677632,
+  "generation_tokens_per_second": 98.51509912703115,
+  "step_tokens_per_second": 85.17917209653265
+}

@@ -1,0 +1,51 @@
+{
+  "groups": 12,
+  "successful": 4,
+  "warm_successes": 3,
+  "cold_without_profiler": {
+    "rollout_s": 4.534616502001882,
+    "update_s": 0.5304909859987674,
+    "verification_s": 0.2552708410003106,
+    "rollout_fraction": 0.8523109112906591,
+    "update_fraction": 0.0997092599800851,
+    "verification_fraction": 0.04797982872925587,
+    "peak_allocated_bytes": 1770588160,
+    "generation_tokens_per_second": 158.99911264419,
+    "step_tokens_per_second": 135.51667859217574
+  },
+  "warm_medians": {
+    "rollout_s": 4.570450311002787,
+    "update_s": 0.4919979969999986,
+    "verification_s": 0.4586187940003583,
+    "rollout_fraction": 0.8283405965357206,
+    "update_fraction": 0.08884345771103509,
+    "verification_fraction": 0.08281594575324433,
+    "peak_allocated_bytes": 1781858304,
+    "generation_tokens_per_second": 155.2037713225593,
+    "step_tokens_per_second": 131.55736961584108
+  },
+  "warm_total_latency_median_s": 5.537807843997143,
+  "warm_reserved_max": 1839202304,
+  "warm_cuda_median_s": {
+    "reference": 0.14506380844116212,
+    "policy": 0.15289826965332032,
+    "backward": 0.16861884689331055,
+    "optimizer": 0.0011581120491027832
+  },
+  "dominant_warm_stage": "rollout_s",
+  "cold_profiled": {
+    "rollout_s": 7.318675070004247,
+    "update_s": 0.8994893249982852,
+    "verification_s": 0.24634614500246244,
+    "rollout_fraction": 0.8646306287191331,
+    "update_fraction": 0.10626595840918575,
+    "verification_fraction": 0.029103412871681188,
+    "peak_allocated_bytes": 1772677632,
+    "generation_tokens_per_second": 98.51509912703115,
+    "step_tokens_per_second": 85.17917209653265
+  },
+  "cold_replay_exact": true,
+  "trace_sha256": "d69425595d1ebee776a2ac5d661f848ea90b70813ef36f0ea83713d48af32fda",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.0+cu130"
+}
