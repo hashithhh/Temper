@@ -277,3 +277,9 @@ Clean filtered source passed check_fixtures.sh (13), verify_pending.sh (9 + 57),
 ## 2026-12-16 · v2 preparation
 
 Locked the [v2 protocol](docs/comparison-plan-v2.md) and checked the 200 IDs against the pinned data and 177-task training pool. CPU fixtures covered interrupted training and sampling, all nine arm/seed combinations and paired analysis. The separate CPU recovery test restored optimizer, adapter, scaler and RNG state. The CPU checks passed. GPU training and evaluation for v2 are **not run**. The next step is the separately authorized overnight run.
+
+## 2026-12-16 · v2 Stage A preflight blocked
+
+Added separate train and eval phases and logged the summed loss on groups with an objective. All three CPU phase fixtures, check_fixtures.sh and test_stages passed. With both HF offline flags enabled, the RTX 4050 completed a disposable seed-17 SFT step twice with identical results (721 tokens, loss 0.341574). No study outputs were created. The pinned model and tokenizer came from ../hub and the hash-checked datasets from ../data. The six v1 traces project about 5.22 GiB at 10× with cumulative checkpoint metrics, rounded up to 6 GiB against 88.4 GiB free.
+
+AC was online. Repeated performance profile requests failed with an ACPI I/O error on acer-wmi. The daemon reported balanced. Resolve the profile failure and repeat preflight before training. The locked plan and runner specify 16 attempts per task, conflicting with the requested 8. Resolve that discrepancy before evaluation. No protocol changes.

@@ -54,18 +54,22 @@ def pool():
     return {k: dict(text=tasks[k]["prompt"], name=tasks[k]["entry_point"]) for k in order[:200]}
 
 
-def generate(root, tasks, budget, train, sampler):
+def generate(root, tasks, budget, train, sampler, phase="all"):
     for arm in ARMS[1:]:
         for seed in SEEDS:
             out = root / f"{arm}-{seed}"
             out.mkdir(exist_ok=True)
             marker = out / "trained.json"
             if not marker.exists():
+                require(phase != "eval", f"missing training marker {marker}")
                 result = train(arm, seed, budget)
                 require(result["training_tokens"] == budget, "budget drift")
                 save(marker, result)
             require(read(marker)["training_tokens"] == budget, "stale training")
             gc.collect()
+
+    if phase == "train":
+        return
 
     for arm in ARMS:
         for seed in SEEDS:
@@ -89,7 +93,7 @@ def generate(root, tasks, budget, train, sampler):
             print("Sampled", arm, seed, len(tasks))
 
 
-def production(root, archive):
+def production(root, archive, phase):
     tasks = pool()
     import stages
     import torch
@@ -100,6 +104,8 @@ def production(root, archive):
     calibration = stages.calibration(archive)
     require(calibration == Path("logs/local/concise/archive.sha256").read_text().split()[0],
             "wrong calibration archive")
+    if phase == "eval":
+        require((root / "lock.json").exists(), "missing training lock")
     root.mkdir(exist_ok=True)
     plan = dict(commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 calibration=calibration, torch=str(torch.__version__), gpu=torch.cuda.get_device_name(),
@@ -130,7 +136,7 @@ def production(root, archive):
             return dict(answers=answers, truncated=truncated, token_counts=mask.sum(1).int().tolist())
         return draw
 
-    generate(root, tasks, BUDGET, train, sampler)
+    generate(root, tasks, BUDGET, train, sampler, phase)
 
 
 def grade(root, tasks, verdict):
@@ -176,7 +182,7 @@ def isolated_grade(root):
     grade(root, tasks, verdict)
 
 
-def fixture(root):
+def fixture(root, phase):
     tasks = {"fixture/0": 0, "fixture/1": 1}
     calls = []
     steps = []
@@ -201,23 +207,38 @@ def fixture(root):
             return dict(answers=[(rng + j) % 2 for j in range(16)])
         return draw
 
-    try:
-        generate(root, tasks, 8, train, sampler)
-    except InterruptedError:
-        require(len(steps) == 1, "expected a mid-training interruption")
+    if phase == "eval":
+        # Supply completed synthetic inputs without running the training callback.
+        for arm in ARMS[1:]:
+            for seed in SEEDS:
+                out = root / f"{arm}-{seed}"
+                out.mkdir()
+                save(out / "trained.json", dict(training_tokens=8, identity=f"fixture-{arm}-{seed}"))
     else:
-        raise AssertionError("missing training interruption")
+        try:
+            generate(root, tasks, 8, train, sampler, phase)
+        except InterruptedError:
+            require(len(steps) == 1, "expected a mid-training interruption")
+        else:
+            raise AssertionError("missing training interruption")
     try:
-        generate(root, tasks, 8, train, sampler)
+        generate(root, tasks, 8, train, sampler, phase)
     except InterruptedError:
         first = root / "base-17/answers-0.json"
         before = first.stat().st_mtime_ns
-        generate(root, tasks, 8, train, sampler)
-        require(len(set(steps)) == len(steps) == 12, "training checkpoint replayed")
-        require(first.stat().st_mtime_ns == before and len(set(calls)) == len(calls) == 6,
-                "resume repeated completed work")
+        generate(root, tasks, 8, train, sampler, phase)
+        require(first.stat().st_mtime_ns == before, "answer replayed")
     else:
-        raise AssertionError("missing interruption")
+        require(phase == "train", "missing sampling interruption")
+    if phase == "eval":
+        require(not calls and not steps, "evaluation trained")
+    else:
+        require(len(set(steps)) == len(steps) == 12 and len(set(calls)) == len(calls) == 6,
+                "training checkpoint replayed")
+    if phase == "train":
+        require(not list(root.glob("*/answers-*")), "training sampled held-out tasks")
+        print("CPU training fixture passed, six runs at 8 tokens, resume verified")
+        return
     grade(root, tasks, lambda key, answer: answer)
     require(read(root / "comparison.json")["paired"]["grpo-sft"]["1"]["mean"] == 0, "fixture")
     print("CPU fixture passed, 8 tokens per simulated run, 288 synthetic attempts, resume verified")
@@ -226,9 +247,9 @@ def fixture(root):
 if __name__ == "__main__":
     mode, folder = sys.argv[1:3]
     if mode == "fixture":
-        fixture(Path(folder))
+        fixture(Path(folder), sys.argv[3] if len(sys.argv) > 3 else "all")
     elif mode == "generate":
-        production(Path(folder), Path(sys.argv[3]))
+        production(Path(folder), Path(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "all")
     elif mode == "grade":
         isolated_grade(Path(folder))
     else:

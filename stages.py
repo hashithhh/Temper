@@ -251,7 +251,7 @@ def update(model, opt, scaler, ids, prefix, mask, scores, method):
         if n > 1
         else None
     )
-    kl = entropy = 0.0
+    kl = entropy = objective = 0.0
     grad = None
     overflow = False
     for j in range(n):
@@ -286,6 +286,7 @@ def update(model, opt, scaler, ids, prefix, mask, scores, method):
             if not torch.isfinite(loss):
                 raise ArithmeticError("loss")
             scaler.scale(loss).backward()
+            objective += float(loss.detach())
     if train:
         scaler.unscale_(opt)
         norm = torch.nn.utils.clip_grad_norm_(
@@ -297,6 +298,7 @@ def update(model, opt, scaler, ids, prefix, mask, scores, method):
             scaler.step(opt)
         scaler.update()
     return dict(
+        loss=objective if train else None,
         updated=train and not overflow,
         grad=grad,
         overflow=overflow,
@@ -630,7 +632,7 @@ def experiment(root, method, seed, digest, scale=False, profile=False, *, train_
         )
         rows.append(row)
         used += row["tokens"]
-        print(method, seed, i + 1, used, row["rewards"], flush=True)
+        print(method, seed, i + 1, used, row["rewards"], "loss", row["loss"], flush=True)
         if method in ("weak", "hidden"):
             write(out / "gap-progress.json", gap_report(rows))
         if len(rows) % 4 == 0 or used == target:
