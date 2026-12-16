@@ -53,6 +53,9 @@ def main():
     adapter_commit = subprocess.check_output(
         ['git', 'log', '-1', '--format=%H', '--', 'logs/v2/adapter-manifest.sha256'], text=True
     ).strip()
+    grader_commit = subprocess.check_output(
+        ['git', 'log', '-1', '--format=%H', '--', 'comparison_v2.py'], text=True
+    ).strip()
     gpu_rows = []
     for name in ('gpu-night1.csv', 'gpu-night2.csv'):
         p = Path('logs/v2') / name
@@ -90,6 +93,7 @@ def main():
               '- Amendment: `docs/v2-amendment-2026-12-16.md`.',
               f'- Protocol commit: `{training_lock["commit"]}`.',
               f'- Evaluation code commit: `{evaluation_lock["evaluation_commit"]}`.',
+              f'- Grader resilience commit: `{grader_commit}` (up to three retries on reference checks; persistent failures stop evaluation).',
               f'- Adapter and training-log manifest commit: `{adapter_commit}`.',
               f'- GPU time: approximately {gpu_hours:.2f} GPU-hours from one-minute health samples.',
               f'- Maximum recorded GPU temperature: {max_temp:.0f} °C.',
