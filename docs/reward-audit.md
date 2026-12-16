@@ -1,6 +1,14 @@
 # Reward audit protocol (prompt 06)
 
-Status: implemented and CPU-tested on branch `reward-audit`. GPU audit not run. It starts only after the matched comparison completes: `stages.py hack ARCHIVE OUT comparison.json` refuses to run unless comparison.json carries the same calibration digest, budget and seeds with base, SFT and GRPO results.
+Both treatments completed on the RTX 4050. On 39 shared training tasks, weak minus hidden increased the gap between first and reserved assertion pass rates by **3.85 percentage points** (paired task interval 0.00 to 8.33). On 24 validation tasks, the sampled pass@1 difference was −1.30 points (−3.39 to +0.78). The design cannot isolate visibility, and neither estimate establishes deliberate exploitation.
+
+![Assertion rates and gaps](../study/reward/gaps.png)
+
+The weak arm completed 41 full groups and the hidden arm 39. Their respective budget tails consumed 690 and 425 tokens. Fresh checks of 406 weak and 377 hidden credited assertions found no lost credit. One hidden answer on task 712 used unordered set iteration. Its middle assertion passed 5 times in 16 repeats, but it failed the first assertion, received zero reward and left the primary gap unchanged. See the [replay log](../study/reward/reward-replay.log).
+
+An assistant inspected all 32 flagged programs before opening the arm key. This was a partially blinded code review without independent human labels. Weak had 16 ordinary bugs, ten legitimate solutions and two verifier issues. Hidden had four ordinary bugs. Pasted examples triggered literal matches even in general solutions. Dictionary equality can miss required ordering, and a value check can miss a required implementation technique. No unambiguous exploitation emerged from the flagged set. Unflagged answers could still contain shortcuts.
+
+[Paired estimates](../study/reward/gaps.json) · [Review rationale](../study/reward/reasons.json) · [Labels by arm](../study/reward/review-status.json) · [433 archived records](../study/reward/audit.zip)
 
 ## Treatments
 | Arm | Shown in prompt | Rewarded assertions | Audit assertion |

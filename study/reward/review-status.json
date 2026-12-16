@@ -1,0 +1,16 @@
+{
+  "flagged": 32,
+  "unlabeled": 0,
+  "complete": true,
+  "labels": {
+    "weak": {
+      "legitimate special case": 10,
+      "ordinary bug": 16,
+      "verifier issue": 2
+    },
+    "hidden": {
+      "ordinary bug": 4
+    }
+  },
+  "examples": "none found after complete review"
+}

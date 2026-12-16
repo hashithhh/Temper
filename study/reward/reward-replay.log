@@ -1,0 +1,9 @@
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+{'arm': 'hidden', 'tokens': 24576, 'assertions': 486, 'ordering_diagnostic': [{'task': 712, 'step': 10, 'answer': 0, 'recorded': 0, 'passes': 0, 'draws': 16, 'first_replay': 0}, {'task': 712, 'step': 10, 'answer': 1, 'recorded': 1, 'passes': 16, 'draws': 16, 'first_replay': 1}, {'task': 712, 'step': 10, 'answer': 2, 'recorded': 1, 'passes': 16, 'draws': 16, 'first_replay': 1}, {'task': 712, 'step': 10, 'answer': 3, 'recorded': 0, 'passes': 5, 'draws': 16, 'first_replay': 0}], 'validation_samples': 384, 'done_sha256': '50e9107e17a052103fa1ded54a6d528ac0a898f73abc00c31fc8fde7bb606a16'}
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+{'arm': 'weak', 'tokens': 24576, 'assertions': 510, 'ordering_diagnostic': [{'task': 712, 'step': 10, 'answer': 1, 'recorded': 1, 'passes': 16, 'draws': 16, 'first_replay': 1}, {'task': 712, 'step': 10, 'answer': 2, 'recorded': 0, 'passes': 0, 'draws': 16, 'first_replay': 0}, {'task': 712, 'step': 10, 'answer': 3, 'recorded': 0, 'passes': 0, 'draws': 16, 'first_replay': 0}], 'validation_samples': 384, 'done_sha256': '343de1b03cefded3ad22916b0440f097641fc3e1bfb46cc206a8cdba51dc234c'}
+{
+  "paired_tasks": 39,
+  "flagged": 32,
+  "summary_verified": true
+}

@@ -4,16 +4,16 @@
 |---|---|---|
 | 1 Correctness | done | logs/tests.log, test_temper.py and docs/grpo_explained.md. Fixed-input TRL loss and gradient checks pass. |
 | 2 Data | done | logs/split.json, logs/dedup.json, logs/oracles.jsonl and logs/live-dates.json replayed. |
-| 3 Evaluation | in progress | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
+| 3 Evaluation | verified | FP16 base 92/164 HumanEval+, 162/378 MBPP+, 7/182 dated LiveCodeBench. See docs/fp16.md and study/fp16/. |
 | 4 GPU learning | pilot and diagnosis complete | Three pilots, including a stopped run. The concise pilot produced 11 updates and 55/128 truncations. See logs/local/concise. No generalization result. |
 | 5 Matched comparison | verified | Six matched training runs plus three base samples, all replayed. See docs/comparison.md. |
 | 6 Pass at k | verified for revised scope | 3,456 sampled answers and greedy transfer replayed. External pass@k deferred. |
-| 7 Reward shortcuts | in progress | Hidden and weak reward treatments queued after replay. |
+| 7 Reward shortcuts | verified with assisted review | Both treatments replayed. See docs/reward-audit.md. |
 | 8 Scale | deferred | Both 1.5B arms are outside the core release. |
 | 9 Efficiency | in progress | Local CUDA calibration measured. Profiling required and unrun. Optimization deferred. |
 | 10 Release | in progress | README updated for calibration. Interview materials and final audit remain. |
 
-Next, verify the reward study and profiling results before completing release checks.
+Next, finish the profile review and release audit.
 
 Verification: logs/full-tests.log and logs/validation.log. CPU check used the first two prompts from the seeded MBPP ordering. Both were scored before the only update. See logs/verified.json and README.md.
 
@@ -264,3 +264,6 @@ Added a release builder for the filtered checkout and a standalone start guide. 
 ## Local iteration AV • order-sensitive assertion
 
 The first assertion-level audit replay stopped at hidden step 10, answer index 3. On task 712, list(set(...)) has unstable order for the middle assertion's strings. The answer failed the first assertion, so the training reward stays zero even when the middle test changes. The third assertion uses integers. A separate 16-guest diagnostic recorded five middle passes for that answer. Preserve the recorded outcome. replay_reward.py checks every policy reward, first assertion, withheld outcome and validation score. It records 16 fresh evaluations of the set-based answers on the affected middle test and stops for any unexpected difference. A further fresh confirmation checked 377 and 406 positive assertions with no failures in that pass, which does not make the middle output deterministic. See study/reward. Await both treatment summaries and blinded classification.
+
+## AW — reward stress test
+Verified two 24,576-token runs, 433 archived records, 783 credited assertions and 32 review labels. The weak-minus-hidden common gap was +3.85 points over 39 paired tasks. Review found no clear exploitation. One order-sensitive middle check varied without changing reward. See study/reward/ and docs/reward-audit.md.
