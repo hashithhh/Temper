@@ -42,3 +42,13 @@ The denominator avoids division by zero. Each answer has equal weight regardless
 8. **How does rejection SFT differ?** It maximizes likelihood only on accepted frozen-base answers. GRPO can also reduce probability on relatively poor samples and generates from the current policy.
 9. **How fair is the token budget?** Equal rollout tokens control one major cost. Scoring, sequence lengths, gradient work and wall time can still differ. The base has zero training tokens.
 10. **Would higher pass@1 prove new capability?** No. It can reflect probability concentrating on existing solutions. I would inspect higher k, paired problem outcomes, uncertainty and contamination before interpreting it.
+
+## v2 findings
+
+GRPO beat rejection SFT by 1.69 percentage points on sampled pass@1. The paired 95% interval ran from +0.77 to +2.67 points. We resampled problems while keeping each problem’s results together. That measures how much the answer might change with a different mix of tasks. It holds the training seeds fixed. The [post hoc analysis](v2-results.md#robustness-post-hoc) also resampled seeds and still favored GRPO, but a few seeds tell us little about rare bad runs.
+
+**Why didn’t SFT move more?** It did move slightly above frozen, but its interval includes zero. SFT imitates passing answers from the frozen sampler. GRPO can also use failed answers in mixed groups to change which answers it prefers. That is one possible explanation. The experiment changed the sampler and learning rule together, so it cannot identify the cause.
+
+**Did GRPO learn new solutions?** Its lead shrank at pass@8. If a model already sometimes gets an answer right, making that answer more likely helps most on the first try. With more tries both models have a chance to find it. Correctness scores alone cannot tell us whether the underlying strategies changed.
+
+**Was the comparison fair after the amendment?** Both methods had equal generation budgets. Training costs could differ because they update on different groups. The team halved evaluation attempts for every arm before generating held-out answers. That reduced precision and ruled out pass@16. The [calibration gate](v2-results.md#base-calibration) used greedy generation with more room to finish, so it answers a different question.

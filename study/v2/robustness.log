@@ -1,0 +1,11 @@
+seed, GRPO minus SFT, GRPO minus frozen (pp)
+17 2.0 2.625
+42 1.25 1.1875
+91 1.8124999999999998 3.0625
+95% percentile intervals (pp) [[0.5        0.79166667]
+ [2.97916667 3.8125    ]]
+base 1014 21.125 flagged 1002
+sft 464 9.666666666666666 flagged 461
+grpo 676 14.083333333333334 flagged 671
+Nested intervals (pp) [[0.54166667 1.14583333]
+ [2.85416667 3.47916667]]

@@ -1,0 +1,32 @@
+{
+  "grpo-17": {
+    "tokens": 245760,
+    "groups": 404,
+    "updates": 128
+  },
+  "grpo-42": {
+    "tokens": 245760,
+    "groups": 417,
+    "updates": 120
+  },
+  "grpo-91": {
+    "tokens": 245760,
+    "groups": 421,
+    "updates": 127
+  },
+  "sft-17": {
+    "tokens": 245760,
+    "groups": 404,
+    "updates": 146
+  },
+  "sft-42": {
+    "tokens": 245760,
+    "groups": 406,
+    "updates": 141
+  },
+  "sft-91": {
+    "tokens": 245760,
+    "groups": 414,
+    "updates": 158
+  }
+}

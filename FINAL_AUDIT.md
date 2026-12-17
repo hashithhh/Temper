@@ -1,8 +1,8 @@
 # Temper release audit
 
-**Verdict — ready for a private portfolio release under the [revised scope](SCOPE.md).** All twelve active phases have evidence. The original thirteen-phase plan remains incomplete. The experiment supports an inconclusive comparison at a fixed rollout budget. It establishes neither superiority nor equivalence.
+**v2 complete under the [amended protocol](docs/v2-amendment-2026-12-16.md).** The registered task bootstrap favors GRPO under the tested conditions. The [report](docs/v2-results.md) documents the earlier amendment, post hoc checks, cap rates and balanced power mode. See [claim sources](docs/claim-audit.md).
 
-## Evidence by phase
+## Historical v1 evidence by phase
 
 | Phase | Check and outcome |
 |---|---|
@@ -16,10 +16,10 @@
 | 07 | Deferred both 1.5B arms. No scaling or quantization inference. |
 | 08 | [GPU profile](docs/profile.md) found generation dominated three warm successful updates. The trace digest was checked locally. Compact timing and operator records ship with the source. |
 | 09 | [Linux setup](docs/reproduce.md), [fresh installation](logs/local/ci/fresh-install.log), CPU fixtures, fault tests, notebook validation and archived replay cover reproducibility. GPU runs used the local laptop. |
-| 10–11 | [README](README.md), [offline demo](docs/demo.md), [40 questions](docs/interview.md), [pitches](docs/project_pitch.md) and [résumé](docs/resume.md) link claims to measurements. |
+| 10–11 | [README](README.md), [offline demo](docs/demo.md), [Interview questions](docs/interview.md), [pitches](docs/project_pitch.md) and [résumé](docs/resume.md) link claims to measurements. |
 | 12 | [Release builder](build_release.py) checks filtered history, archive CRCs, cloned Git objects, file equality, documentation, demo output and independent statistics. Run from the filtered checkout only. |
 
-## Findings by severity
+## Historical v1 findings by severity
 
 **Critical — resolved.** The early zero and pilots alone could not support a comparison. Calibration, six trained runs, frozen controls and independent [pass@k estimates](study/matched/independent.json) now exist. The original local history contained checkpoint binaries. The private export excludes them and preserves the working repository separately.
 
@@ -29,17 +29,16 @@
 
 **Minor — reproducibility limits.** The large profiler trace remains local. Trace timings vary. The reward plot is a separate file required for repacking. Reproduction instructions include that copy. Notebook validation does not prove a hosted runtime executed.
 
-## Original exit criteria and reproduction
+## Historical v1 exit criteria and reproduction
 
 Criteria 1–5, 7 and 10 have evidence within the local study design. Criteria 6 and 9 are partial against the original plan. External multi-sample pass@k and a controlled optimization benchmark remain deferred. Criterion 8 is deferred in full. There is no measured speedup or external sampled gain. No further hardware run is required for the revised scope.
 
-From the source root run `python3 -I -S demo.py`. With the [documented environment and cached data](docs/reproduce.md), run `bash check_fixtures.sh`, `bash verify_pending.sh` and `python validate_notebook.py`. The clean CPU run passed 13 fixture tests and 66 workflow tests, with overlap between suites. Recomputed comparison statistics and demo output matched saved results. The 433-record reward ZIP was rebuilt byte for byte. Full GPU regeneration requires the pinned weights and datasets. The ZIP and bundle omit those downloads and optimizer state.
+From the source root run `python3 -I -S demo.py`. With the [documented environment and cached data](docs/reproduce.md), run `bash check_fixtures.sh`, `bash verify_pending.sh` and `python validate_notebook.py`. The fixture and workflow suites overlap. Recomputed comparison statistics and demo output matched saved results. The reward ZIP was rebuilt byte for byte. Full GPU regeneration requires the pinned weights and datasets. The ZIP and bundle omit those downloads and optimizer state.
 
 To create a new release, run `python build_release.py ../Temper-release` with a fresh target from clean filtered main, then `(cd ../Temper-release && sha256sum -c SHA256SUMS)`. Use START.txt to restore the bundle.
 
 ## Résumé entry
 
-**Temper — PyTorch, LoRA, GRPO, CUDA**  
-Compared GRPO and rejection-sampling SFT on a 0.5B code model across three seeds and 147,456 generated training tokens on a 6 GB GPU. Evaluated 3,456 held-out completions and measured a −0.87 percentage-point pass@1 difference (paired 95% interval −2.08 to +0.26).
+GRPO beat rejection-sampling SFT by +1.7 pp pass@1 (95% CI +0.8 to +2.7) on 200 held-out MBPP+ tasks across 3 seeds, in a pre-registered comparison; SFT showed no significant gain over the frozen base.
 
-Designed and built by Hashith Alakunta.
+The interval conditions on the selected seeds. Sampling was amended before evaluation.

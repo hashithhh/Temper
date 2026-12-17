@@ -4,7 +4,7 @@ Under equal generated training tokens, how does GRPO compare with rejection-samp
 
 This plan governs the core release. Keep the original numbered prompts as the technical specification except for the changes below. Use the local RTX 4050 6 GB or free compute. Keep the repository private. The [status ledger](STATUS.md) separates measured results from plans.
 
-The [locked v2 protocol](docs/comparison-plan-v2.md) covers the planned follow-up. The table below describes v1.
+The [locked v2 protocol](docs/comparison-plan-v2.md) governs the completed follow-up. The [amendment](docs/v2-amendment-2026-12-16.md) preceded sampling. See the [v2 results](docs/v2-results.md). The table below describes v1.
 
 | Phase | Original requirement | Core release decision |
 |---|---|---|

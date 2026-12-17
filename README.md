@@ -18,9 +18,21 @@ Designed and built by Hashith Alakunta.
 
 The v2 comparison sampled 8 attempts per task across 200 held-out tasks, 3 arms and 3 seeds. The primary interval is conditional on seeds 17, 42 and 91. pass@4 and pass@8 are descriptive.
 
-[Reproduce](docs/reproduce.md) · [Full v2 results](docs/v2-results.md) · [v1 analysis](docs/comparison.md) · [Five-minute demo](docs/demo.md) · [Evidence ledger](docs/evidence.md)
+[Reproduce](docs/reproduce.md) · [Full v2 results](docs/v2-results.md) · [v1 analysis](docs/comparison.md) · [Offline demo](docs/demo.md) · [Evidence ledger](docs/evidence.md)
+
+GRPO mainly sharpened pass@1; the gap narrows at pass@8, consistent with RL concentrating the base model's existing distribution rather than adding new solutions.
+
+That interpretation is a hypothesis. The experiment measured correctness and did not track distinct solution strategies.
+
+## Limitations
+
+The v2 evidence covers one 0.5B model, one benchmark family and three fixed seeds. The effect is modest and the gap narrows at pass@8. The primary interval measures task uncertainty. [Post hoc seed checks](docs/v2-results.md#robustness-post-hoc) also favor GRPO, with limited information about unseen seeds.
+
+The 192-token cap was reached by 21.13% of frozen answers, 9.67% of SFT answers and 14.08% of GRPO answers. The [greedy calibration](docs/v2-results.md#base-calibration) used a different pool and length budget. The laptop stayed in balanced power mode because ACPI rejected performance mode.
 
 ## v1 comparison
+
+v1 and v2 use different held-out pools; their numbers are not comparable.
 
 | Model | Sampled pass@1 | pass@4 | pass@8 | pass@16 | Greedy LiveCodeBench solves |
 |---|---:|---:|---:|---:|---:|
@@ -36,7 +48,7 @@ Sampled scores use **24 held-out MBPP training-pool tasks × 16 attempts × 3 se
 
 ## Try the evidence offline
 
-From the repository root, with Python 3.11 or later, run the following command. It reads saved records without executing submissions or loading a model.
+From the repository root, with the [recorded Python environment](logs/local/ci/cpu-packages.txt), run the following command. It reads saved records without executing submissions or loading a model.
 
 ```bash
 python3 -I -S demo.py
@@ -44,7 +56,7 @@ python3 -I -S demo.py
 
 With NumPy installed, `python verify_comparison.py` checks the archive hash, splits, token totals and all four pass@k contrasts. It computes failure probabilities by sampling without replacement, independently of [the main implementation](passk.py).
 
-## How the study works
+## How the v1 study works
 
 ```mermaid
 flowchart LR
@@ -67,7 +79,7 @@ flowchart LR
 - **Grading.** Training answers use CPython-WASI. Linux benchmark workers apply resource limits and seccomp. The training harness shares guest state with the answer and trusts guest output. [Independent credit checks](verify_successes.py) rechecked every credited assertion in a fresh guest. Small test suites can still reward incorrect programs. These adapted local graders limit comparison with official leaderboards.
 - **Statistics.** Average seeds within task, subtract the methods and resample the same tasks 10,000 times. The interval conditions on these seeds. Only 24 independent task IDs contribute to the primary comparison. Capped and duplicate samples stay in the denominator. [Per-seed records](study/matched/analysis.json)
 
-## What went wrong
+## What went wrong in v1 and its pilots
 
 The 128-token training pilot capped 85/128 answers. Raising the cap to 192 produced eight uniform-reward groups and zero updates before the stop rule fired. A concise instruction produced eleven updates in 32 groups, with 55/128 answers still capped. The second half scored lower on different prompts. [Original pilot](logs/local/pilot-verify.json) · [Stopped pilot](logs/local/cap192/summary.json) · [Concise pilot](logs/local/concise/summary.json)
 
@@ -94,10 +106,10 @@ In a separate [single-seed audit](docs/reward-audit.md), the weak treatment wide
 | Inspect the reward treatments | [Protocol](docs/reward-audit.md), [implementation](reward_audit.py) |
 | Inspect GPU timing | [Measured profile](docs/profile.md), [operator table](study/profile/operators.txt) |
 | Understand a training step | [Loss](docs/grpo_explained.md), [profiler](profile_training.py) |
-| Prepare for interviews | [40 questions](docs/interview.md), [pitches](docs/project_pitch.md), [résumé drafts](docs/resume.md) |
+| Prepare for interviews | [Interview questions](docs/interview.md), [pitches](docs/project_pitch.md), [résumé drafts](docs/resume.md) |
 | Check remaining limits | [Final audit](FINAL_AUDIT.md), [Scope decisions](SCOPE.md), [status](STATUS.md) |
 
-The [revised scope](SCOPE.md) defers external sampled suites, 1.5B scaling and speedup experiments. The observed results describe one model and training budget. A larger locked evaluation pool would improve precision.
+The [revised scope](SCOPE.md) defers external sampled suites, 1.5B scaling and speedup experiments. The observed results describe one model and training budget. See the [numerical claim ledger](docs/claim-audit.md).
 
 ## Sources and attribution
 

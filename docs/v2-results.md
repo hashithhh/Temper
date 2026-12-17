@@ -61,3 +61,39 @@ The owner-approved amendment reduced attempts from 16 to 8 before any held-out a
 ## Limits
 
 Eight attempts reduce precision relative to the locked 16-attempt design. The confidence interval measures task-sampling uncertainty conditional on these seeds. Secondary results do not override the primary contrast.
+
+## Robustness (post hoc)
+
+All three seeds favored GRPO. Differences below are sampled pass@1 percentage points. The extra precision shows the exact seed fractions before rounding.
+
+| Seed | GRPO − rejection SFT | GRPO − frozen |
+|---|---:|---:|
+| 17 | +2.0000 | +2.6250 |
+| 42 | +1.2500 | +1.1875 |
+| 91 | +1.8125 | +3.0625 |
+| Hierarchical 95% CI | +0.54 to +2.85 | +1.15 to +3.48 |
+| Crossed 95% CI | +0.50 to +2.98 | +0.79 to +3.81 |
+
+The hierarchical bootstrap sampled 200 tasks with replacement and then three paired seeds with replacement independently within each sampled task. Since each training seed actually spans all tasks, the crossed check drew one common set of three seeds per replicate. Both procedures kept the arms paired, used 10,000 draws with NumPy default_rng seed 42 and took percentile endpoints. Both intervals exclude zero for both contrasts. Three observed seeds give limited information about unseen training runs. The registered task-only interval remains primary.
+
+[Cell counts and source digests](../study/v2/counts.csv) come from the locked task order and the local answers and scores for each arm and seed. A status of zero counts as a pass. Run `python study/v2/robustness.py` to reproduce the [output](../study/v2/robustness.log).
+
+### Amendment timing
+
+Commit `69d4b31a815b8386537e75d5344b9e5fc6832d72` recorded the amendment on 2026-12-16 at 23:11:09 IST. Local creation times on the same date were 23:11:23.675 for the evaluation GPU log, 23:11:31.364 for the evaluation lock and 23:11:37.964 for the first held-out answer. The [timing record](../study/v2/timing.log) uses filesystem metadata for untracked files. Those times support the sequence but lack independent Git timestamps. Synthetic fixtures are excluded.
+
+## Base calibration
+
+The [gate](../gate.py) subtracted five percentage points from 43.7%, giving 38.7% or at least 147 passes. The [local calibration](fp16.md) used one greedy prefilled completion per task, up to 1,024 tokens, across all 378 MBPP+ tasks. It passed with 162/378 (42.86%). The v2 frozen score of 32.25% is 1,548 passes in 4,800 sampled attempts on the selected 200 tasks, at temperature 1 and a 192-token limit. The prompt, selection, decoding and length budget changed together. This comparison cannot isolate their individual effects or establish a regression.
+
+| Arm | Answers using all 192 tokens | Fraction | No stop token |
+|---|---:|---:|---:|
+| Frozen | 1,014/4,800 | 21.13% | 1,002 |
+| Rejection SFT | 464/4,800 | 9.67% | 461 |
+| GRPO | 676/4,800 | 14.08% | 671 |
+
+[Sampling](../stages.py) counts a stop token at the final position toward length. The narrower truncation flag requires no stop token. All attempts remain in the denominator.
+
+## Limitations and interpretation
+
+Frozen and GRPO hit the cap on more than 10% of answers. Length constraints could affect arms differently. The effect is modest and restricted to this model size, benchmark family and seed set. GRPO’s lead over SFT narrows from 1.69 points at pass@1 to 0.83 points at pass@8 using unrounded scores. This pattern is consistent with shifting probability toward existing solutions. The study cannot establish whether new strategies emerged.
