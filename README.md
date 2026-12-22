@@ -58,7 +58,7 @@ Run `python study/v2/figure.py --check` for the [figure data](study/v2/figure.py
 
 ## Sources and attribution
 
-Designed and built by Hashith Alakunta.
+Sole developer: Hashith Alakunta.
 
 [DeepSeekMath](https://arxiv.org/abs/2402.03300) introduces GRPO. [TRL](https://github.com/huggingface/trl/tree/v0.24.0) supplies a fixed-input reference. For pass@k and sampling budgets see [Chen et al.](https://arxiv.org/abs/2107.03374) and [Yue et al.](https://arxiv.org/abs/2504.13837).
 
