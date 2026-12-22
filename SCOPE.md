@@ -1,8 +1,8 @@
-# Temper • revised placement study
+# Temper study scope
 
 Under equal generated training tokens, how does GRPO compare with rejection-sampling SFT on Qwen2.5-Coder-0.5B-Instruct? Measure first-attempt correctness and whether the difference changes with more attempts. A negative, mixed or inconclusive result is a valid outcome.
 
-This plan governs the core release. Keep the original numbered prompts as the technical specification except for the changes below. Use the local RTX 4050 6 GB or free compute. Keep the repository private. The [status ledger](STATUS.md) separates measured results from plans.
+This plan governs the core release. Use the local RTX 4050 6 GB or free compute. Keep the repository private. The [status ledger](STATUS.md) separates measured results from plans.
 
 The [locked v2 protocol](docs/comparison-plan-v2.md) governs the completed follow-up. The [amendment](docs/v2-amendment-2026-12-16.md) preceded sampling. See the [v2 results](docs/v2-results.md). The table below describes v1.
 
@@ -15,7 +15,7 @@ The [locked v2 protocol](docs/comparison-plan-v2.md) governs the completed follo
 | 06 | Matched reward stress test | Keep both treatments, independent assertion, duplicate checks, manual review, gaps and examples when available. Disclose the visibility and test-count confound. |
 | 07 | 1.5B quantized base and trained comparison | Defer both. No claim about model size or quantization effects. |
 | 08 | Profile and benchmark an optimization | Keep CPU/CUDA profiling, timing, throughput, peak memory and bottleneck analysis. Defer optimization and speedup claims. |
-| 09–12 | Clean reproduction, README, placement materials and final audit | Keep all, including CI fixtures, recovery tests, plots, 40 interview questions, pitch, résumé, offline demo and verified release archive. |
+| 09–12 | Reproduction and release audit | Keep CI fixtures, recovery tests, plots, the offline demo and release checks. |
 
 ## Compute and measurement rules
 

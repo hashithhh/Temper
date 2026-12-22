@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-set -eu
-export CUDA_VISIBLE_DEVICES=""
-python build_notebook.py
-python make_stages.py
-python -m unittest -v test_calibration test_live_eval test_laptop test_fetch
-python -m unittest -v test_audit test_public test_temper test_workflow test_ingest test_passk test_docs test_dates test_stages test_reward_audit test_interview test_links test_matched_report test_profile_training test_successes
-python verify_comparison.py | cmp - study/matched/independent.json
-python passk.py | cmp - logs/pilot-passk.json
-python live_dates.py | cmp - logs/live-select.log
+set -euo pipefail
+export PYTHONPATH=src CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+export MPLBACKEND=Agg
+python -m scripts.build_notebook
+python -m scripts.make_stages
+python -m unittest -v tests.test_calibration tests.test_live_eval tests.test_laptop tests.test_fetch
+python -m unittest -v tests.test_audit tests.test_public tests.test_temper tests.test_workflow \
+    tests.test_ingest tests.test_passk tests.test_docs tests.test_dates tests.test_stages \
+    tests.test_reward_audit tests.test_verify_v2 tests.test_sources tests.test_links \
+    tests.test_matched_report tests.test_profile_training tests.test_successes
+python verify_v2.py
+python -m analysis.verify_comparison | cmp - study/matched/independent.json
+python -m analysis.passk | cmp - logs/pilot-passk.json
+python -m evaluation.live_dates --check | cmp - logs/live-select.log
 echo 'Pilot and date replays match.'

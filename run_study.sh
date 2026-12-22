@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Linux. Run from the repository root in the prepared CUDA environment.
 set -euo pipefail
+export PYTHONPATH=src
 if (( $# != 2 )); then
     echo 'Usage: bash run_study.sh OWN_CALIBRATION_DIRECTORY NEW_STUDY_DIRECTORY' >&2
     exit 2
@@ -18,14 +19,14 @@ cp -r "$src" "$out"
 export TEMPER_NONCE=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["nonce"])' "$out/calibration/gate.json")
 git rev-parse HEAD > "$out/pilot-revision.txt"
 exec > >(tee "$job/study.log") 2>&1
-pilot=(python -u learn.py --tokens 192 --every 4)
+pilot=(python -u -m learn --tokens 192 --every 4)
 TEMPER_PAUSE_AFTER=4 "${pilot[@]}" --out "$out/learning" | tee -a "$out/run.log"
 "${pilot[@]}" --out "$out/learning" | tee -a "$out/run.log"
 mkdir "$out/replay"
 cp -r "$out/learning/checkpoint-4" "$out/replay/"
 TEMPER_PAUSE_AFTER=8 "${pilot[@]}" --out "$out/replay"
 mv "$out/replay" "$job/replay"
-python verify_pilot.py "$out/learning" "$job/replay" | tee "$job/verified.json"
+python -m analysis.verify_pilot "$out/learning" "$job/replay" | tee "$job/verified.json"
 python - "$job" <<'PY'
 import json, shutil, sys
 from pathlib import Path

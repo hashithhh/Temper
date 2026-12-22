@@ -6,7 +6,7 @@
 
 | Phase | Check and outcome |
 |---|---|
-| 00 | [Claim ledger](docs/evidence.md) separates fixtures, reference controls, early pilots and actual generations. [GRPO checks](test_temper.py) compare fixed-input loss and gradients to TRL. No full training-trajectory parity claim. |
+| 00 | [Claim ledger](docs/evidence.md) separates fixtures, reference controls, early pilots and actual generations. [GRPO checks](tests/test_temper.py) compare fixed-input loss and gradients to TRL. No full training-trajectory parity claim. |
 | 01 | [CUDA recovery](logs/local/cuda-recovery.log) checked a tiny model and optimizer on the RTX 4050 Laptop. [Pilot verification](logs/local/concise/verified.json) covered real checkpoint replay. Cloud persistence remains untested. |
 | 02 | [FP16 calibration](docs/fp16.md) cleared both gates with 92/164 HumanEval+ and 162/378 MBPP+. Dated LiveCodeBench scored 7/182. Precision, prompt and cap changed from the CPU zero, so causal attribution is unavailable. |
 | 03 | [Original](logs/local/pilot-verify.json), [stopped](logs/local/cap192/verified.json) and [concise](logs/local/concise/summary.json) pilots took 9, 0 and 11 updates respectively. Real parameter updates do not establish improved generalization. |
@@ -16,8 +16,8 @@
 | 07 | Deferred both 1.5B arms. No scaling or quantization inference. |
 | 08 | [GPU profile](docs/profile.md) found generation dominated three warm successful updates. The trace digest was checked locally. Compact timing and operator records ship with the source. |
 | 09 | [Linux setup](docs/reproduce.md), [fresh installation](logs/local/ci/fresh-install.log), CPU fixtures, fault tests, notebook validation and archived replay cover reproducibility. GPU runs used the local laptop. |
-| 10–11 | [README](README.md), [offline demo](docs/demo.md), [Interview questions](docs/interview.md), [pitches](docs/project_pitch.md) and [résumé](docs/resume.md) link claims to measurements. |
-| 12 | [Release builder](build_release.py) checks filtered history, archive CRCs, cloned Git objects, file equality, documentation, demo output and independent statistics. Run from the filtered checkout only. |
+| 10–11 | The [README](README.md), [offline demo](docs/demo.md) and [loss derivation](docs/grpo_explained.md) link claims to measurements. |
+| 12 | [Release builder](scripts/build_release.py) checks filtered history, archive CRCs, cloned Git objects, file equality, documentation, demo output and independent statistics. Run from the filtered checkout only. |
 
 ## Historical v1 findings by severity
 
@@ -33,12 +33,6 @@
 
 Criteria 1–5, 7 and 10 have evidence within the local study design. Criteria 6 and 9 are partial against the original plan. External multi-sample pass@k and a controlled optimization benchmark remain deferred. Criterion 8 is deferred in full. There is no measured speedup or external sampled gain. No further hardware run is required for the revised scope.
 
-From the source root run `python3 -I -S demo.py`. With the [documented environment and cached data](docs/reproduce.md), run `bash check_fixtures.sh`, `bash verify_pending.sh` and `python validate_notebook.py`. The fixture and workflow suites overlap. Recomputed comparison statistics and demo output matched saved results. The reward ZIP was rebuilt byte for byte. Full GPU regeneration requires the pinned weights and datasets. The ZIP and bundle omit those downloads and optimizer state.
+From the source root run `python3 -I -S demo.py`. With the [documented environment and cached data](docs/reproduce.md), run `bash check_fixtures.sh`, `bash verify_pending.sh` and `python -m scripts.validate_notebook`. The fixture and workflow suites overlap. Recomputed comparison statistics and the [historical demo](analysis/demo_v1.py) matched saved results. The reward ZIP was rebuilt byte for byte. Full GPU regeneration requires the pinned weights and datasets. The ZIP and bundle omit those downloads and optimizer state.
 
-To create a new release, run `python build_release.py ../Temper-release` with a fresh target from clean filtered main, then `(cd ../Temper-release && sha256sum -c SHA256SUMS)`. Use START.txt to restore the bundle.
-
-## Résumé entry
-
-GRPO beat rejection-sampling SFT by +1.7 pp pass@1 (95% CI +0.8 to +2.7) on 200 held-out MBPP+ tasks across 3 seeds, in a pre-registered comparison; SFT showed no significant gain over the frozen base.
-
-The interval conditions on the selected seeds. Sampling was amended before evaluation.
+To create a new release, run `python -m scripts.build_release ../Temper-release` with a fresh target from clean filtered main, then `(cd ../Temper-release && sha256sum -c SHA256SUMS)`. Use START.txt to restore the bundle.

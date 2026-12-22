@@ -1,17 +1,33 @@
-# Five-minute offline walkthrough
+# Five-minute offline walkthrough of Temper v2
 
-Use Python 3.11 or newer from the project root. The demo reads bundled records without network access, model weights, third-party libraries or execution of generated answers.
+With equal generated training tokens, GRPO led rejection SFT by **+1.69 percentage points at sampled pass@1** (paired 95% CI +0.77 to +2.67). Open the [figure](../study/v2/results.png) and [report](v2-results.md). From the repository root, run this with Python and NumPy.
 
 ```bash
 python3 -I -S demo.py
+python verify_v2.py
+python study/v2/figure.py --check
 ```
 
-**Minute 1 · Question.** Open the [locked plan](comparison-plan.md). Explain why a generated-token budget lets both trainers spend the same rollout allowance. SFT throws away failed responses. GRPO uses both successes and failures in mixed groups. Optimization work and total device time can differ.
+The demo needs only Python. Its paired task interval uses Python’s random generator and appears alongside the recorded NumPy interval. The verifier reproduces the recorded draws and checks the tables. The figure check reads [counts](../study/v2/counts.csv) and [saved estimates](../study/v2/comparison.json) offline. It requires no model, GPU or dataset. It cannot independently verify the underlying grades.
 
-**Minute 2 · Calibration.** Point to 92/164 and 162/378, above the prespecified gates of 86 and 147. Read the [known control exception](fp16.md). These are scores of the untrained checkpoint. The demo recounts saved verdicts. It cannot rerun sandbox tests without data.
+## Minute 1 · Count the passes
 
-**Minute 3 · Failure.** Show the [CPU answer](../study/lcb-cpu/abc399_a.json) and the [FP16 answer](../study/fp16/live/abc399_a.json) for the same problem. Contrast 0/182 and 7/182. Precision, hardware, batch size and token cap changed together. Show the [12-task diagnostic](../logs/local/cap-results.json) and explain its limited coverage.
+Read the three totals. Frozen passed 1,548 of 4,800 answers (32.25%), rejection SFT passed 1,577 (32.85%) and GRPO passed 1,658 (34.54%). Each arm covers 200 held-out MBPP+ tasks, three fixed seeds and eight attempts. Sampled pass@1 uses all eight answers to estimate the chance that one random draw passes.
 
-**Minute 4 · Learning.** Use [the objective](../temper.py#L25) and [derivation](grpo_explained.md). At a fresh update the detached probability ratio is one and its gradient can still be nonzero. The 192-token original-prompt run stopped at eight groups. All four answers agreed on reward within every group, leaving zero relative advantages. The concise run made eleven updates, with 55/128 answers still capped. Discuss why improved training reward cannot settle generalization.
+## Minute 2 · Follow a training answer
 
-**Minute 5 · Decision.** If the snapshot contains the verified comparison, read the GRPO minus SFT difference at pass@1 and pass@16. An interval spanning zero leaves the direction uncertain. The interval resamples 24 tasks and conditions on three seeds. If the comparison is unavailable, say so and end with the [latest verification status](../STATUS.md). Never use a pilot to fill a missing result.
+Open the [sampler and update](../training/stages.py#L211). The [training sandbox](../src/wasm_runner.py) runs assertions on each answer. Rejection SFT fits passing answers from the frozen model. GRPO compares answers from the current policy within the same prompt. When every reward agrees, GRPO skips the update. Show the [six runs](../study/v2/training.json). Each generated 245,760 tokens, but the update counts differ.
+
+## Minute 3 · Show what changed
+
+Compare the [locked plan](comparison-plan-v2.md) with the [2026-12-16 amendment](v2-amendment-2026-12-16.md). After training and before evaluation, the team cut attempts from 16 to 8 per task, arm and seed. All tasks and seeds remained. The [timing record](v2-results.md#amendment-timing) documents the sequence. The [isolated grader](../evaluation/judge.py) checked 14,400 answers. There are too few attempts to estimate pass@16.
+
+## Minute 4 · Read the intervals
+
+Find the zero line. GRPO minus rejection SFT is +1.69 points (+0.77 to +2.67). GRPO minus frozen is +2.29 (+1.38 to +3.23). Rejection SFT minus frozen is +0.60 (−0.38 to +1.58). That last interval includes zero. The [replay](../study/v2/figure.py) averages the paired differences over seeds within each task, then resamples tasks 10,000 times. The intervals condition on seeds 17, 42 and 91.
+
+## Minute 5 · Explain the smaller gap
+
+At pass@8, GRPO solved 361 of 600 task-seed pairs and rejection SFT solved 356. The difference is 5 / 600 × 100, or +0.83 points rounded to two decimals. More attempts narrowed the gap. The evidence covers one 0.5B model and one benchmark family. It cannot tell us whether the model learned new solution strategies.
+
+For context, [v1 was inconclusive](comparison.md). The separate `python3 -I -S analysis/demo_v1.py` command replays the earlier calibration, pilots and v1 comparison.

@@ -15,3 +15,5 @@ core
 .env
 .env.*
 /logs/v2/
+
+/private-notes/

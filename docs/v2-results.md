@@ -84,7 +84,7 @@ Commit `69d4b31a815b8386537e75d5344b9e5fc6832d72` recorded the amendment on 2026
 
 ## Base calibration
 
-The [gate](../gate.py) subtracted five percentage points from 43.7%, giving 38.7% or at least 147 passes. The [local calibration](fp16.md) used one greedy prefilled completion per task, up to 1,024 tokens, across all 378 MBPP+ tasks. It passed with 162/378 (42.86%). The v2 frozen score of 32.25% is 1,548 passes in 4,800 sampled attempts on the selected 200 tasks, at temperature 1 and a 192-token limit. The prompt, selection, decoding and length budget changed together. This comparison cannot isolate their individual effects or establish a regression.
+The [gate](../src/gate.py) subtracted five percentage points from 43.7%, giving 38.7% or at least 147 passes. The [local calibration](fp16.md) used one greedy prefilled completion per task, up to 1,024 tokens, across all 378 MBPP+ tasks. It passed with 162/378 (42.86%). The v2 frozen score of 32.25% is 1,548 passes in 4,800 sampled attempts on the selected 200 tasks, at temperature 1 and a 192-token limit. The prompt, selection, decoding and length budget changed together. This comparison cannot isolate their individual effects or establish a regression.
 
 | Arm | Answers using all 192 tokens | Fraction | No stop token |
 |---|---:|---:|---:|
@@ -92,7 +92,7 @@ The [gate](../gate.py) subtracted five percentage points from 43.7%, giving 38.7
 | Rejection SFT | 464/4,800 | 9.67% | 461 |
 | GRPO | 676/4,800 | 14.08% | 671 |
 
-[Sampling](../stages.py) counts a stop token at the final position toward length. The narrower truncation flag requires no stop token. All attempts remain in the denominator.
+[Sampling](../training/stages.py) counts a stop token at the final position toward length. The narrower truncation flag requires no stop token. All attempts remain in the denominator.
 
 ## Limitations and interpretation
 

@@ -1,4 +1,6 @@
-# What 147,456 rollout tokens bought
+# Temper v1 · What 147,456 rollout tokens bought
+
+This earlier study was inconclusive. See the [v2 results](v2-results.md) for the larger comparison.
 
 The paired comparison found **no clear GRPO advantage over rejection SFT**. On 24 held-out MBPP training-pool tasks, GRPO produced 241 passing answers out of 1,152 and rejection SFT produced 251. The difference at sampled pass@1 was −0.87 percentage points (paired 95% interval −2.08 to +0.26). A small benefit or a modest disadvantage remains plausible under this task bootstrap. No equivalence margin was specified.
 

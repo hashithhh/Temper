@@ -30,16 +30,20 @@ Each candidate runs in a separate process with restricted syscalls, closed file 
 
 ## Reproduction
 
-Run from the project directory after the dependencies in README.md are installed. Provide a local unmodified Qwen/Qwen2.5-Coder-0.5B-Instruct snapshot at ../model for CPU reproduction, revision ea3f2471cf1b1f0db85067f1ef93848e38e88c25. A new output directory forces fresh generation. Replaying saved answers needs no weights.
+Run from the project directory after [Linux setup](reproduce.md#cpu-setup). Provide a local unmodified Qwen/Qwen2.5-Coder-0.5B-Instruct snapshot at ../model for CPU reproduction, revision ea3f2471cf1b1f0db85067f1ef93848e38e88c25. A new output directory forces fresh generation. Replaying saved answers needs no weights.
 
 ```bash
-python fetch.py
-python live_dates.py
-python verify_release.py
-python -m unittest test_dates test_live_eval
-python lcb_generate.py cpu study/reproduction
-python live_eval.py study/reproduction
-python live_eval.py study/lcb-cpu
+export PYTHONPATH=src
+python -m evaluation.fetch
+python -m evaluation.live_dates
+python -m analysis.verify_release
+python -m unittest tests.test_dates tests.test_live_eval
+python src/lcb_generate.py cpu study/reproduction
+python src/live_eval.py study/reproduction
+replay=$(mktemp -d)
+cp -r study/lcb-cpu "$replay/live"
+python src/live_eval.py "$replay/live"
+cmp "$replay/live/scores.json" study/lcb-cpu/scores.json
 ```
 
-Notebook 02 runs independent base evaluation. Notebooks 03–05 run the same dated suite for each evaluated arm and seed. Notebook 06 verifies the population but keeps evaluation outside profiling. Per-arm live/summary.json reports full, easy, medium and hard scores. The GPU launch ZIP from pack_laptop.py runs generation only. To process a returned laptop archive on Linux after data preparation, run `python import_laptop.py Temper-GPU-answers.zip returned`. It scores the answers, checks the EvalPlus gate and writes returned/Temper-results.zip. A failed offline calibration requires a full chat retry in notebook 02 before training.
+Notebook 02 runs independent base evaluation. Notebooks 03–05 run the same dated suite for each evaluated arm and seed. Notebook 06 verifies the population but keeps evaluation outside profiling. Per-arm live/summary.json reports full, easy, medium and hard scores. The GPU launch ZIP from [pack_laptop.py](../scripts/pack_laptop.py) runs generation only. To process a returned laptop archive on Linux after data preparation, run `python -m evaluation.import_laptop Temper-GPU-answers.zip returned`. It scores the answers, checks the EvalPlus gate and writes returned/Temper-results.zip. A failed offline calibration requires a full chat retry in notebook 02 before training.
