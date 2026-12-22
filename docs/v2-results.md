@@ -34,11 +34,11 @@ Secondary trained-arm contrasts against frozen, using the same paired task boots
 - Primary pass@1 differences by seed (GRPO − SFT): 17 +2.00 pp, 42 +1.25 pp, 91 +1.81 pp.
 - Training adapter and night-one log hashes: `logs/v2/adapter-manifest.sha256`.
 - Amendment: `docs/v2-amendment-2026-12-16.md`.
-- Protocol commit: `81a38638cba7df4909879d6087c2658e7b783dce`.
-- Evaluation code commit: `69d4b31a815b8386537e75d5344b9e5fc6832d72`.
-- Final evaluator/grader code commit: `65cec1622b042e0e23dc8e5342eac6db3b503dd0`.
-- Reference retry commit: `1cf3dcc2ef45bbed47e3370911cd895fa0e299a6` (up to three retries on reference checks; persistent failures stop evaluation).
-- Adapter and training-log manifest commit: `69d4b31a815b8386537e75d5344b9e5fc6832d72`.
+- Protocol commit: `1cb6b8aae8c01e4e40d69fe57d2b5ea6e5adbf8a`.
+- Evaluation code commit: `279321e3d55946f29c4746fec4a13571f1134d55`.
+- Final evaluator/grader code commit: `92ba3859b1b55e50ef9ec6878cccf25130cc9fa4`.
+- Reference retry commit: `1582fe4e46f97e5eb6891c80c64a85d673af3d3c` (up to three retries on reference checks; persistent failures stop evaluation).
+- Adapter and training-log manifest commit: `279321e3d55946f29c4746fec4a13571f1134d55`.
 - GPU time: approximately 6.02 GPU-hours from one-minute health samples.
 - Maximum recorded GPU temperature: 59 °C.
 - Thermal slowdown flags: 8 one-minute samples across training and evaluation. Sampling is intermittent, so this is an approximate bound.
@@ -80,7 +80,9 @@ The hierarchical bootstrap sampled 200 tasks with replacement and then three pai
 
 ### Amendment timing
 
-Commit `69d4b31a815b8386537e75d5344b9e5fc6832d72` recorded the amendment on 2026-12-16 at 23:11:09 IST. Local creation times on the same date were 23:11:23.675 for the evaluation GPU log, 23:11:31.364 for the evaluation lock and 23:11:37.964 for the first held-out answer. The [timing record](../study/v2/timing.log) uses filesystem metadata for untracked files. Those times support the sequence but lack independent Git timestamps. Synthetic fixtures are excluded.
+Commit `279321e3d55946f29c4746fec4a13571f1134d55` recorded the amendment on 2026-12-16 at 23:11:09 IST. Local creation times on the same date were 23:11:23.675 for the evaluation GPU log, 23:11:31.364 for the evaluation lock and 23:11:37.964 for the first held-out answer. The [timing record](../study/v2/timing.log) uses filesystem metadata for untracked files. Those times support the sequence but lack independent Git timestamps. Synthetic fixtures are excluded.
+
+This public copy leaves out private preparation notes, which changed the commit IDs. Dates and code are unchanged. The timing record keeps the original ID, `69d4b31`, which is `279321e` here.
 
 ## Base calibration
 
